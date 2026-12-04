@@ -165,7 +165,7 @@ ol.plain li+li,ul.plain li+li{margin-top:6px}
 
 <style>
 .sched{list-style:none;margin:0;padding:0}
-.sched li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .sched li:first-child{border-top:0}
 .sched .num{font-size:24px;font-weight:800;color:var(--acc);white-space:nowrap}
 .sched b{display:block}
@@ -302,7 +302,7 @@ const MEALS=[["7 h","","Au réveil","Un grand verre d'eau. Une banane si tu as f
 ["19h30","soir","Plat de maman","1/4 protéine (1,5 paume), 1/4 féculent (1 poing), 1/2 légumes. Un seul morceau de pain.","~40 g"],
 ["22 h","","Si tu as faim","200 g de fromage blanc ou de skyr.","15-20 g"]];
 const RULES=["<b>Zéro boisson sucrée.</b> Red Bull Sugarfree, Coca Zero, Ice Tea zéro. Au plus 1 Red Bull par jour.","<b>Une protéine à chaque repas</b>, au moins une paume de main.","<b>2 à 2,5 L d'eau</b> : une gourde de 1 L le matin, une l'après-midi.","<b>Pause de 10 h protéinée</b> à la place des donuts et du Red Bull.","<b>Un repas plaisir par semaine</b> (pizza, El Baraka, kebab), avec une boisson zéro.","<b>Grignotage</b> : skyr, fruit, amandes. Pas de chips ni de sucreries à la maison."];
-const SHOP=["Œufs","Skyr ou fromage blanc","Thon en boîte","Blancs de poulet","Jambon de dinde","Whey","Flocons d'avoine","Pain complet","Riz ou pâtes","Bananes","Pommes","Fruits rouges surgelés","Légumes surgelés","Amandes","Beurre de cacahuète","Boissons zéro","Gourde 1 L","Mètre ruban"];
+const SHOP=["Œufs","Skyr ou fromage blanc","Thon en boîte","Blancs de poulet","Jambon de dinde","Whey","Flocons d'avoine","Pain complet","Riz ou pâtes","Bananes","Pommes","Fruits rouges surgelés","Légumes surgelés","Amandes","Beurre de cacahuète","Boissons zéro","Gourde 1 L","Mètre ruban","Pâtes complètes","Bœuf haché","Sauce tomate","Pesto","Emmental en tranches","Boîtes repas","Brocoli surgelé"];
 const REC=[["pompes","Pompes",6,20,""],["tractions","Tractions",2,9,""],["dips","Dips",9,17,""],["planche","Planche",30,90," s"]];
 
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -347,7 +347,7 @@ const we=[0,6].includes(now.getDay());
 const list=`<section class="panel"><h3>Ta journée</h3><ul class="todo">
 <li><div class="trow"><span><b>Eau</b><small>${fr(w*0.25)} L sur ${fr(gl*0.25)} L · 1 verre = 25 cl</small></span><span class="step"><button data-a="w-" aria-label="Un verre de moins">−</button><span class="num">${w}</span><button data-a="w+" aria-label="Un verre de plus">+</button></span></div></li>
 ${row("meal","pdj",m.pdj,we?"Petit-déj protéiné":"Pause 10 h protéinée",we?"3 œufs, pain complet, dinde":"Oh! Drink + banane + petit pain")}
-${row("meal","midi",m.midi,"Midi avec protéines","Viande, poulet ou poisson + féculent + légumes")}
+${row("meal","midi",m.midi,we?"Midi : croque-monsieur":"Midi : ta boîte de pâtes",we?"Dinde + fromage au air fryer, avec une salade":"Pâtes + poulet, thon ou bœuf + légumes")}
 ${row("meal","coll",m.coll,"Collation 16 h","Skyr + fruit + amandes, ou shake")}
 ${row("meal","soir",m.soir,"Soir","Plat de maman : 1/4 protéine, 1/4 féculent, 1/2 légumes")}
 ${row("tog","z",d.z,"Zéro boisson sucrée","Versions zéro uniquement")}
@@ -372,11 +372,20 @@ ${cur==="P"?"":`<details class="panel acc"><summary>Quand passer au niveau supé
 
 function vNut(){
 const we=[0,6].includes(new Date().getDay());
-const meals=MEALS.map(m=>`<li><span class="num">${m[0]}</span><div><b>${m[2]}</b><span class="sub">${m[3]}</span>${m[4]?`<span class="p">${m[4]} de protéines</span>`:""}</div></li>`).join("");
+const LUNCH=we?["12 h","midi","Croque-monsieur au air fryer","2 croques pain complet, dinde, emmental, avec une salade ou des crudités.","~35-40 g"]:["12 h","midi","Ta boîte de pâtes","Préparée la veille : 100 g de pâtes + poulet, thon ou bœuf haché + légumes. Réchauffe-la au micro-ondes de l'école.","40-50 g"];
+const meals=MEALS.map(m=>m[1]==="midi"?LUNCH:m).map(m=>`<li><span class="num">${m[0]}</span><div><b>${m[2]}</b><span class="sub">${m[3]}</span>${m[4]?`<span class="p">${m[4]} de protéines</span>`:""}</div></li>`).join("");
 return `<div class="stack">
 <section class="panel"><div class="tgt"><div><div class="num">2 400</div><small>kcal (foot 2 650)</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">2,5 L</div><small>d'eau</small></div></div></section>
 <section class="panel"><h2>Ta journée type</h2><ul class="sched" style="margin-top:6px">${meals}</ul></section>
-<details class="panel acc"${we?"":" open"}><summary>Ta pause de 10 h à la Migros</summary><div class="in"><p class="sub">Environ 5 CHF, au moins 25 g de protéines.</p><p style="margin:10px 0 4px"><b>Combo type :</b> Oh! High Protein Drink 500 ml + banane + petit pain complet.</p><p style="margin:12px 0 4px"><b>À prendre</b></p><ul class="plain"><li>Oh! High Protein Drink (version Zero si elle est là)</li><li>Skyr nature ou Oh! High Protein yogourt</li><li>Sandwich poulet ou thon, petit pain complet</li><li>Banane, pomme, Birchermüesli</li><li>Eau, Red Bull Sugarfree</li></ul><p style="margin:12px 0 4px"><b>À éviter</b></p><ul class="plain"><li>Donuts, croissants, pains au chocolat</li><li>Red Bull, Ice Tea, jus sucrés</li><li>Barres chocolatées</li></ul></div></details>
+<details class="panel acc"${we?"":" open"}><summary>Ta boîte de pâtes (jours d'école)</summary><div class="in"><p class="sub">Environ 650 kcal et 40-50 g de protéines. Se garde 3 jours au frigo.</p>
+<p style="margin:12px 0 4px"><b>La formule</b></p><ul class="plain"><li><b>Pâtes :</b> 100 g crues, complètes si possible</li><li><b>Protéine :</b> 150 g de poulet, 1 boîte de thon ou 150 g de bœuf haché</li><li><b>Légumes :</b> une bonne poignée, surgelés c'est parfait</li><li><b>Sauce :</b> sauce tomate ou 1 cuillère d'huile d'olive, pas de crème</li></ul>
+<p style="margin:12px 0 4px"><b>3 idées</b></p><ol class="plain"><li>Bolo maison : bœuf haché, sauce tomate, oignon, carottes</li><li>Thon-tomate : thon, sauce tomate, poivrons ou courgettes</li><li>Poulet-pesto : poulet en dés, brocoli, 1 cuillère de pesto</li></ol>
+<p class="sub" style="margin-top:12px">Prépare 2-3 boîtes d'un coup, le dimanche soir et le mercredi soir. Les restes du plat de maman marchent aussi.</p></div></details>
+<details class="panel acc"${we?" open":""}><summary>Croque-monsieur au air fryer (week-end)</summary><div class="in"><p class="sub">Pour 2 croques : environ 550 kcal et 35-40 g de protéines.</p>
+<p style="margin:12px 0 4px"><b>Ingrédients</b></p><ul class="plain"><li>4 tranches de pain complet</li><li>4 tranches de jambon de dinde</li><li>2 tranches d'emmental (ou 40 g râpé)</li><li>Un peu de moutarde, si tu aimes</li></ul>
+<p style="margin:12px 0 4px"><b>Préparation</b></p><ol class="plain"><li>Monte les croques : pain, moutarde, dinde, emmental, pain.</li><li>Air fryer à 180 °C pendant 7-8 min, retourne-les à mi-cuisson.</li><li>Avec une salade ou des crudités à côté.</li></ol>
+<p class="sub" style="margin-top:12px">Version croque-madame : un œuf au plat dessus, +6 g de protéines.</p></div></details>
+<details class="panel acc"><summary>Ta pause de 10 h à la Migros</summary><div class="in"><p class="sub">Environ 5 CHF, au moins 25 g de protéines.</p><p style="margin:10px 0 4px"><b>Combo type :</b> Oh! High Protein Drink 500 ml + banane + petit pain complet.</p><p style="margin:12px 0 4px"><b>À prendre</b></p><ul class="plain"><li>Oh! High Protein Drink (version Zero si elle est là)</li><li>Skyr nature ou Oh! High Protein yogourt</li><li>Sandwich poulet ou thon, petit pain complet</li><li>Banane, pomme, Birchermüesli</li><li>Eau, Red Bull Sugarfree</li></ul><p style="margin:12px 0 4px"><b>À éviter</b></p><ul class="plain"><li>Donuts, croissants, pains au chocolat</li><li>Red Bull, Ice Tea, jus sucrés</li><li>Barres chocolatées</li></ul></div></details>
 <details class="panel acc"><summary>Les six règles d'or</summary><div class="in"><ol class="plain">${RULES.map(r=>`<li>${r}</li>`).join("")}</ol></div></details>
 <details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée.</p></div></details>
 <details class="panel acc"><summary>Liste de courses</summary><div class="in"><div class="shop">${SHOP.map((s,i)=>`<button class="chk" data-a="shop" data-v="${i}" aria-pressed="${!!st.courses[i]}">${s}</button>`).join("")}</div><div style="margin-top:10px"><button class="btn ghost" data-a="shopclr">Tout décocher</button></div></div></details>
