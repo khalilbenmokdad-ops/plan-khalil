@@ -160,6 +160,59 @@ ol.plain li+li,ul.plain li+li{margin-top:6px}
 .rstep .step .num{color:var(--ink);font-size:34px;min-width:2em}
 .rstep .tobeat{width:100%;color:var(--acc);font-weight:700}
 .recmsg{margin:6px 0;font-weight:700}
+.help{margin-top:12px;font-size:14px;line-height:1.4}
+.guide{border:2px solid var(--acc)}
+.steps{margin:10px 0 14px;padding-left:22px}
+.steps li+li{margin-top:8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.day{display:grid;justify-items:center;gap:1px;padding:8px 0 9px;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:76px}
+.day .dl{font-size:12px;color:var(--mute);font-weight:600}
+.day .dn{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:800;line-height:1.1}
+.day .dt{font-size:11px;font-weight:700;color:var(--mute)}
+.day.work .dt{color:var(--acc)}
+.day.today{border-color:var(--acc);border-width:2px}
+.day.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.sel .dl,.day.sel .dt{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.day.sel.work .dt{color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border-radius:16px;padding:14px 12px;display:grid;gap:2px}
+.tile .num{font-size:clamp(24px,7vw,32px);font-weight:800}
+.tile small{font-size:13px;opacity:.85}
+.tile.o{background:var(--acc);color:#fff}
+.tile.k{background:var(--ink);color:var(--bg)}
+.tile.b{background:var(--blue);color:light-dark(#fff,#0d1530)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.pill.big{font-size:15px}
+.meals{list-style:none;margin:0;padding:0;position:relative}
+.meals::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.meal{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 12px 0}
+.meal+.meal{margin-top:2px}
+.meal>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;grid-column:2/4;grid-row:1;padding-right:70px}
+.meal .pill{grid-column:3;grid-row:1;margin-right:10px;z-index:1}
+.meal .mt{display:block;color:var(--acc);font-weight:700;font-size:13px}
+.meal b{display:block;font-size:17px}
+.meal span:not(.pill):not(.ic){display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;position:relative;z-index:1;flex:none}
+.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.o{background:var(--acc);color:#fff}
+.ic.b{background:var(--blue);color:light-dark(#fff,#0d1530)}
+.ic.k{background:var(--ink);color:var(--bg)}
+.ic.g{background:var(--line);color:var(--ink)}
+details.recipe{padding:0}
+details.recipe>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:12px 14px}
+details.recipe>summary::-webkit-details-marker{display:none}
+details.recipe summary b{display:block;font-size:18px}
+details.recipe summary small{color:var(--mute);font-size:14px}
+details.recipe .plus::after{content:"+";font-size:26px;color:var(--mute)}
+details.recipe[open] .plus::after{content:"−"}
+details.recipe .in{padding:0 18px 18px}
+details.recipe .in p{margin:12px 0 6px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rule .num{display:block;font-size:34px;font-weight:800;color:var(--acc)}
+.rule b{display:block}
+.rule small{color:var(--mute);font-size:13px}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -305,6 +358,14 @@ const RULES=["<b>Zéro boisson sucrée.</b> Red Bull Sugarfree, Coca Zero, Ice T
 const SHOP=["Œufs","Skyr ou fromage blanc","Thon en boîte","Blancs de poulet","Jambon de dinde","Whey","Flocons d'avoine","Pain complet","Riz ou pâtes","Bananes","Pommes","Fruits rouges surgelés","Légumes surgelés","Amandes","Beurre de cacahuète","Boissons zéro","Gourde 1 L","Mètre ruban","Pâtes complètes","Bœuf haché","Sauce tomate","Pesto","Emmental en tranches","Boîtes repas","Brocoli surgelé"];
 const REC=[["pompes","Pompes",6,20,""],["tractions","Tractions",2,9,""],["dips","Dips",9,17,""],["planche","Planche",30,90," s"]];
 
+S.A.t="Pecs & triceps";S.A.s="Pompes, dips, épaules, triceps, jambes";
+S.B.t="Dos & biceps";S.B.s="Tractions, rowing, biceps, jambes";
+S.C.t="Épaules & bras";S.C.s="Épaules, biceps, triceps, abdos";
+S.P.t="Posture";S.P.s="7 min, tous les jours";
+const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const WEEK=[[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"C","Bras"],[6,"F","Foot"],[0,null,"Repos"]];
+const dur=x=>Math.round((x==="P"?0:7)+S[x].ex.reduce((a,e)=>a+e[1]*(40+e[3]),0)/60);
+const HELP="L'appli te guide exercice par exercice : tu fais ta série, tu notes tes reps, tu appuies sur Valider. Le repos se lance tout seul, puis on passe à la suite.";
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const CK='<span class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -314,10 +375,11 @@ const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=n=>String(n).replace(".",",");
 const sessFor=d=>({1:"A",3:"B",5:"C"})[d.getDay()]||null;
+const nextSess=d=>{for(let i=1;i<8;i++){const x=new Date(d.getTime()+i*864e5),q=sessFor(x);if(q)return[x,q]}return null};
 const DAYMS=864e5,LS="plan-khalil-v1";
 let st={v:1,logs:{},weights:[],perf:{},courses:{},rec:{},upd:0};
 try{const r=localStorage.getItem(LS);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
-let cur=null,ref=null,saveT=null,writing=false,again=false,resetArm=false,syncTxt="Enregistré sur cet appareil",g=null;
+let selDay=null,cur=null,ref=null,saveT=null,writing=false,again=false,resetArm=false,syncTxt="Enregistré sur cet appareil",g=null;
 const $=id=>document.getElementById(id);
 const today=()=>ymd(new Date());
 const log=k=>st.logs[k]||(st.logs[k]={w:0,m:{},z:false,p:false,f:false,s:{}});
@@ -336,10 +398,14 @@ const days=Math.round((parse(k)-START)/DAYMS),wk=days>=0?Math.floor(days/7)+1:0;
 const sess=sessFor(now),R=30,C=2*Math.PI*R;
 const intro=days<0?`Démarrage lundi 7 décembre, dans ${-days} jour${-days>1?"s":""}`:`Semaine ${wk} · jour ${days+1}`;
 const x=sess||"P",t=setsOf(x),dn=doneOf(d,x),full=dn>=t;
-const hero=`<section class="hero"><div class="hero-top"><div><p class="sub">${intro}</p><h2>${sess?S[sess].t:(d.f?"Jour de foot":"Jour de repos")}</h2><p class="sub">${sess?S[sess].s:"Routine posture de 7 min et une bonne marche"}</p></div>
-<div class="mring" title="Journée validée"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${R}" fill="none" stroke="color-mix(in srgb,currentColor 18%,transparent)" stroke-width="7"/><circle cx="36" cy="36" r="${R}" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}"/></svg><span>${sc}%</span></div></div>
-<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries</p>
-<button class="btn" data-a="coach" data-v="${x}">${full?"Séance terminée, revoir":dn?"Continuer":(sess?"Lancer la séance":"Lancer la routine posture")}</button></section>`;
+const ns=nextSess(now),isSat=now.getDay()===6;
+const ring=`<div class="mring" title="Journée validée"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${R}" fill="none" stroke="color-mix(in srgb,currentColor 18%,transparent)" stroke-width="7"/><circle cx="36" cy="36" r="${R}" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}"/></svg><span>${sc}%</span></div>`;
+const hero=sess?`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${S[sess].t}</h2><p class="sub">${S[sess].ex.length} exercices · environ ${dur(sess)} min</p></div>${ring}</div>
+<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>
+<button class="btn" data-a="coach" data-v="${sess}">${full?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"}</button><p class="sub help">${HELP}</p></section>`
+:`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${isSat?"Foot":"Repos"}</h2><p class="sub">${isSat?"Ton match ou entraînement de foot. Pas de street aujourd'hui.":"Les muscles grandissent pendant le repos."}${ns?` Prochaine séance : ${DN[ns[0].getDay()].toLowerCase()}, ${S[ns[1]].t.toLowerCase()}.`:""}</p></div>${ring}</div>
+<button class="btn" data-a="coach" data-v="P">${dn>=t?"Posture faite, revoir":"Faire la posture (7 min)"}</button></section>`;
+const guide=st.guide?"":`<section class="panel guide"><h3>Comment ça marche</h3><ol class="steps"><li><b>Dans la journée</b>, coche ce que tu fais dans « Ta journée » ci-dessous.</li><li><b>Le soir</b>, appuie sur le gros bouton orange pour commencer l'entraînement.</li><li><b>Pour chaque série</b>, note tes reps et appuie sur Valider. Le repos démarre tout seul.</li></ol><button class="btn ghost" data-a="guideok">J'ai compris</button></section>`;
 const gl=d.f?12:10,w=d.w||0;
 const row=(a,v,on,title,sub)=>`<li><button class="trow" data-a="${a}" data-v="${v}" aria-pressed="${!!on}"><span><b>${title}</b><small>${sub}</small></span>${CK}</button></li>`;
 const m=d.m||{};
@@ -357,38 +423,53 @@ ${row("tog","p",d.p,"Routine posture","7 min, tous les jours")}
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
 <section class="panel"><div class="tgt"><div><div class="num">${d.f?"2 650":"2 400"}</div><small>kcal</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">${fr(gl*0.25)} L</div><small>d'eau</small></div></div></section>
 <button class="btn ghost" data-a="reset">${resetArm?"Confirmer : effacer la journée":"Remettre la journée à zéro"}</button>`;
-return `<div class="stack">${hero}${list}${extra}</div>`}
+return `<div class="stack">${hero}${guide}${list}${extra}</div>`}
 
 function vTrain(){
-const k=today(),d=peek(k),ts=sessFor(new Date());if(!cur)cur=ts||"A";const x=S[cur],t=setsOf(cur),dn=doneOf(d,cur);
-const seg=["A","B","C","P"].map(q=>`<button data-a="sess" data-v="${q}" aria-pressed="${q===cur}" class="${q===ts?"today":""}">${q==="P"?"Posture":q}</button>`).join("");
-const rows=x.ex.map((e,i)=>{const n=Math.min((d.s||{})[cur+i]||0,e[1]);return `<li><button class="exrow" data-a="coachat" data-v="${cur}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${e[1]} × ${e[2]}</small></span><span class="cnt${n>=e[1]?" full":""}">${n}/${e[1]}</span></button></li>`}).join("");
-return `<div class="seg" role="group" aria-label="Choisir la séance">${seg}</div><div class="stack">
-<section class="panel"><h2>${x.t}</h2><p class="sub">${x.s}${cur===ts?" · prévue aujourd'hui":""}</p><div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries</p><div style="margin-top:14px"><button class="btn" data-a="coach" data-v="${cur}">${dn>=t?"Revoir la séance":dn?"Continuer":"Démarrer"}</button></div></section>
-${cur==="P"?"":`<details class="panel acc"><summary>Échauffement, 7 min</summary><div class="in"><ol class="plain">${WARM.map(w=>`<li>${w}</li>`).join("")}</ol></div></details>`}
-<section class="panel"><h3>Les exercices</h3><p class="sub">Touche un exercice pour l'ouvrir en mode coach.</p><ul class="exl" style="margin-top:6px">${rows}</ul></section>
-${cur==="P"?"":`<details class="panel acc"><summary>Quand passer au niveau supérieur</summary><div class="in"><ul class="plain"><li>Haut de la fourchette sur toutes les séries : rends l'exercice plus dur la fois suivante.</li><li>Pompes ou dips 4 × 12 : ajoute le gilet lesté.</li><li>Tractions 5 × 5 : passe à 4 × 6-8.</li><li>Toutes les 8 semaines : une semaine plus légère.</li></ul></div></details>`}
-</div>`}
+const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((wd+6)%7));
+const strip=WEEK.map(([w,x,lab],i)=>{const dt=new Date(mon.getTime()+i*DAYMS),kk=ymd(dt),dd=peek(kk);const ok=x&&x!=="F"?doneOf(dd,x)>=setsOf(x):false;
+return `<button class="day${w===sel?" sel":""}${w===wd?" today":""}${x&&x!=="F"?" work":""}" data-a="day" data-v="${w}" aria-pressed="${w===sel}"><span class="dl">${DN[w].slice(0,3)}</span><span class="dn">${dt.getDate()}</span><span class="dt">${ok?"Fait":lab}</span></button>`}).join("");
+const x=({1:"A",3:"B",5:"C"})[sel];const isToday=sel===wd;
+let card;
+if(x){const t=setsOf(x),dn=isToday?doneOf(d,x):0;
+const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${e[1]} séries × ${e[2]}</small></span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
+card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${S[x].t}</h2><p class="sub">${S[x].ex.length} exercices · environ ${dur(x)} min</p>${isToday?`<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>`:""}<button class="btn" data-a="coach" data-v="${x}">${isToday?(dn>=t?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"):"Voir l'entraînement"}</button><p class="sub help">${HELP}</p></section>
+<details class="panel acc"><summary>Échauffement avant de commencer (7 min)</summary><div class="in"><ol class="plain">${WARM.map(w=>`<li>${w}</li>`).join("")}</ol></div></details>
+<section class="panel"><h3>Au programme</h3><ul class="exl" style="margin-top:6px">${rows}</ul></section>`}
+else{const foot=sel===6;card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
+<section class="panel"><h3>Routine posture</h3><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${e[1]} × ${e[2]}</small></span><span class="cnt"></span></button></li>`).join("")}</ul></section>`}
+return `<p class="sub" style="margin:-10px 0 12px">Ton programme est le même chaque semaine. Touche un jour pour voir ce qui est prévu.</p><div class="week" role="group" aria-label="Jours de la semaine">${strip}</div><div class="stack">${card}
+<details class="panel acc"><summary>Quand passer au niveau supérieur</summary><div class="in"><ul class="plain"><li>Tu atteins le haut de la fourchette sur toutes les séries : rends l'exercice plus dur la fois suivante.</li><li>Pompes ou dips 4 × 12 : ajoute le gilet lesté.</li><li>Tractions 5 × 5 : passe à 4 × 6-8.</li><li>Toutes les 8 semaines : une semaine plus légère.</li></ul></div></details></div>`}
 
+const IC={water:'<path d="M7 3h10l-1.6 17.2a1 1 0 0 1-1 .8H9.6a1 1 0 0 1-1-.8z"/><path d="M7.7 10h8.6"/>',
+bottle:'<path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z"/><path d="M8 12h8v5H8z"/>',
+box:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M7 9c0-2 1-4 5-4s5 2 5 4"/>',
+cup:'<path d="M5 9h14l-1.6 10.4a2 2 0 0 1-2 1.6H8.6a2 2 0 0 1-2-1.6z"/><path d="M4 9h16M9 9V6a3 3 0 0 1 6 0v3"/>',
+plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+egg:'<path d="M12 3c3.5 0 6 5 6 9.5a6 6 0 0 1-12 0C6 8 8.5 3 12 3z"/>',
+sand:'<path d="M3 11l9-6 9 6z"/><path d="M4 11h16v3H4zM3 14h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'};
+const ico=(k,c)=>`<span class="ic ${c}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
 function vNut(){
 const we=[0,6].includes(new Date().getDay());
-const LUNCH=we?["12 h","midi","Croque-monsieur au air fryer","2 croques pain complet, dinde, emmental, avec une salade ou des crudités.","~35-40 g"]:["12 h","midi","Ta boîte de pâtes","Préparée la veille : 100 g de pâtes + poulet, thon ou bœuf haché + légumes. Réchauffe-la au micro-ondes de l'école.","40-50 g"];
-const meals=MEALS.map(m=>m[1]==="midi"?LUNCH:m).map(m=>`<li><span class="num">${m[0]}</span><div><b>${m[2]}</b><span class="sub">${m[3]}</span>${m[4]?`<span class="p">${m[4]} de protéines</span>`:""}</div></li>`).join("");
+const day=we?[["9 h","Petit-déj maison","3 œufs, 2 tranches de pain complet, 2 tranches de dinde.",30,"egg","o"],["12 h","Croque-monsieur","2 croques dinde-emmental au air fryer, avec une salade.",38,"sand","o"],["16 h","Collation","250 g de skyr + 1 fruit + une poignée d'amandes.",25,"cup","b"],["19h30","Plat de maman","1/4 protéine, 1/4 féculent, 1/2 légumes. Un seul morceau de pain.",40,"plate","k"],["22 h","Si tu as faim","200 g de fromage blanc ou de skyr.",15,"moon","g"]]
+:[["7 h","Au réveil","Un grand verre d'eau. Une banane si tu as faim.",0,"water","b"],["10 h","Pause Migros","Oh! High Protein Drink + banane + petit pain complet.",30,"bottle","o"],["12 h","Ta boîte de pâtes","Préparée la veille : pâtes + poulet, thon ou bœuf + légumes.",45,"box","o"],["16 h","Collation","250 g de skyr + 1 fruit + une poignée d'amandes.",25,"cup","b"],["19h30","Plat de maman","1/4 protéine, 1/4 féculent, 1/2 légumes. Un seul morceau de pain.",40,"plate","k"],["22 h","Si tu as faim","200 g de fromage blanc ou de skyr.",15,"moon","g"]];
+const tot=day.reduce((a,m)=>a+m[3],0);
+const meals=day.map(m=>`<li class="meal">${ico(m[4],m[5])}<div><small class="mt">${m[0]}</small><b>${m[1]}</b><span>${m[2]}</span></div>${m[3]?`<span class="pill">${m[3]} g</span>`:""}</li>`).join("");
+const rec=(icon,c,title,meta,body)=>`<details class="panel recipe"><summary>${ico(icon,c)}<span><b>${title}</b><small>${meta}</small></span><span class="plus"></span></summary><div class="in">${body}</div></details>`;
+const rules=[["0","boisson sucrée","Versions zéro uniquement"],["1","protéine par repas","Au moins une paume de main"],["2,5 L","d'eau par jour","Deux gourdes de 1 L"],["1","repas plaisir","Par semaine, sans culpabilité"]];
 return `<div class="stack">
-<section class="panel"><div class="tgt"><div><div class="num">2 400</div><small>kcal (foot 2 650)</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">2,5 L</div><small>d'eau</small></div></div></section>
-<section class="panel"><h2>Ta journée type</h2><ul class="sched" style="margin-top:6px">${meals}</ul></section>
-<details class="panel acc"${we?"":" open"}><summary>Ta boîte de pâtes (jours d'école)</summary><div class="in"><p class="sub">Environ 650 kcal et 40-50 g de protéines. Se garde 3 jours au frigo.</p>
-<p style="margin:12px 0 4px"><b>La formule</b></p><ul class="plain"><li><b>Pâtes :</b> 100 g crues, complètes si possible</li><li><b>Protéine :</b> 150 g de poulet, 1 boîte de thon ou 150 g de bœuf haché</li><li><b>Légumes :</b> une bonne poignée, surgelés c'est parfait</li><li><b>Sauce :</b> sauce tomate ou 1 cuillère d'huile d'olive, pas de crème</li></ul>
-<p style="margin:12px 0 4px"><b>3 idées</b></p><ol class="plain"><li>Bolo maison : bœuf haché, sauce tomate, oignon, carottes</li><li>Thon-tomate : thon, sauce tomate, poivrons ou courgettes</li><li>Poulet-pesto : poulet en dés, brocoli, 1 cuillère de pesto</li></ol>
-<p class="sub" style="margin-top:12px">Prépare 2-3 boîtes d'un coup, le dimanche soir et le mercredi soir. Les restes du plat de maman marchent aussi.</p></div></details>
-<details class="panel acc"${we?" open":""}><summary>Croque-monsieur au air fryer (week-end)</summary><div class="in"><p class="sub">Pour 2 croques : environ 550 kcal et 35-40 g de protéines.</p>
-<p style="margin:12px 0 4px"><b>Ingrédients</b></p><ul class="plain"><li>4 tranches de pain complet</li><li>4 tranches de jambon de dinde</li><li>2 tranches d'emmental (ou 40 g râpé)</li><li>Un peu de moutarde, si tu aimes</li></ul>
-<p style="margin:12px 0 4px"><b>Préparation</b></p><ol class="plain"><li>Monte les croques : pain, moutarde, dinde, emmental, pain.</li><li>Air fryer à 180 °C pendant 7-8 min, retourne-les à mi-cuisson.</li><li>Avec une salade ou des crudités à côté.</li></ol>
-<p class="sub" style="margin-top:12px">Version croque-madame : un œuf au plat dessus, +6 g de protéines.</p></div></details>
-<details class="panel acc"><summary>Ta pause de 10 h à la Migros</summary><div class="in"><p class="sub">Environ 5 CHF, au moins 25 g de protéines.</p><p style="margin:10px 0 4px"><b>Combo type :</b> Oh! High Protein Drink 500 ml + banane + petit pain complet.</p><p style="margin:12px 0 4px"><b>À prendre</b></p><ul class="plain"><li>Oh! High Protein Drink (version Zero si elle est là)</li><li>Skyr nature ou Oh! High Protein yogourt</li><li>Sandwich poulet ou thon, petit pain complet</li><li>Banane, pomme, Birchermüesli</li><li>Eau, Red Bull Sugarfree</li></ul><p style="margin:12px 0 4px"><b>À éviter</b></p><ul class="plain"><li>Donuts, croissants, pains au chocolat</li><li>Red Bull, Ice Tea, jus sucrés</li><li>Barres chocolatées</li></ul></div></details>
-<details class="panel acc"><summary>Les six règles d'or</summary><div class="in"><ol class="plain">${RULES.map(r=>`<li>${r}</li>`).join("")}</ol></div></details>
-<details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée.</p></div></details>
-<details class="panel acc"><summary>Liste de courses</summary><div class="in"><div class="shop">${SHOP.map((s,i)=>`<button class="chk" data-a="shop" data-v="${i}" aria-pressed="${!!st.courses[i]}">${s}</button>`).join("")}</div><div style="margin-top:10px"><button class="btn ghost" data-a="shopclr">Tout décocher</button></div></div></details>
+<section class="tiles"><div class="tile o"><span class="num">${new Date().getDay()===6?"2 650":"2 400"}</span><small>kcal par jour</small></div><div class="tile k"><span class="num">155 g</span><small>de protéines</small></div><div class="tile b"><span class="num">2,5 L</span><small>d'eau</small></div></section>
+<section><div class="sechead"><h2>Ton menu ${we?"du week-end":"de la semaine"}</h2><span class="pill big">${tot} g de protéines</span></div><ul class="meals">${meals}</ul></section>
+<section><h2 class="sechead">Tes recettes</h2><div class="stack">
+${rec("box","o","Boîte de pâtes","Jours d'école · 650 kcal · 45 g de protéines",`<p><b>La formule</b></p><ul class="plain"><li><b>Pâtes :</b> 100 g crues, complètes si possible</li><li><b>Protéine :</b> 150 g de poulet, 1 boîte de thon ou 150 g de bœuf haché</li><li><b>Légumes :</b> une bonne poignée, surgelés c'est parfait</li><li><b>Sauce :</b> sauce tomate ou 1 cuillère d'huile d'olive, pas de crème</li></ul><p><b>3 idées</b></p><ol class="plain"><li>Bolo maison : bœuf haché, sauce tomate, oignon, carottes</li><li>Thon-tomate : thon, sauce tomate, poivrons ou courgettes</li><li>Poulet-pesto : poulet en dés, brocoli, 1 cuillère de pesto</li></ol><p class="sub">Prépare 2-3 boîtes le dimanche soir et le mercredi soir. Elles se gardent 3 jours au frigo.</p>`)}
+${rec("sand","o","Croque-monsieur au air fryer","Week-end · 550 kcal · 38 g de protéines",`<p><b>Pour 2 croques</b></p><ul class="plain"><li>4 tranches de pain complet</li><li>4 tranches de jambon de dinde</li><li>2 tranches d'emmental</li><li>Un peu de moutarde, si tu aimes</li></ul><p><b>Préparation</b></p><ol class="plain"><li>Monte les croques : pain, moutarde, dinde, emmental, pain.</li><li>Air fryer à 180 °C pendant 7-8 min, retourne-les à mi-cuisson.</li><li>Sers avec une salade ou des crudités.</li></ol><p class="sub">Version croque-madame : un œuf au plat dessus, +6 g de protéines.</p>`)}
+${rec("bottle","b","Pause de 10 h à la Migros","Environ 5 CHF · 30 g de protéines",`<p><b>Le combo :</b> Oh! High Protein Drink 500 ml + banane + petit pain complet.</p><p><b>Aussi bien</b></p><ul class="plain"><li>Skyr nature ou Oh! High Protein yogourt</li><li>Sandwich poulet ou thon</li><li>Birchermüesli, pomme</li></ul><p><b>À éviter</b></p><ul class="plain"><li>Donuts, croissants, pains au chocolat</li><li>Red Bull, Ice Tea, jus sucrés</li><li>Barres chocolatées</li></ul>`)}
+</div></section>
+<section><h2 class="sechead">Tes règles d'or</h2><div class="rules">${rules.map(r=>`<div class="rule"><span class="num">${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join("")}</div></section>
+<details class="panel acc"><summary>Liste de courses</summary><div class="in"><div class="shop">${SHOP.map((x,i)=>`<button class="chk" data-a="shop" data-v="${i}" aria-pressed="${!!st.courses[i]}">${x}</button>`).join("")}</div><div style="margin-top:10px"><button class="btn ghost" data-a="shopclr">Tout décocher</button></div></div></details>
+<details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée et coche « Jour de foot » dans Aujourd'hui.</p></div></details>
 </div>`}
 
 function vTrack(){
@@ -500,6 +581,8 @@ if(a==="r+"||a==="r-"){const e=S[g.x].ex[g.i],sv=/\bs\b/.test(e[2])?5:1;g.rep=Ma
 if(a==="cprev"){if(g.i>0){g.i--;g.rep=null;g.msg="";stopT();renderCoach()}return}
 if(a==="cnext"){g.rep=null;g.msg="";stopT();if(g.i<S[g.x].ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(a==="sess"){cur=v;render();return}
+if(a==="day"){selDay=+v;render();return}
+if(a==="guideok"){st.guide=1;save();render();return}
 if(a==="exp"){doExport();return}
 if(a==="impshow"){const bx=$("impbox");if(bx)bx.hidden=!bx.hidden;return}
 if(a==="imp"){doImport($("imptxt").value);return}
