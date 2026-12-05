@@ -336,6 +336,15 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .stepl li::before{content:counter(st);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px}
 .tipb{background:var(--acc2);border-radius:14px;padding:14px 16px}
 .tipb p{margin:4px 0 0}
+.goal{background:linear-gradient(135deg,var(--acc2),var(--panel) 70%)}
+.goal.won{background:linear-gradient(135deg,light-dark(#e3f5ea,#123222),var(--panel) 70%)}
+.gm{margin:0;font-size:13px;font-weight:700;color:var(--acc)}
+.goal h3{font-size:26px;margin:2px 0 2px}
+.gi{margin-top:12px}
+.gl{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.gl b{white-space:nowrap}
+.gl span::first-letter{text-transform:uppercase}
+.glink{display:inline-block;margin-top:10px;font-weight:700;color:var(--acc);text-decoration:none}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -643,7 +652,7 @@ ${sess?`<li><div class="trow"><span><b>Séance</b><small>${S[sess].t} · ${dn} /
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
 <section class="panel"><div class="tgt"><div><div class="num">${d.f?"2 650":"2 400"}</div><small>kcal</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">${fr(gl*0.25)} L</div><small>d'eau</small></div></div></section>
 <button class="btn ghost" data-a="reset">${resetArm?"Confirmer : effacer la journée":"Remettre la journée à zéro"}</button>`;
-return `<div class="stack">${hero}${list}</div>`}
+return `<div class="stack">${hero}${goalCard(false)}${list}</div>`}
 
 function vTrain(){
 const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
@@ -766,6 +775,23 @@ function openR(id){$("rsheet").innerHTML=rsheet(id);$("rsheet").hidden=false;$("
 function closeR(){$("rsheet").hidden=true;document.body.classList.remove("coaching")}
 function vNut(){const sub=st.nsub==="calc"?"calc":"rec";return `<div class="seg two" role="group" aria-label="Manger"><button data-a="nsub" data-v="rec" aria-pressed="${sub==="rec"}">Mes recettes</button><button data-a="nsub" data-v="calc" aria-pressed="${sub==="calc"}">Ma journée</button></div>`+(sub==="calc"?vCalc():vRecipes())}
 
+const GOALS={
+"2026-12":{t:"Zéro sucre liquide",why:"Le levier n°1 pour faire baisser ton bas-ventre.",items:[["z",20,"jours sans boisson sucrée"],["sess",10,"séances faites"],["water",15,"jours à 2,5 L d'eau"]]},
+"2027-01":{t:"La régularité",why:"3 séances chaque semaine, sans exception.",items:[["sess",12,"séances faites"],["green",20,"jours verts"],["posture",20,"jours avec la posture"]]},
+"2027-02":{t:"Les protéines",why:"Pour construire du muscle, chaque repas compte.",items:[["meals",20,"jours avec 4 repas protéinés"],["sess",12,"séances faites"],["rec:pompes",12,"pompes d'affilée"]]},
+"2027-03":{t:"Gainage et posture",why:"Bassin droit, ventre rentré.",items:[["posture",25,"jours avec la posture"],["rec:planche",60,"secondes de planche"],["sess",12,"séances faites"]]},
+"2027-04":{t:"La force",why:"Passer un cap aux tractions et aux dips.",items:[["rec:tractions",6,"tractions d'affilée"],["rec:dips",14,"dips d'affilée"],["sess",12,"séances faites"]]},
+"2027-05":{t:"Le sprint final",why:"Un mois presque tout vert avant l'été.",items:[["green",24,"jours verts"],["z",28,"jours sans boisson sucrée"],["sess",13,"séances faites"]]},
+"2027-06":{t:"Objectif été",why:"Le test final de ta transformation.",items:[["rec:pompes",20,"pompes d'affilée"],["rec:tractions",8,"tractions d'affilée"],["rec:planche",90,"secondes de planche"]]}};
+const MDEF={t:"Garde le rythme",why:"Continue sur ta lancée.",items:[["sess",12,"séances faites"],["green",20,"jours verts"],["z",25,"jours sans boisson sucrée"]]};
+function goalNow(){const n=new Date(),key=n.getFullYear()+"-"+pad(n.getMonth()+1);const sk=ymd(START);const G=GOALS[key]||(key<"2026-12"?GOALS["2026-12"]:MDEF);
+const y=n.getFullYear(),m=n.getMonth();const days=[];for(let dd=1;dd<=31;dd++){const dt=new Date(y,m,dd);if(dt.getMonth()!==m)break;const k=ymd(dt);if(k>=sk&&k<=today()&&st.logs[k])days.push(k)}
+const val=t=>{if(t.startsWith("rec:")){const r=REC.find(x=>x[0]===t.slice(4));return st.rec[t.slice(4)]??(r?r[2]:0)}
+return days.filter(k=>{const d=st.logs[k];if(t==="z")return d.z;if(t==="water")return (d.w||0)>=10;if(t==="posture")return d.p;if(t==="meals")return Object.values(d.m||{}).filter(Boolean).length>=4;if(t==="green")return score(k)>=.8;if(t==="sess")return ["A","B","C"].some(x=>doneOf(d,x)>=setsOf(x));return false}).length};
+return {G,month:MONTHS[m],nextKey:(m===11?(y+1)+"-01":y+"-"+pad(m+2)),items:G.items.map(([t,goal,lab])=>{const v=val(t);return{v,goal,lab,ok:v>=goal,pc:Math.min(100,Math.round(v/goal*100))}})}}
+function goalCard(full){const g0=goalNow(),done=g0.items.filter(i=>i.ok).length;const nx=GOALS[g0.nextKey];
+const rows=(full?g0.items:g0.items.slice(0,1)).map(i=>`<div class="gi"><div class="gl"><span>${i.lab}</span><b>${i.ok?"Réussi":Math.min(i.v,i.goal)+" / "+i.goal}</b></div><div class="bar"><i style="width:${i.pc}%${i.ok?";background:#2e9e5b":""}"></i></div></div>`).join("");
+return `<section class="panel goal${done===g0.items.length?" won":""}"><p class="gm">Objectif de ${g0.month}</p><h3>${g0.G.t}</h3><p class="sub">${g0.G.why}</p>${rows}${full?`<p class="sub" style="margin-top:10px">${done} objectif${done>1?"s":""} sur ${g0.items.length} réussi${done>1?"s":""}.${nx?` Le mois prochain : <b>${nx.t.toLowerCase()}</b>.`:""}</p>`:`<a class="glink" href="#suivi">Voir tous mes objectifs du mois</a>`}</section>`}
 function calHTML(){const now=new Date(),off=st.calOff||0,base=new Date(now.getFullYear(),now.getMonth()+off,1),y=base.getFullYear(),m=base.getMonth();
 const first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=today();let cells="",g=0,o=0,r=0;
 for(let i=0;i<first;i++)cells+="<span></span>";
@@ -784,7 +810,7 @@ const avg=(()=>{const t0=parse(today())-6*DAYMS;const c=W.filter(w=>parse(w.d)>=
 const rows=[];for(let w=0;w<12;w++){let cells="";for(let i=0;i<7;i++){const dt=new Date(START.getTime()+(w*7+i)*DAYMS),k=ymd(dt),fut=k>today();cells+=`<i title="${dt.getDate()} ${MONTHS[dt.getMonth()]}" style="${fut?"":`background:color-mix(in srgb,var(--acc) ${Math.round(score(k)*100)}%,transparent)`}"></i>`}rows.push(`<span>S${w+1}</span>${cells}`)}
 const rec=REC.map(r=>{const v=st.rec[r[0]]??r[2];const pc=Math.max(0,Math.min(100,(v-r[2])/(r[3]-r[2])*100));return `<div class="rec"><b>${r[1]}</b><input type="number" inputmode="numeric" data-rec="${r[0]}" value="${v}" aria-label="${r[1]} actuel"><div class="bar"><i style="width:${pc}%"></i></div><span>${r[3]}${r[4]}</span></div>`}).join("");
 const last=W.slice(-5).reverse();
-return `<div class="stack">${calHTML()}
+return `<div class="stack">${goalCard(true)}${calHTML()}
 <section class="panel"><h2>Poids</h2><p class="sub">Lundi, mercredi et vendredi, le matin à jeun.</p>
 <div style="display:flex;gap:24px;margin-top:10px"><div><div class="big num">${lastW?fr(lastW.kg):"–"}</div><small class="sub">dernière pesée (kg)</small></div>${avg?`<div><div class="big num" style="color:var(--blue)">${fr(avg)}</div><small class="sub">moyenne 7 jours</small></div>`:""}</div>
 <form class="wform" id="wf"><input type="date" id="wd" value="${today()}" aria-label="Date"><input type="number" id="wk" step="0.1" min="40" max="150" inputmode="decimal" placeholder="kg" aria-label="Poids en kg"><button class="btn" type="submit">Ajouter</button></form>
