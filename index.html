@@ -290,10 +290,18 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .leg i.none{background:var(--bg)}
 #rsheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 #rsheet[hidden]{display:none}
-.chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
-.chip2{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;white-space:nowrap;padding:0 14px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.chip2{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;white-space:nowrap;padding:0 6px;font-size:15px}
 .chip2[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rgrid{display:grid;gap:14px}
+.prodl{list-style:none;margin:8px 0 0;padding:0}
+.prodl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.prodl li:first-child{border-top:0}
+.prodl b{display:block;font-size:17px}
+.prodl small{display:block;color:var(--mute);font-size:14px}
+.prodl .pv{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--acc);background:var(--acc2);padding:3px 9px;border-radius:99px}
+.prodl p{margin:6px 0 2px;font-size:14px}
+.prodl a{font-size:14px;font-weight:600;color:var(--blue)}
 @media(min-width:560px){.rgrid{grid-template-columns:1fr 1fr}}
 .rc{display:grid;padding:0;text-align:left;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 6px 20px rgb(40 30 20/.07);transition:transform .15s}
 .rc:active{transform:scale(.98)}
@@ -480,22 +488,22 @@ migros:()=>`<rect width="320" height="200" fill="#ffe8c2"/><ellipse cx="160" cy=
 maman:()=>`<rect width="320" height="200" fill="#dfe9f7"/>${plate()}<path d="M160 104L160 30A74 74 0 0 0 160 178Z" fill="#81c784"/><path d="M160 104L160 30A74 74 0 0 1 234 104Z" fill="#c98b4a"/><path d="M160 104L234 104A74 74 0 0 1 160 178Z" fill="#f1d48a"/><path d="M160 30V178M160 104H234" stroke="#fff" stroke-width="4"/><text x="118" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">Légumes</text><text x="194" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4e2a0a">Protéine</text><text x="194" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#5d4300">Féculent</text>`};
 const ill=k=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${(ILL[k]||ILL.maman)()}</svg>`;
 const RC=[
-{id:"oats",cat:"pdj",t:"Overnight oats au skyr",sub:"Préparé la veille, prêt au réveil. Tu peux l'emporter à l'école.",min:"5 min la veille",kc:425,pr:28,por:"1 pot",eat:"mat|oats",
-ing:[["Flocons d'avoine","50 g"],["Skyr nature","150 g"],["Lait","150 ml"],["Miel","1 c. à café"],["Banane ou fruits rouges","½ banane ou 1 poignée"]],
-steps:["Dans un pot ou une boîte, mélange le skyr et le lait.","Ajoute les flocons et le miel, puis mélange bien.","Ferme et laisse au frigo toute la nuit.","Le matin, ajoute les fruits dessus. C'est prêt."],
+{id:"oats",cat:"pdj",t:"Overnight oats stracciatella",sub:"Préparé la veille avec ton skyr stracciatella. Tu peux l'emporter à l'école.",min:"5 min la veille",kc:470,pr:29,por:"1 pot",eat:"mat|oats",
+ing:[["Flocons d'avoine","50 g"],["Skyr Stracciatella (Migros)","1 pot (170 g)"],["Lait","150 ml"],["Banane ou fruits rouges","½ banane ou 1 poignée"]],
+steps:["Dans un pot ou une boîte, mélange le skyr et le lait.","Ajoute les flocons, puis mélange bien. Pas besoin de miel : le skyr stracciatella est déjà sucré.","Ferme et laisse au frigo toute la nuit.","Le matin, ajoute les fruits dessus. C'est prêt."],
 tip:"Prépare 2 ou 3 pots d'un coup : ils se gardent 3 jours au frigo. Ça peut remplacer la pause Migros.",src:[["Arla","https://arlafoods.co.uk/recipes/protein-overnight-oats-with-skyr-and-chia-seeds"],["Croq'Kilos","https://www.croq-kilos.com/actus/overnight-oats-proteines-petit-dej-minceur-plaisir"]]},
-{id:"pancakes",cat:"pdj",t:"Pancakes banane-avoine",sub:"3 ingrédients, sans farine. Parfait le week-end.",min:"15 min",kc:500,pr:33,por:"1 personne",eat:"mat|pancakes",
-ing:[["Banane bien mûre","1"],["Œufs","2"],["Flocons d'avoine","40 g"],["Cannelle","1 pincée"],["Skyr nature, à côté","150 g"]],
+{id:"pancakes",cat:"pdj",t:"Pancakes banane-avoine",sub:"3 ingrédients, sans farine, avec ton skyr stracciatella à côté.",min:"15 min",kc:565,pr:35,por:"1 personne",eat:"mat|pancakes",
+ing:[["Banane bien mûre","1"],["Œufs","2"],["Flocons d'avoine","40 g"],["Cannelle","1 pincée"],["Skyr Stracciatella, à côté","1 pot (170 g)"]],
 steps:["Mixe la banane, les œufs, les flocons et la cannelle jusqu'à avoir une pâte lisse.","Fais chauffer une poêle antiadhésive à feu moyen, avec très peu d'huile.","Verse des petits ronds de pâte. Retourne quand des bulles apparaissent (2-3 min), puis 1-2 min de l'autre côté.","Sers avec le skyr et quelques fruits."],
 tip:"Plus la banane est mûre (avec des taches noires), plus c'est sucré naturellement.",src:[["Elle.be","https://www.elle.be/fr/385610-recette-pancakes-healthy-banane.html"]]},
 {id:"eggs",cat:"pdj",t:"Œufs brouillés, pain & dinde",sub:"Le classique du week-end, très riche en protéines.",min:"10 min",kc:425,pr:33,por:"1 personne",eat:"mat|oeufs",
 ing:[["Œufs","3"],["Pain complet","2 tranches"],["Jambon de dinde","2 tranches"],["Tomates cerises (facultatif)","quelques-unes"]],
 steps:["Bats les œufs avec un peu de sel et de poivre.","Verse-les dans une poêle à feu doux et remue sans arrêt 3-4 min : ils doivent rester crémeux.","Fais griller le pain.","Sers avec la dinde et les tomates."],
 tip:"Feu doux = œufs crémeux. À feu fort, ils deviennent secs.",src:[]},
-{id:"migros",cat:"pdj",t:"Combo pause Migros",sub:"Ta pause de 10 h en semaine, prêt en 2 minutes.",min:"2 min",kc:500,pr:32,por:"1 personne",eat:"mat|migros",
-ing:[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],
-steps:["Prends les 3 au rayon frais et boulangerie.","Évite les donuts, croissants et boissons sucrées à côté."],
-tip:"Environ 5 CHF. Si elle est là, prends la version Zero du drink.",src:[]},
+{id:"migros",cat:"pdj",t:"Combo pause Migros",sub:"Ta pause de 10 h en semaine, prêt en 2 minutes.",min:"2 min",kc:535,pr:43,por:"1 personne",eat:"mat|migros",
+ing:[["Oh! High Protein Drink (rayon frais)","1 brique de 500 ml"],["Banane","1"],["Petit pain complet frais (rayon pain)","1 petit pain de 75 g"]],
+steps:["Rayon frais : prends un Oh! High Protein Drink. Choco, banane ou Zero vanille.","Rayon fruits : une banane.","Rayon pain frais : un petit pain complet. S'il n'y en a pas, prends 2 tranches de pain complet."],
+tip:"Environ 4 CHF. Évite les donuts, croissants et boissons sucrées à côté.",src:[["Migipedia","https://migipedia.migros.ch/en/oh-high-protein-choco-drink"]]},
 {id:"pasta",cat:"midi",t:"Boîte de pâtes",sub:"Ton repas de midi les jours d'école. À préparer la veille.",min:"25 min",kc:640,pr:55,por:"1 boîte",eat:"midi|pates",
 ing:[["Pâtes (crues)","100 g"],["Poulet (cru) ou 1 boîte de thon","150 g"],["Sauce tomate","100 g"],["Légumes surgelés","100 g"],["Fromage râpé (facultatif)","10 g"]],
 steps:["Fais cuire les pâtes 10 min dans l'eau salée.","Coupe le poulet en dés et fais-le dorer 8 min à la poêle. Le thon se met tel quel.","Réchauffe les légumes 5 min.","Mélange tout avec la sauce tomate et mets en boîte."],
@@ -524,6 +532,20 @@ tip:"Pavé plus fin ? Enlève 1-2 minutes pour qu'il reste moelleux.",src:[["Nea
 ing:[["Légumes","la moitié de l'assiette"],["Viande, poulet ou poisson","un quart (1,5 paume)"],["Pâtes, riz, semoule ou pain","un quart (1 poing)"]],
 steps:["Commence par la viande et les légumes.","Prends un seul morceau de pain.","Ne te ressers pas en féculents."],
 tip:"Tu n'as rien à changer à la cuisine de ta mère : seulement la façon de remplir l'assiette.",src:[]}];
+
+const PROD=[
+{k:"Laitages",items:[
+["cup","Skyr Stracciatella","Migros · pot","95 kcal · 9,8 g de protéines pour 100 g","Ton préféré. Il est souvent en rupture de stock : prends-en quelques pots d'avance.","https://migipedia.migros.ch/de/forum/produkte/skyr-stracciatella"],
+["cup","YOU Skyr Nature","170 g · 1.80 CHF","Plan B si le stracciatella est en rupture","Ajoute une cuillère de miel ou des fruits pour le goût.","https://migipedia.migros.ch/en/you-skyr-nature"],
+["cup","Oh! High Protein Choco Pudding","200 g · environ 2 CHF","Riche en protéines, sans sucre ajouté","Le dessert idéal du soir si tu as envie de chocolat.","https://migipedia.migros.ch/en/oh-high-protein-choco-pudding"],
+["cup","Migros High Protein Pudding Chocolate","200 g · 1.90 CHF","Riche en protéines","Même usage que le pudding Oh!.","https://migipedia.migros.ch/en/migros-high-protein-pudding-chocolate"]]},
+{k:"Boissons",items:[
+["bottle","Oh! High Protein Drink","500 ml · 1.95 CHF","Environ 250 kcal · 35 g de protéines la brique","Choco, banane, mokka… Le cœur de ta pause de 10 h.","https://migipedia.migros.ch/en/oh-high-protein-choco-drink"],
+["bottle","Oh! High Protein Zero Vanilla","500 ml","Sans sucre ajouté ni édulcorants","La version la plus saine si elle est en rayon.","https://migipedia.migros.ch/en/oh-high-protein-zero-vanilla"],
+["bottle","Oh! High Protein Milk","lait riche en protéines","Plus de protéines qu'un lait normal","Utilise-le dans tes overnight oats pour encore plus de protéines.","https://migipedia.migros.ch/en/oh-high-protein-milk"]]},
+{k:"Pain",items:[
+["bread","Petit pain complet frais","75 g · rayon pain frais","Pour la pause de 10 h","Il n'y en a pas dans toutes les Migros. Sinon : 2 tranches de pain complet.","https://migipedia.migros.ch/fr/forum/produits/vollkornbroetchen-frisch"],
+["bread","Pain de campagne complet","400 g · 3.50 CHF","IP-Suisse, vegan","Pour la maison : tes œufs du week-end et tes croques.","https://migipedia.migros.ch/fr/pain-de-campagne-complet-111486900500"]]}];
 
 S.A.t="Pecs & triceps";S.A.s="Pompes, dips, épaules, triceps, jambes";
 S.B.t="Dos & biceps";S.B.s="Tractions, rowing, biceps, jambes";
@@ -682,9 +704,9 @@ ${R("Petit-déj œufs",["egg","Week-end · environ 425 kcal · 33 g de protéine
 ${R("Collation de 16 h",["cup","Environ 360 kcal · 32 g de protéines"],[["Skyr nature","250 g · 1 grand pot"],["Fruit","1 (banane, pomme…)"],["Amandes","20 g · une petite poignée"]],null,"Plus rapide : un shake de whey avec de l'eau et une banane.")}
 ${R("Pause de 10 h à la Migros",["bottle","Environ 500 kcal · 32 g de protéines"],[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],null,"À éviter : donuts, croissants, Red Bull et Ice Tea sucrés.")}
 </div></section></div>`}
-const EAT=[["mat","Matin / 10 h",[["migros","Combo Migros",500,32,0],["oats","Overnight oats",425,28,0],["pancakes","Pancakes banane",500,33,0],["oeufs","Œufs + pain",425,33,0],["donuts","Donuts + Red Bull",610,6,1]]],
+const EAT=[["mat","Matin / 10 h",[["migros","Combo Migros",535,43,0],["oats","Overnight oats",470,29,0],["pancakes","Pancakes banane",565,35,0],["oeufs","Œufs + pain",425,33,0],["donuts","Donuts + Red Bull",610,6,1]]],
 ["midi","Midi",[["pates","Boîte de pâtes",640,55,0],["bowl","Bowl poulet riz",560,44,0],["chili","Chili con carne",530,36,0],["croque","2 croques",540,37,0],["cantine","Cantine",700,35,0],["pizza","Pizza",800,30,1]]],
-["coll","16 h",[["skyr","Skyr + fruit",360,32,0],["chips","Chips",480,6,1]]],
+["coll","16 h",[["skyr","Skyr stracciatella + fruit",360,21,0],["chips","Chips",480,6,1]]],
 ["soir","Soir",[["maman","Plat de maman",700,40,0],["chicken","Poulet potatoes",430,47,0],["salmon","Saumon riz",610,37,0],["maman2","Maman + resservi",1100,50,1],["baraka","El Baraka",900,40,1]]],
 ["ex","En plus",[["fb","Fromage blanc",150,16,0],["rb","Red Bull sucré",115,0,1],["coca","Coca",140,0,1]]]];
 function vCalc(){
@@ -703,10 +725,11 @@ ${bar(pr,220,120,200,zp,["Pas assez","Parfait","Parfait"],"g de protéines")}
 <section class="panel"><div class="mini${n?" z"+zk:""}"><span><b>${kc} kcal</b> · ${pr} g protéines</span></div>${opts}${n?`<button class="btn ghost" data-a="eatclr" style="margin-top:14px">Tout effacer</button>`:""}</section>
 </div>`}
 
-const CATS=[["pdj","Petit-déj"],["midi","Midi"],["soir","Soir"]];
+const CATS=[["pdj","Petit-déj"],["midi","Midi"],["soir","Soir"],["migros","Migros"]];
 function vRecipes(){const c=st.rcat||"pdj";
 return `<div class="chips" role="group" aria-label="Moment du repas">${CATS.map(([k,l])=>`<button class="chip2" data-a="rcat" data-v="${k}" aria-pressed="${k===c}">${l}</button>`).join("")}</div>
-<div class="rgrid">${RC.filter(r=>r.cat===c).map(r=>`<button class="rc" data-a="ropen" data-v="${r.id}"><span class="rill">${ill(r.id)}</span><span class="rb"><b>${r.t}</b><small>${r.sub}</small><span class="pills"><span>${r.min}</span><span>${r.kc} kcal</span><span class="pp">${r.pr} g protéines</span></span></span></button>`).join("")}</div>`}
+${c==="migros"?vProd():`<div class="rgrid">${RC.filter(r=>r.cat===c).map(r=>`<button class="rc" data-a="ropen" data-v="${r.id}"><span class="rill">${ill(r.id)}</span><span class="rb"><b>${r.t}</b><small>${r.sub}</small><span class="pills"><span>${r.min}</span><span>${r.kc} kcal</span><span class="pp">${r.pr} g protéines</span></span></span></button>`).join("")}</div>`}`}
+function vProd(){return `<p class="sub" style="margin:-4px 0 12px">Tes produits Migros pour le plan. Les prix sont indicatifs et peuvent changer.</p>`+PROD.map(g2=>`<section class="panel" style="margin-bottom:14px"><h3>${g2.k}</h3><ul class="prodl">${g2.items.map(p=>`<li>${ico(p[0]==="bread"?"sand":p[0],p[0]==="cup"?"b":p[0]==="bottle"?"o":"k")}<div><b>${p[1]}</b><small>${p[2]}</small><span class="pv">${p[3]}</span><p>${p[4]}</p><a href="${p[5]}">Voir sur Migros</a></div></li>`).join("")}</ul></section>`).join("")}
 function rsheet(id){const r=RC.find(x=>x.id===id);if(!r)return"";const d=peek(today()),added=r.eat&&(d.menu||{})[r.eat];
 return `<div class="cw rs"><div class="ctop"><button data-a="rclose">Retour</button><b>${CATS.find(c=>c[0]===r.cat)[1]}</b></div>
 <div class="rhero">${ill(r.id)}</div>
