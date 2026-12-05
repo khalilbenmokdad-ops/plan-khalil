@@ -16,3 +16,7 @@ Application web installable (PWA) de coaching street workout, développée pour 
 - Illustrations des exercices générées en SVG par cinématique (angles et cinématique inverse à deux segments).
 - Données stockées localement (`localStorage`), export JSON via l'API Web Share.
 - Hébergement : GitHub Pages.
+
+## Crédits
+
+Illustrations des exercices : [Everkinetic](https://github.com/everkinetic/data), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les fichiers du dossier `ex/` sont redistribués sans modification sous la même licence.

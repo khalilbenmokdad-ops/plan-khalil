@@ -1,5 +1,5 @@
-const CACHE = "plan-khalil-v5";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png"];
+const CACHE = "plan-khalil-v6";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png","./ex/0018-relaxation.svg","./ex/0018-tension.svg","./ex/0021-relaxation.svg","./ex/0021-tension.svg","./ex/0024-relaxation.svg","./ex/0024-tension.svg","./ex/0032-relaxation.svg","./ex/0032-tension.svg","./ex/0038-relaxation.svg","./ex/0038-tension.svg","./ex/0054-relaxation.svg","./ex/0054-tension.svg","./ex/0075-relaxation.svg","./ex/0075-tension.svg","./ex/0077-relaxation.svg","./ex/0077-tension.svg","./ex/0087-relaxation.svg","./ex/0087-tension.svg","./ex/0090-relaxation.svg","./ex/0090-tension.svg","./ex/0113-relaxation.svg","./ex/0113-tension.svg","./ex/0129-relaxation.svg","./ex/0129-tension.svg","./ex/0130-relaxation.svg","./ex/0130-tension.svg","./ex/0188-relaxation.svg","./ex/0188-tension.svg","./ex/0192-relaxation.svg","./ex/0192-tension.svg","./ex/0224-relaxation.svg","./ex/0224-tension.svg","./ex/0227-relaxation.svg","./ex/0227-tension.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

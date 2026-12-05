@@ -247,6 +247,16 @@ details.recipe .in p{margin:12px 0 6px}
 .opt.bad[aria-pressed=true] small{color:inherit}
 table.ing{margin:8px 0 4px}
 table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;text-align:right}
+.ek{position:relative;display:block;width:100%;height:100%;background:#fff;border-radius:inherit}
+.ek img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.ek .r{animation:fa 2.6s ease-in-out infinite}
+.ek .t{animation:fb 2.6s ease-in-out infinite}
+.thumb .ek .r{display:none}
+.thumb .ek .t{animation:none;opacity:1}
+.thumb{background:#fff}
+@media (prefers-reduced-motion:reduce){.ek .r{display:none}}
+.credit{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+.credit a{color:inherit}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -376,7 +386,7 @@ side:{pr:["floor"],e:{p:[112,89],t:200,a:[95,180],a2:[60,120],l:{t:[160,108],b:-
 hip:{pr:["floor"],e:{p:[98,78],t:-94,a:[95,80],l:{t:[124,110],b:-1},l2:[120,178]}},
 tilt:{pr:["floor"],s:{p:[90,103],t:180,a:{t:[88,107]},l:{t:[124,108],b:-1}},e:{p:[90,101],t:177,a:{t:[88,107]},l:{t:[124,108],b:-1}}},
 quad:{pr:["floor"],e:{p:[100,62],t:-90,a:{t:[89,64],b:-1},l2:{t:[100,110]},l:[100,-108]}}};
-function fig(id){const f=F[id];if(!f)return"";const pts=[];const bs=(f.s?drawBody(f.s,"st",pts):"")+drawBody(f.e,"en",pts);
+function stick(id){const f=F[id];if(!f)return"";const pts=[];const bs=(f.s?drawBody(f.s,"st",pts):"")+drawBody(f.e,"en",pts);
 const pr=f.pr||[];if(pr.includes("floor"))pts.push([0,110].map((v,i)=>i?110:pts[0][0]));if(pr.includes("bar"))pts.push([80,-16]);if(pr.includes("dips"))pts.push([100,110]);
 let x0=Math.min(...pts.map(q=>q[0]))-16,x1=Math.max(...pts.map(q=>q[0]))+16,y0=Math.min(...pts.map(q=>q[1]))-14,y1=Math.max(...pts.map(q=>q[1]))+8;
 const R=4/3;let w=x1-x0,h=y1-y0;if(w/h<R){const nw=h*R;x0-=(nw-w)/2;w=nw}else{const nh=w/R;y0-=(nh-h)/2;h=nh}
@@ -395,6 +405,12 @@ const REC=[["pompes","Pompes",6,20,""],["tractions","Tractions",2,9,""],["dips",
 S.A.t="Pecs & triceps";S.A.s="Pompes, dips, épaules, triceps, jambes";
 S.B.t="Dos & biceps";S.B.s="Tractions, rowing, biceps, jambes";
 S.C.t="Épaules & bras";S.C.s="Épaules, biceps, triceps, abdos";
+S.A.ex[2]=["Pompes pieds surélevés",3,"6-8",90,"Pieds sur une chaise : ça vise le haut des pecs et les épaules.","pike"];
+S.B.ex[7]=["Relevés de jambes au sol",3,"10-12",60,"Bas du dos collé au sol, descends lentement.","knee"];
+S.A.ex[4][4]="Assis sur une chaise, coudes serrés, descente lente.";
+const EK={A:["0077","0054","0075","0018","0192","0130",null],B:["0087","0087","0024","0032","0224","0227","0129","0021"],C:["0038","0090","0188","0018","0224",null,null,"0113"]};
+for(const q in EK)EK[q].forEach((n,i)=>{if(n)S[q].ex[i][5]="ek:"+n});
+const fig=id=>String(id).startsWith("ek:")?`<span class="ek"><img class="r" src="ex/${id.slice(3)}-relaxation.svg" alt=""><img class="t" src="ex/${id.slice(3)}-tension.svg" alt=""></span>`:stick(id);
 S.P.t="Posture";S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const WEEK=[[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"C","Bras"],[6,"F","Foot"],[0,null,"Repos"]];
@@ -581,7 +597,7 @@ ${last.length?`<details class="acc" style="margin-top:6px"><summary style="paddi
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
 <div id="impbox" hidden style="margin-top:12px"><label class="sub" for="impfile">Choisis le fichier exporté</label><input type="file" id="impfile" accept=".json,application/json" style="display:block;margin:8px 0 12px;font-size:16px"><label class="sub" for="imptxt">Ou colle le texte exporté</label><textarea id="imptxt" rows="4" style="width:100%;margin-top:6px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea><button class="btn ghost" data-a="imp" style="margin-top:8px">Importer ce texte</button></div>
 <p class="sub" id="expmsg" style="margin-top:10px" aria-live="polite"></p></div></details>
-<p class="foot" id="sync">${syncTxt}</p>
+<p class="foot" id="sync">${syncTxt}</p><p class="credit">Illustrations : <a href="https://github.com/everkinetic/data">Everkinetic</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
 </div>`}
 
 const wro=new ResizeObserver(()=>drawW());
