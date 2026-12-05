@@ -234,6 +234,7 @@ details.recipe .in p{margin:12px 0 6px}
 .mini.z1{background:light-dark(#e3f5ea,#123222);color:light-dark(#1d7a44,#6fdc9c)}
 .mini.z2{background:light-dark(#fde4e1,#3d1714);color:light-dark(#b3261e,#ff8a80)}
 .mini span:last-child{font-weight:700}
+.mini:not([class*=z]){background:var(--panel);border:1px solid var(--line)}
 .slt{margin:0 0 8px;font-weight:700;color:var(--acc);font-size:14px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .opt{display:grid;text-align:left;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:56px}
@@ -294,8 +295,8 @@ body.coaching .timer{display:none}
 <div class="timer" id="timer" role="timer" aria-live="polite"><div style="min-width:0"><small id="tlab" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Repos</small><div class="num" id="tnum">0:00</div></div><div style="display:flex;gap:8px"><button data-a="tplus">+15 s</button><button data-a="tstop">Passer</button></div></div>
 <nav class="tabs" aria-label="Onglets">
 <a href="#aujourdhui" data-t="aujourdhui"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Aujourd'hui</a>
-<a href="#entrainement" data-t="entrainement"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Entraînement</a>
-<a href="#nutrition" data-t="nutrition"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>Nutrition</a>
+<a href="#entrainement" data-t="entrainement"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Sport</a>
+<a href="#nutrition" data-t="nutrition"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>Manger</a>
 <a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 15l4-5 4 3 6-7"/></svg>Suivi</a>
 </nav>
 <div id="coach" hidden role="dialog" aria-modal="true" aria-label="Mode coach"></div>
@@ -398,7 +399,7 @@ S.P.t="Posture";S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const WEEK=[[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"C","Bras"],[6,"F","Foot"],[0,null,"Repos"]];
 const dur=x=>Math.round((x==="P"?0:7)+S[x].ex.reduce((a,e)=>a+e[1]*(40+e[3]),0)/60);
-const HELP="L'appli te guide exercice par exercice : tu fais ta série, tu notes tes reps, tu appuies sur Valider. Le repos se lance tout seul, puis on passe à la suite.";
+const HELP="Tu fais ta série, tu appuies sur Valider, le repos se lance tout seul.";
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const CK='<span class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -456,7 +457,7 @@ ${row("tog","p",d.p,"Routine posture","7 min, tous les jours")}
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
 <section class="panel"><div class="tgt"><div><div class="num">${d.f?"2 650":"2 400"}</div><small>kcal</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">${fr(gl*0.25)} L</div><small>d'eau</small></div></div></section>
 <button class="btn ghost" data-a="reset">${resetArm?"Confirmer : effacer la journée":"Remettre la journée à zéro"}</button>`;
-return `<div class="stack">${hero}${guide}${list}${extra}</div>`}
+return `<div class="stack">${hero}${list}</div>`}
 
 function vTrain(){
 const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
@@ -468,12 +469,10 @@ let card;
 if(x){const t=setsOf(x),dn=isToday?doneOf(d,x):0;
 const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${e[1]} séries × ${e[2]}</small></span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
 card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${S[x].t}</h2><p class="sub">${S[x].ex.length} exercices · environ ${dur(x)} min</p>${isToday?`<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>`:""}<button class="btn" data-a="coach" data-v="${x}">${isToday?(dn>=t?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"):"Voir l'entraînement"}</button><p class="sub help">${HELP}</p></section>
-<details class="panel acc"><summary>Échauffement avant de commencer (7 min)</summary><div class="in"><ol class="plain">${WARM.map(w=>`<li>${w}</li>`).join("")}</ol></div></details>
 <section class="panel"><h3>Au programme</h3><ul class="exl" style="margin-top:6px">${rows}</ul></section>`}
 else{const foot=sel===6;card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
 <section class="panel"><h3>Routine posture</h3><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${e[1]} × ${e[2]}</small></span><span class="cnt"></span></button></li>`).join("")}</ul></section>`}
-return `<p class="sub" style="margin:-10px 0 12px">Ton programme est le même chaque semaine. Touche un jour pour voir ce qui est prévu.</p><div class="week" role="group" aria-label="Jours de la semaine">${strip}</div><div class="stack">${card}
-<details class="panel acc"><summary>Quand passer au niveau supérieur</summary><div class="in"><ul class="plain"><li>Tu atteins le haut de la fourchette sur toutes les séries : rends l'exercice plus dur la fois suivante.</li><li>Pompes ou dips 4 × 12 : ajoute le gilet lesté.</li><li>Tractions 5 × 5 : passe à 4 × 6-8.</li><li>Toutes les 8 semaines : une semaine plus légère.</li></ul></div></details></div>`}
+return `<div class="week" role="group" aria-label="Jours de la semaine">${strip}</div><div class="stack">${card}</div>`}
 
 const IC={water:'<path d="M7 3h10l-1.6 17.2a1 1 0 0 1-1 .8H9.6a1 1 0 0 1-1-.8z"/><path d="M7.7 10h8.6"/>',
 bottle:'<path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z"/><path d="M8 12h8v5H8z"/>',
@@ -540,7 +539,29 @@ ${R("Petit-déj œufs",["egg","Week-end · environ 425 kcal · 33 g de protéine
 ${R("Collation de 16 h",["cup","Environ 360 kcal · 32 g de protéines"],[["Skyr nature","250 g · 1 grand pot"],["Fruit","1 (banane, pomme…)"],["Amandes","20 g · une petite poignée"]],null,"Plus rapide : un shake de whey avec de l'eau et une banane.")}
 ${R("Pause de 10 h à la Migros",["bottle","Environ 500 kcal · 32 g de protéines"],[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],null,"À éviter : donuts, croissants, Red Bull et Ice Tea sucrés.")}
 </div></section></div>`}
-function vNut(){const sub=st.nsub||"menu";return `<div class="seg two" role="group" aria-label="Nutrition"><button data-a="nsub" data-v="menu" aria-pressed="${sub==="menu"}">Mon menu</button><button data-a="nsub" data-v="rec" aria-pressed="${sub==="rec"}">Mes recettes</button></div>`+(sub==="rec"?vRec():vMenu())}
+const EAT=[["mat","Matin / 10 h",[["migros","Combo Migros",500,32,0],["oeufs","3 œufs + pain",425,33,0],["donuts","Donuts + Red Bull",610,6,1]]],
+["midi","Midi",[["pates","Boîte de pâtes",640,55,0],["cantine","Cantine",700,35,0],["pizza","Pizza",800,30,1]]],
+["coll","16 h",[["skyr","Skyr + fruit",360,32,0],["chips","Chips",480,6,1]]],
+["soir","Soir",[["maman","Plat de maman",700,40,0],["maman2","Maman + resservi",1100,50,1],["baraka","El Baraka",900,40,1]]],
+["ex","En plus",[["fb","Fromage blanc",150,16,0],["rb","Red Bull sucré",115,0,1],["coca","Coca",140,0,1]]]];
+function vNut(){
+const d=peek(today()),M=d.menu||{};let kc=0,pr=0,n=0;const bad=[];
+EAT.forEach(([sl,,o])=>o.forEach(x=>{if(M[sl+"|"+x[0]]){kc+=x[2];pr+=x[3];n++;if(x[4])bad.push(x[1])}}));
+const zk=kc<2100?0:kc<=2700?1:2,zp=pr<120?0:pr<=200?1:2;
+const verdict=!n?"Touche ce que tu as mangé aujourd'hui.":zk===2?"Trop."+(bad.length?" Enlève : "+bad.join(", ").toLowerCase()+".":""):zk===0?"Pas encore assez. Continue de remplir ta journée.":zp===0?"Il manque des protéines : ajoute un skyr ou du fromage blanc.":bad.length?"Bien, mais évite : "+bad.join(", ").toLowerCase()+".":"Parfait.";
+const pc=(v,max)=>Math.min(100,v/max*100);
+const bar=(v,max,lo,hi,z,label,unit)=>`<div class="gauge"><div class="gtop"><span class="num">${v}<small> ${unit}</small></span>${n?`<span class="gz z${z}">${label[z]}</span>`:""}</div><div class="gbar" style="--lo:${pc(lo,max)}%;--hi:${pc(hi,max)}%"><i style="left:${pc(v,max)}%"></i></div></div>`;
+const opts=EAT.map(([sl,lab,o])=>`<div class="slot"><p class="slt">${lab}</p><div class="opts">${o.map(x=>`<button class="opt${x[4]?" bad":""}" data-a="eat" data-v="${sl}|${x[0]}" aria-pressed="${!!M[sl+"|"+x[0]]}"><b>${x[1]}</b><small>${x[2]} kcal</small></button>`).join("")}</div></div>`).join("");
+return `<div class="stack">
+<section class="panel calc${n&&zk===1&&zp>=1&&!bad.length?" ok":""}"><h2>Ma journée</h2>
+${bar(kc,3400,2100,2700,zk,["Pas assez","Parfait","Trop"],"kcal")}
+${bar(pr,220,120,200,zp,["Pas assez","Parfait","Parfait"],"g de protéines")}
+<p class="verdict">${verdict}</p></section>
+<section class="panel"><div class="mini${n?" z"+zk:""}"><span><b>${kc} kcal</b> · ${pr} g protéines</span></div>${opts}${n?`<button class="btn ghost" data-a="eatclr" style="margin-top:14px">Tout effacer</button>`:""}</section>
+<section class="panel"><h2>Ma recette : boîte de pâtes</h2><p class="sub">Pour 1 boîte · environ 640 kcal · 55 g de protéines</p>
+<table class="ing"><tr><td>Pâtes (crues)</td><td>100 g</td></tr><tr><td>Poulet (cru) ou 1 boîte de thon</td><td>150 g</td></tr><tr><td>Sauce tomate</td><td>100 g</td></tr><tr><td>Légumes surgelés</td><td>100 g</td></tr></table>
+<ol class="plain" style="margin-top:12px"><li>Cuis les pâtes 10 min.</li><li>Cuis le poulet en dés 8 min à la poêle (le thon, tel quel).</li><li>Mélange tout avec la sauce et les légumes.</li><li>Mets en boîte. Au frigo, 3 jours max.</li></ol></section>
+</div>`}
 
 function vTrack(){
 const W=[...st.weights].sort((a,b)=>a.d<b.d?-1:1);
@@ -556,13 +577,6 @@ return `<div class="stack">
 <div class="fig" id="wfig"><svg id="wsvg" role="img" aria-label="Courbe de poids"></svg></div>
 ${last.length?`<details class="acc" style="margin-top:6px"><summary style="padding:0">Dernières pesées</summary><table>${last.map(w=>`<tr><td>${parse(w.d).getDate()} ${MONTHS[parse(w.d).getMonth()]}</td><td>${fr(w.kg)} kg <button class="chk" style="display:inline-flex;min-height:36px;margin-left:8px" data-a="delw" data-v="${esc(w.d)}">Suppr.</button></td></tr>`).join("")}</table></details>`:""}</section>
 <section class="panel"><h2>Records</h2><p class="sub">Ton max actuel, à mettre à jour aux semaines 4, 8 et 12. À droite : l'objectif de juin 2027.</p><div style="margin-top:8px">${rec}</div></section>
-<section class="panel"><h2>Régularité</h2><p class="sub">Une case par jour : plus elle est orange, plus ta journée est validée.</p><div class="cal"><span></span>${["L","M","M","J","V","S","D"].map(x=>`<span>${x}</span>`).join("")}${rows.join("")}</div></section>
-<details class="panel acc"><summary>Quand ajuster les calories</summary><div class="in"><p class="sub">À regarder toutes les 2-3 semaines.</p><table>
-<tr><td>Poids stable, tour de taille qui baisse</td><td>On continue</td></tr>
-<tr><td>Poids qui baisse de plus de 0,5 kg par semaine, ou force qui baisse</td><td>+150 kcal</td></tr>
-<tr><td>Poids et tour de taille qui ne bougent pas</td><td>−150 kcal</td></tr>
-<tr><td>Poids et tour de taille qui montent</td><td>−200 kcal</td></tr></table>
-<p class="sub" style="margin-top:10px">Photos de face et de profil le premier lundi du mois. Tour de taille et tour de bras toutes les 2 semaines.</p></div></details>
 <details class="panel acc"><summary>Sauvegarde de tes données</summary><div class="in"><p class="sub">Exporte tes données pour les garder en sécurité, les passer sur un nouveau téléphone, ou me les envoyer pour un bilan.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
 <div id="impbox" hidden style="margin-top:12px"><label class="sub" for="impfile">Choisis le fichier exporté</label><input type="file" id="impfile" accept=".json,application/json" style="display:block;margin:8px 0 12px;font-size:16px"><label class="sub" for="imptxt">Ou colle le texte exporté</label><textarea id="imptxt" rows="4" style="width:100%;margin-top:6px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea><button class="btn ghost" data-a="imp" style="margin-top:8px">Importer ce texte</button></div>
@@ -610,7 +624,7 @@ function openCoach(x,i){if(i===undefined){const d=peek(today());i=S[x].ex.findIn
 function closeCoach(){g=null;$("coach").hidden=true;document.body.classList.remove("coaching");if(tEnd>Date.now())$("timer").classList.add("show");render()}
 function renderCoach(){if(!g)return;$("coach").innerHTML=coachView();tick(true)}
 
-const TITLES={aujourdhui:"Aujourd'hui",entrainement:"Entraînement",nutrition:"Nutrition",suivi:"Suivi"};
+const TITLES={aujourdhui:"Aujourd'hui",entrainement:"Sport",nutrition:"Manger",suivi:"Suivi"};
 function route(){const h=location.hash.slice(1);return TITLES[h]?h:"aujourdhui"}
 function render(){const r=route(),now=new Date();$("ttl").textContent=TITLES[r];$("dt").textContent=`${DAYS[now.getDay()]} ${now.getDate()} ${MONTHS[now.getMonth()]}`;
 document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.t===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -652,6 +666,8 @@ if(a==="cprev"){if(g.i>0){g.i--;g.rep=null;g.msg="";stopT();renderCoach()}return
 if(a==="cnext"){g.rep=null;g.msg="";stopT();if(g.i<S[g.x].ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(a==="sess"){cur=v;render();return}
 if(a==="day"){selDay=+v;render();return}
+if(a==="eat"){const d=log(today());d.menu=d.menu||{};d.menu[v]=!d.menu[v];save();render();return}
+if(a==="eatclr"){const d=log(today());d.menu={};save();render();return}
 if(a==="nsub"){st.nsub=v;save();render();scrollTo(0,0);return}
 if(a==="pick"){const[sl,id]=v.split("|");st.menu=st.menu||DEFMENU(false);st.menu[sl]=id;save();render();return}
 if(a==="mex"){st.menu=st.menu||DEFMENU(false);st.menu.ex=st.menu.ex||{};st.menu.ex[v]=st.menu.ex[v]?0:1;save();render();return}
