@@ -435,6 +435,7 @@ nav.tabs a[aria-current=page] img{filter:none;opacity:1;transform:translateY(-2p
 .seg button[aria-pressed=true],.chip2[aria-pressed=true]{box-shadow:0 4px 12px rgb(0 0 0/.15)}
 .rc,.pcard{border-radius:22px}
 .fin .num{font-size:72px;color:var(--acc)}
+.hic{width:1em;height:1em;vertical-align:-.12em;margin-left:4px}
 </style>
 
 <style>
@@ -730,7 +731,9 @@ if(s2.k==="w"){const w0=kgOf(id),stp=WT[id]?WT[id][1]:2;return `Passe de ${fr(w0
 const n=s2.lv[lvl+1];return n?`Nouveau niveau : ${n[0]} (${n[1]}).`:"Ajoute 2,5 kg dans ton gilet lesté."}
 S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
-const WEEK=[[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"C","Bras"],[6,"F","Foot"],[0,null,"Repos"]];
+const FOOT_SUN="2027-02-01";
+const isFoot=d=>d.getDay()===5||(d.getDay()===0&&ymd(d)>=FOOT_SUN);
+const weekOf=mon=>{const sun=new Date(mon.getTime()+6*864e5),sf=isFoot(sun);return [[1,"A","Pecs"],[2,"B","Dos"],[3,null,"Repos"],[4,"C","Bras"],[5,"F","Foot"],[6,null,"Repos"],[0,sf?"F":null,sf?"Foot":"Repos"]]};
 const dur=x=>Math.round((x==="P"?0:7)+S[x].ex.reduce((a,e)=>a+e[1]*(40+e[3]),0)/60);
 const HELP="L'appli te montre l'exercice. Tu le fais, tu appuies sur « J'ai fini », et la pause se lance toute seule.";
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -741,7 +744,7 @@ const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=n=>String(n).replace(".",",");
-const sessFor=d=>({1:"A",3:"B",5:"C"})[d.getDay()]||null;
+const sessFor=d=>({1:"A",2:"B",4:"C"})[d.getDay()]||null;
 const nextSess=d=>{for(let i=1;i<8;i++){const x=new Date(d.getTime()+i*864e5),q=sessFor(x);if(q)return[x,q]}return null};
 const DAYMS=864e5,LS="plan-khalil-v1";
 let st={v:1,logs:{},weights:[],perf:{},courses:{},rec:{},upd:0};
@@ -773,12 +776,12 @@ const days=Math.round((parse(k)-START)/DAYMS),wk=days>=0?Math.floor(days/7)+1:0;
 const sess=sessFor(now),R=30,C=2*Math.PI*R;
 const intro=days<0?`Démarrage lundi 7 décembre, dans ${-days} jour${-days>1?"s":""}`:`Semaine ${wk} · jour ${days+1}`;
 const x=sess||"P",t=setsOf(x),dn=doneOf(d,x),full=dn>=t;
-const ns=nextSess(now),isSat=now.getDay()===6;
+const ns=nextSess(now),isSat=isFoot(now);
 const ring=`<div class="mring" title="Journée validée"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="${R}" fill="none" stroke="color-mix(in srgb,currentColor 18%,transparent)" stroke-width="7"/><circle cx="36" cy="36" r="${R}" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}"/></svg><span>${sc}%</span></div>`;
 const hero=sess?`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${S[sess].t}</h2><p class="sub">${S[sess].ex.length} exercices · environ ${dur(sess)} min</p></div>${ring}</div>
 <div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>
 <button class="btn" data-a="coach" data-v="${sess}">${full?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"}</button><p class="sub help">${HELP}</p></section>`
-:`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${isSat?"Foot":"Repos"}</h2><p class="sub">${isSat?"Ton match ou entraînement de foot. Pas de street aujourd'hui.":"Les muscles grandissent pendant le repos."}${ns?` Prochaine séance : ${DN[ns[0].getDay()].toLowerCase()}, ${S[ns[1]].t.toLowerCase()}.`:""}</p></div>${ring}</div>
+:`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${isSat?"Foot <img class=\"hic\" src=\"ex/ui/soccer.png\" alt=\"\">":"Repos"}</h2><p class="sub">${isSat?"Ton match ou entraînement de foot. Pas de street aujourd'hui.":"Les muscles grandissent pendant le repos."}${ns?` Prochaine séance : ${DN[ns[0].getDay()].toLowerCase()}, ${S[ns[1]].t.toLowerCase()}.`:""}</p></div>${ring}</div>
 <button class="btn" data-a="coach" data-v="P">${dn>=t?"Posture faite, revoir":"Faire la posture (7 min)"}</button></section>`;
 const miss=parts(k).map(p=>p[2]).filter(Boolean);const missCard=sc>=100?`<section class="panel okc"><img class="corner" src="ex/ui/party.png" alt=""><b>Journée validée à 100 %</b><p class="sub" style="margin:4px 0 0">Tout est coché. Bravo.</p></section>`:`<section class="panel missc"><img class="corner" src="ex/ui/sparkles.png" alt=""><b>Pour atteindre 100 %, il te manque :</b><ul class="plain" style="margin-top:6px">${miss.map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 const guide=st.guide?"":`<section class="panel guide"><h3>Comment ça marche</h3><ol class="steps"><li><b>Dans la journée</b>, coche ce que tu fais dans « Ta journée » ci-dessous.</li><li><b>Le soir</b>, appuie sur le gros bouton orange pour commencer l'entraînement.</li><li><b>Pour chaque série</b>, note tes reps et appuie sur Valider. Le repos démarre tout seul.</li></ol><button class="btn ghost" data-a="guideok">J'ai compris</button></section>`;
@@ -807,15 +810,15 @@ return `<div class="stack">${hero}${photo}${missCard}${journeyCard()}${goalCard(
 function vTrain(){
 const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
 const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((wd+6)%7));
-const strip=WEEK.map(([w,x,lab],i)=>{const dt=new Date(mon.getTime()+i*DAYMS),kk=ymd(dt),dd=peek(kk);const ok=x&&x!=="F"?doneOf(dd,x)>=setsOf(x):false;
+const strip=weekOf(mon).map(([w,x,lab],i)=>{const dt=new Date(mon.getTime()+i*DAYMS),kk=ymd(dt),dd=peek(kk);const ok=x&&x!=="F"?doneOf(dd,x)>=setsOf(x):false;
 return `<button class="day${w===sel?" sel":""}${w===wd?" today":""}${x&&x!=="F"?" work":""}" data-a="day" data-v="${w}" aria-pressed="${w===sel}"><span class="dl">${DN[w].slice(0,3)}</span><span class="dn">${dt.getDate()}</span><span class="dt">${ok?"Fait":lab}</span></button>`}).join("");
-const x=({1:"A",3:"B",5:"C"})[sel];const isToday=sel===wd;
+const x=({1:"A",2:"B",4:"C"})[sel];const isToday=sel===wd;
 let card;
 if(x){const t=setsOf(x),dn=isToday?doneOf(d,x):0;
 const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}${e[8]==="w"&&WT[e[6]]?" · "+fr(kgOf(e[6]))+" kg":""}</small>${e[6]&&readyFor(e[6])?`<span class="rdy">Niveau suivant débloqué</span>`:""}</span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
 card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${S[x].t}</h2><p class="sub">${S[x].ex.length} exercices · environ ${dur(x)} min</p>${isToday?`<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>`:""}<button class="btn" data-a="coach" data-v="${x}">${isToday?(dn>=t?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"):"Voir l'entraînement"}</button><p class="sub help">${HELP}</p></section>
 <section class="panel"><h3>Au programme</h3><ul class="exl" style="margin-top:6px">${rows}</ul></section>`}
-else{const foot=sel===6;card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
+else{const foot=isFoot(new Date(mon.getTime()+((sel+6)%7)*DAYMS));card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot <img class=\"hic\" src=\"ex/ui/soccer.png\" alt=\"\">":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
 <section class="panel"><h3>Routine posture</h3><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}</small></span><span class="cnt"></span></button></li>`).join("")}</ul></section>`}
 const ph=phaseNow(),wk=weekNo();const tl=PHASES.map((p,i)=>`<div class="ph${p===ph?" on":""}"><b>${i+1}. ${p.n}</b><small>${["déc-janv","févr-mars","avr-juin"][i]}</small></div>`).join("");
 const phaseCard=`<section class="panel phc"><div class="phl">${tl}</div><p class="sub" style="margin-top:10px">Semaine ${wk} · ${ph.d}${S.deload?" <b>Cette semaine est légère : moitié moins de séries pour récupérer.</b>":""}</p></section>`;
@@ -839,12 +842,12 @@ const meals=day.map(m=>`<li class="meal">${ico(m[4],m[5])}<div><small class="mt"
 const rec=(icon,c,title,meta,body)=>`<details class="panel recipe"><summary>${ico(icon,c)}<span><b>${title}</b><small>${meta}</small></span><span class="plus"></span></summary><div class="in">${body}</div></details>`;
 const rules=[["0","boisson sucrée","Versions zéro uniquement"],["1","protéine par repas","Au moins une paume de main"],["2,5 L","d'eau par jour","Deux gourdes de 1 L"],["1","repas plaisir","Par semaine, sans culpabilité"]];
 return `<div class="stack">
-<section class="tiles"><div class="tile o"><span class="num">${new Date().getDay()===6?"2 650":"2 400"}</span><small>kcal par jour</small></div><div class="tile k"><span class="num">155 g</span><small>de protéines</small></div><div class="tile b"><span class="num">2,5 L</span><small>d'eau</small></div></section>
+<section class="tiles"><div class="tile o"><span class="num">${isFoot(new Date())?"2 650":"2 400"}</span><small>kcal par jour</small></div><div class="tile k"><span class="num">155 g</span><small>de protéines</small></div><div class="tile b"><span class="num">2,5 L</span><small>d'eau</small></div></section>
 <section><div class="sechead"><h2>Ton menu ${we?"du week-end":"de la semaine"}</h2><span class="pill big">${tot} g de protéines</span></div><ul class="meals">${meals}</ul></section>
 <button class="btn ghost" data-a="nsub" data-v="rec">Voir mes recettes et calculer ma journée</button>
 <section><h2 class="sechead">Tes règles d'or</h2><div class="rules">${rules.map(r=>`<div class="rule"><span class="num">${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join("")}</div></section>
 <details class="panel acc"><summary>Liste de courses</summary><div class="in"><div class="shop">${SHOP.map((x,i)=>`<button class="chk" data-a="shop" data-v="${i}" aria-pressed="${!!st.courses[i]}">${x}</button>`).join("")}</div><div style="margin-top:10px"><button class="btn ghost" data-a="shopclr">Tout décocher</button></div></div></details>
-<details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée et coche « Jour de foot » dans Aujourd'hui.</p></div></details>
+<details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée. Ton foot, c'est le vendredi, et aussi le dimanche à partir de février : ces jours-là, ton objectif passe à 2 650 kcal.</p></div></details>
 </div>`}
 
 
@@ -853,7 +856,7 @@ const FOOD=[["mat","10 h · ou matin le week-end",[["migros","Combo Migros",500,
 ["coll","16 h",[["skyr","Skyr + fruit + amandes",360,32,0,""],["shake","Shake whey + banane",220,25,0,""],["chips","Paquet de chips",480,6,1,""],["rien2","Rien",0,0,0,""]]],
 ["soir","Soir",[["maman","Plat de maman",700,40,0,"Assiette équilibrée"],["maman2","Plat de maman + resservi",1100,50,1,"Deuxième assiette"],["baraka","Sandwich El Baraka",900,40,1,""],["pizza2","Pizza entière",1100,45,1,""]]]];
 const EXTRA=[["fb","Fromage blanc le soir",150,16,0],["rbz","Red Bull Sugarfree",5,0,0],["rb","Red Bull sucré",115,0,1],["coca","Canette de Coca",140,0,1],["barre","Barre chocolatée",250,3,1],["donut","Donut",250,3,1]];
-const DEFMENU=we=>({mat:we?"oeufs":"migros",midi:we?"croque":"pp",coll:"skyr",soir:"maman",ex:{fb:1},foot:false});
+const DEFMENU=we=>({mat:we?"oeufs":"migros",midi:we?"croque":"pp",coll:"skyr",soir:"maman",ex:{fb:1},foot:isFoot(new Date())});
 const findF=(slot,id)=>(FOOD.find(f=>f[0]===slot)[2].find(o=>o[0]===id));
 function gauge(v,min,max,lo,hi,unit,labels){const pc=x=>Math.max(0,Math.min(100,(x-min)/(max-min)*100));const z=v<lo?0:v<=hi?1:2;
 return `<div class="gauge"><div class="gtop"><span class="num">${v.toLocaleString("fr-CH").replace(/ | /g," ")}<small> ${unit}</small></span><span class="gz z${z}">${labels[z]}</span></div><div class="gbar" style="--lo:${pc(lo)}%;--hi:${pc(hi)}%"><i style="left:${pc(v)}%"></i></div><div class="gleg"><span>${labels[0]}</span><span>${Math.round(lo)}-${Math.round(hi)} ${unit}</span><span>${labels[2]}</span></div></div>`}
