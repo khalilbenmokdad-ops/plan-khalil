@@ -62,7 +62,7 @@ h3{font-size:22px;font-weight:700}
 .hero-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .mring{width:72px;height:72px;position:relative;flex:none}
 .mring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.mring span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px}
+.mring span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:19px}
 .hero .bar{margin:16px 0 6px}
 .hero .btn{margin-top:16px}
 .todo{list-style:none;margin:6px 0 0;padding:0}
@@ -364,6 +364,9 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .dl.up{color:var(--acc)}
 #mf input[type=number]{width:auto;flex:1;min-width:0}
 .photo{border:2px solid var(--acc)}
+.missc{padding:14px 18px}
+.missc li::first-letter{text-transform:uppercase}
+.okc{border:2px solid #2e9e5b;background:light-dark(#e3f5ea,#123222)}
 .bak{border:2px dashed var(--line)}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
@@ -681,7 +684,15 @@ const log=k=>st.logs[k]||(st.logs[k]={w:0,m:{},z:false,p:false,f:false,s:{}});
 const peek=k=>st.logs[k]||{w:0,m:{},s:{}};
 const setsOf=x=>S[x].ex.reduce((a,e)=>a+e[1],0);
 const doneOf=(d,x)=>S[x].ex.reduce((a,e,i)=>a+Math.min((d.s||{})[x+i]||0,e[1]),0);
-function score(k){const d=peek(k);const p=[Math.min((d.w||0)/(d.f?12:10),1),Object.values(d.m||{}).filter(Boolean).length/4,d.z?1:0,d.p?1:0];const cand=new Set();const sc=sessFor(parse(k));if(sc)cand.add(sc);Object.keys(d.s||{}).forEach(q=>{if(q[0]!=="P")cand.add(q[0])});if(cand.size)p.push(Math.max(...[...cand].map(x=>d.tot&&d.tot[x]?Math.min(1,(d.dn[x]||0)/d.tot[x]):doneOf(d,x)/setsOf(x))));return p.reduce((a,b)=>a+b,0)/p.length}
+function parts(k){const d=peek(k),sc=sessFor(parse(k)),m=d.m||{},w=d.w||0,P=[];
+P.push(["water",Math.min(w/10,1),w<10?`${10-w} verre${10-w>1?"s":""} d'eau`:""]);
+const ml=[["pdj","pause de 10 h"],["midi","midi"],["coll","collation"],["soir","soir"]].filter(x=>!m[x[0]]).map(x=>x[1]);
+P.push(["meals",(4-ml.length)/4,ml.length?"repas : "+ml.join(", "):""]);
+P.push(["z",d.z?1:0,d.z?"":"zéro boisson sucrée"]);
+P.push(["p",d.p?1:0,d.p?"":"routine posture"]);
+if(sc){const v=d.tot&&d.tot[sc]?Math.min(1,(d.dn[sc]||0)/d.tot[sc]):doneOf(d,sc)/setsOf(sc);P.push(["s",v,v<1?"la séance":""])}
+return P}
+function score(k){const P=parts(k);return P.reduce((a,p)=>a+p[1],0)/P.length}
 function setSync(t){syncTxt=t;const e=$("sync");if(e)e.textContent=t}
 function save(){st.upd=Date.now();try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,800)}
 async function push(){if(!ref)return;if(writing){again=true;return}writing=true;try{await ref.set(JSON.parse(JSON.stringify(st)));setSync("Synchronisé avec ton compte")}catch(e){setSync("Enregistré sur cet appareil")}writing=false;if(again){again=false;push()}}
@@ -700,8 +711,9 @@ const hero=sess?`<section class="hero"><div class="hero-top"><div><p class="sub"
 <button class="btn" data-a="coach" data-v="${sess}">${full?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"}</button><p class="sub help">${HELP}</p></section>`
 :`<section class="hero"><div class="hero-top"><div><p class="sub">${DN[now.getDay()]} · ${intro}</p><h2>${isSat?"Foot":"Repos"}</h2><p class="sub">${isSat?"Ton match ou entraînement de foot. Pas de street aujourd'hui.":"Les muscles grandissent pendant le repos."}${ns?` Prochaine séance : ${DN[ns[0].getDay()].toLowerCase()}, ${S[ns[1]].t.toLowerCase()}.`:""}</p></div>${ring}</div>
 <button class="btn" data-a="coach" data-v="P">${dn>=t?"Posture faite, revoir":"Faire la posture (7 min)"}</button></section>`;
+const miss=parts(k).map(p=>p[2]).filter(Boolean);const missCard=sc>=100?`<section class="panel okc"><b>Journée validée à 100 %</b><p class="sub" style="margin:4px 0 0">Tout est coché. Bravo.</p></section>`:`<section class="panel missc"><b>Pour atteindre 100 %, il te manque :</b><ul class="plain" style="margin-top:6px">${miss.map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 const guide=st.guide?"":`<section class="panel guide"><h3>Comment ça marche</h3><ol class="steps"><li><b>Dans la journée</b>, coche ce que tu fais dans « Ta journée » ci-dessous.</li><li><b>Le soir</b>, appuie sur le gros bouton orange pour commencer l'entraînement.</li><li><b>Pour chaque série</b>, note tes reps et appuie sur Valider. Le repos démarre tout seul.</li></ol><button class="btn ghost" data-a="guideok">J'ai compris</button></section>`;
-const gl=d.f?12:10,w=d.w||0;
+const gl=10,w=d.w||0;
 const row=(a,v,on,title,sub)=>`<li><button class="trow" data-a="${a}" data-v="${v}" aria-pressed="${!!on}"><span><b>${title}</b><small>${sub}</small></span>${CK}</button></li>`;
 const m=d.m||{};
 const we=[0,6].includes(now.getDay());
@@ -720,7 +732,7 @@ const extra=`<section class="panel"><div class="trow" style="min-height:auto;pad
 <button class="btn ghost" data-a="reset">${resetArm?"Confirmer : effacer la journée":"Remettre la journée à zéro"}</button>`;
 const isPhotoDay=(k===ymd(START))||(now.getDay()===1&&now.getDate()<=7&&k>ymd(START));
 const photo=isPhotoDay&&st.photoDone!==k?`<section class="panel photo"><b>Jour de photos et de mesures</b><ol class="plain" style="margin-top:6px"><li>Le matin à jeun, pèse-toi.</li><li>Photo de face et de profil, relâché, même endroit et même lumière.</li><li>Tour de taille et tour de bras, à noter dans Suivi.</li></ol><button class="btn ghost" data-a="photook" style="margin-top:10px">C'est fait</button></section>`:"";
-return `<div class="stack">${hero}${photo}${goalCard(false)}${list}</div>`}
+return `<div class="stack">${hero}${photo}${missCard}${goalCard(false)}${list}</div>`}
 
 function vTrain(){
 const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
@@ -874,7 +886,7 @@ return `<section class="panel"><div class="calh"><button class="cnb" data-a="cal
 <div class="leg"><span><i class="g"></i>Bonne journée (80 % et +)</span><span><i class="o"></i>Moyen (40-79 %)</span><span><i class="r"></i>À améliorer (moins de 40 %)</span><span><i class="none"></i>Rien coché</span></div>
 ${g+o+r?`<p class="sub" style="margin-top:10px">Ce mois-ci : <b style="color:#1d7a44">${g} vert${g>1?"s":""}</b> · <b style="color:#b86a00">${o} orange${o>1?"s":""}</b> · <b style="color:#b3261e">${r} rouge${r>1?"s":""}</b></p>`:""}</section>`}
 function syncMeal(d,key){const[sl,id]=key.split("|");const map={mat:"pdj",midi:"midi",coll:"coll",soir:"soir"};if(!map[sl])return;const o=(EAT.find(q=>q[0]===sl)||[0,0,[]])[2].find(x=>x[0]===id);if(!o)return;
-const any=EAT.find(q=>q[0]===sl)[2].some(x=>d.menu[sl+"|"+x[0]]&&!x[4]);d.m=d.m||{};d.m[map[sl]]=any}
+const any=EAT.find(q=>q[0]===sl)[2].some(x=>d.menu[sl+"|"+x[0]]&&!x[4]);d.m=d.m||{};if(any)d.m[map[sl]]=true}
 function measHTML(){const M=[...(st.meas||[])].sort((a,b)=>a.d<b.d?-1:1),f=M[0],l=M[M.length-1];
 const delta=(k)=>f&&l&&M.length>1&&f[k]&&l[k]?(l[k]-f[k]):null;const dt=delta("t"),db=delta("b");
 const fmt=v=>v==null?"":`<small class="dl ${v<0?"dn":"up"}">${v>0?"+":""}${fr(v.toFixed(1))} cm depuis le début</small>`;
