@@ -75,7 +75,7 @@ h3{font-size:22px;font-weight:700}
 .ck svg{width:16px;height:16px;opacity:0}
 [aria-pressed=true] .ck,.ck.on{background:var(--acc);border-color:var(--acc)}
 [aria-pressed=true] .ck svg,.ck.on svg{opacity:1}
-[aria-pressed=true] b{color:var(--mute);text-decoration:line-through}
+.trow[aria-pressed=true] b{color:var(--mute);text-decoration:line-through}
 .step{display:flex;align-items:center;gap:6px;flex:none}
 .step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;font-weight:600;line-height:1}
 .step .num{font-size:26px;font-weight:800;min-width:1.6em;text-align:center;color:var(--blue)}
@@ -213,6 +213,39 @@ details.recipe .in p{margin:12px 0 6px}
 .rule .num{display:block;font-size:34px;font-weight:800;color:var(--acc)}
 .rule b{display:block}
 .rule small{color:var(--mute);font-size:13px}
+.seg.two{grid-template-columns:1fr 1fr}
+.calc{position:relative}
+.calc.ok{border:2px solid #2e9e5b}
+.gauge{margin-top:16px}
+.gtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gtop .num{font-size:34px;font-weight:800}
+.gtop small{font-size:15px;font-weight:600;color:var(--mute);font-family:"Barlow",sans-serif}
+.gz{font-weight:700;padding:3px 10px;border-radius:99px;font-size:14px;white-space:nowrap}
+.gz.z0{background:light-dark(#fff3d6,#3a2e10);color:light-dark(#8a5a00,#ffc857)}
+.gz.z1{background:light-dark(#e3f5ea,#123222);color:light-dark(#1d7a44,#6fdc9c)}
+.gz.z2{background:light-dark(#fde4e1,#3d1714);color:light-dark(#b3261e,#ff8a80)}
+.gbar{position:relative;height:14px;border-radius:99px;margin:10px 0 6px;background:linear-gradient(90deg,light-dark(#ffd98a,#7a5a14) 0 var(--lo),light-dark(#7fd3a1,#2e7d52) var(--lo) var(--hi),light-dark(#f4a39b,#8a2e27) var(--hi) 100%)}
+.gbar i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--panel);transform:translate(-50%,-50%);transition:left .4s}
+.gleg{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);gap:6px}
+.verdict{margin:16px 0 10px;font-weight:600;font-size:16px}
+.slot+.slot{margin-top:16px}
+.mini{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:3;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;margin:-4px 0 16px;font-size:15px;box-shadow:0 4px 14px rgb(0 0 0/.12)}
+.mini.z0{background:light-dark(#fff3d6,#3a2e10);color:light-dark(#8a5a00,#ffc857)}
+.mini.z1{background:light-dark(#e3f5ea,#123222);color:light-dark(#1d7a44,#6fdc9c)}
+.mini.z2{background:light-dark(#fde4e1,#3d1714);color:light-dark(#b3261e,#ff8a80)}
+.mini span:last-child{font-weight:700}
+.slt{margin:0 0 8px;font-weight:700;color:var(--acc);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.opt{display:grid;text-align:left;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:56px}
+.opt b{font-weight:600;font-size:15px;line-height:1.2}
+.opt small{color:var(--mute);font-size:12px}
+.opt.bad small{color:light-dark(#b3261e,#ff8a80)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt[aria-pressed=true] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.opt.bad[aria-pressed=true]{background:light-dark(#b3261e,#ff8a80);border-color:light-dark(#b3261e,#ff8a80);color:light-dark(#fff,#2a0d0b)}
+.opt.bad[aria-pressed=true] small{color:inherit}
+table.ing{margin:8px 0 4px}
+table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;text-align:right}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -451,7 +484,7 @@ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 egg:'<path d="M12 3c3.5 0 6 5 6 9.5a6 6 0 0 1-12 0C6 8 8.5 3 12 3z"/>',
 sand:'<path d="M3 11l9-6 9 6z"/><path d="M4 11h16v3H4zM3 14h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'};
 const ico=(k,c)=>`<span class="ic ${c}"><svg viewBox="0 0 24 24">${IC[k]}</svg></span>`;
-function vNut(){
+function vMenu(){
 const we=[0,6].includes(new Date().getDay());
 const day=we?[["9 h","Petit-déj maison","3 œufs, 2 tranches de pain complet, 2 tranches de dinde.",30,"egg","o"],["12 h","Croque-monsieur","2 croques dinde-emmental au air fryer, avec une salade.",38,"sand","o"],["16 h","Collation","250 g de skyr + 1 fruit + une poignée d'amandes.",25,"cup","b"],["19h30","Plat de maman","1/4 protéine, 1/4 féculent, 1/2 légumes. Un seul morceau de pain.",40,"plate","k"],["22 h","Si tu as faim","200 g de fromage blanc ou de skyr.",15,"moon","g"]]
 :[["7 h","Au réveil","Un grand verre d'eau. Une banane si tu as faim.",0,"water","b"],["10 h","Pause Migros","Oh! High Protein Drink + banane + petit pain complet.",30,"bottle","o"],["12 h","Ta boîte de pâtes","Préparée la veille : pâtes + poulet, thon ou bœuf + légumes.",45,"box","o"],["16 h","Collation","250 g de skyr + 1 fruit + une poignée d'amandes.",25,"cup","b"],["19h30","Plat de maman","1/4 protéine, 1/4 féculent, 1/2 légumes. Un seul morceau de pain.",40,"plate","k"],["22 h","Si tu as faim","200 g de fromage blanc ou de skyr.",15,"moon","g"]];
@@ -462,15 +495,52 @@ const rules=[["0","boisson sucrée","Versions zéro uniquement"],["1","protéine
 return `<div class="stack">
 <section class="tiles"><div class="tile o"><span class="num">${new Date().getDay()===6?"2 650":"2 400"}</span><small>kcal par jour</small></div><div class="tile k"><span class="num">155 g</span><small>de protéines</small></div><div class="tile b"><span class="num">2,5 L</span><small>d'eau</small></div></section>
 <section><div class="sechead"><h2>Ton menu ${we?"du week-end":"de la semaine"}</h2><span class="pill big">${tot} g de protéines</span></div><ul class="meals">${meals}</ul></section>
-<section><h2 class="sechead">Tes recettes</h2><div class="stack">
-${rec("box","o","Boîte de pâtes","Jours d'école · 650 kcal · 45 g de protéines",`<p><b>La formule</b></p><ul class="plain"><li><b>Pâtes :</b> 100 g crues, complètes si possible</li><li><b>Protéine :</b> 150 g de poulet, 1 boîte de thon ou 150 g de bœuf haché</li><li><b>Légumes :</b> une bonne poignée, surgelés c'est parfait</li><li><b>Sauce :</b> sauce tomate ou 1 cuillère d'huile d'olive, pas de crème</li></ul><p><b>3 idées</b></p><ol class="plain"><li>Bolo maison : bœuf haché, sauce tomate, oignon, carottes</li><li>Thon-tomate : thon, sauce tomate, poivrons ou courgettes</li><li>Poulet-pesto : poulet en dés, brocoli, 1 cuillère de pesto</li></ol><p class="sub">Prépare 2-3 boîtes le dimanche soir et le mercredi soir. Elles se gardent 3 jours au frigo.</p>`)}
-${rec("sand","o","Croque-monsieur au air fryer","Week-end · 550 kcal · 38 g de protéines",`<p><b>Pour 2 croques</b></p><ul class="plain"><li>4 tranches de pain complet</li><li>4 tranches de jambon de dinde</li><li>2 tranches d'emmental</li><li>Un peu de moutarde, si tu aimes</li></ul><p><b>Préparation</b></p><ol class="plain"><li>Monte les croques : pain, moutarde, dinde, emmental, pain.</li><li>Air fryer à 180 °C pendant 7-8 min, retourne-les à mi-cuisson.</li><li>Sers avec une salade ou des crudités.</li></ol><p class="sub">Version croque-madame : un œuf au plat dessus, +6 g de protéines.</p>`)}
-${rec("bottle","b","Pause de 10 h à la Migros","Environ 5 CHF · 30 g de protéines",`<p><b>Le combo :</b> Oh! High Protein Drink 500 ml + banane + petit pain complet.</p><p><b>Aussi bien</b></p><ul class="plain"><li>Skyr nature ou Oh! High Protein yogourt</li><li>Sandwich poulet ou thon</li><li>Birchermüesli, pomme</li></ul><p><b>À éviter</b></p><ul class="plain"><li>Donuts, croissants, pains au chocolat</li><li>Red Bull, Ice Tea, jus sucrés</li><li>Barres chocolatées</li></ul>`)}
-</div></section>
+<button class="btn ghost" data-a="nsub" data-v="rec">Voir mes recettes et calculer ma journée</button>
 <section><h2 class="sechead">Tes règles d'or</h2><div class="rules">${rules.map(r=>`<div class="rule"><span class="num">${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join("")}</div></section>
 <details class="panel acc"><summary>Liste de courses</summary><div class="in"><div class="shop">${SHOP.map((x,i)=>`<button class="chk" data-a="shop" data-v="${i}" aria-pressed="${!!st.courses[i]}">${x}</button>`).join("")}</div><div style="margin-top:10px"><button class="btn ghost" data-a="shopclr">Tout décocher</button></div></div></details>
 <details class="panel acc"><summary>Jour de foot</summary><div class="in"><p class="sub">1 h 30 à 2 h avant : une banane et un sandwich au thon ou à la dinde. Ajoute 50 cl d'eau dans la journée et coche « Jour de foot » dans Aujourd'hui.</p></div></details>
 </div>`}
+
+
+const FOOD=[["mat","10 h · ou matin le week-end",[["migros","Combo Migros",500,32,0,"Oh! Drink + banane + petit pain"],["oeufs","Petit-déj œufs",425,33,0,"3 œufs + pain complet + dinde"],["avoine","Bol d'avoine",600,40,0,"Flocons + whey + banane"],["donuts","Donuts + Red Bull",610,6,1,"Ton ancienne habitude"],["rien0","Rien",0,0,0,""]]],
+["midi","Midi",[["pp","Pâtes poulet",640,55,0,"Ta boîte du midi"],["pt","Pâtes thon",605,50,0,"Ta boîte du midi"],["pb","Pâtes bœuf haché",775,50,0,"Ta boîte du midi"],["croque","2 croque-monsieur",540,37,0,"Air fryer, week-end"],["cantine","Plat de la cantine",700,35,0,"Avec viande ou poisson"],["pizza","3 tranches de pizza",800,30,1,""],["rien1","Rien",0,0,0,""]]],
+["coll","16 h",[["skyr","Skyr + fruit + amandes",360,32,0,""],["shake","Shake whey + banane",220,25,0,""],["chips","Paquet de chips",480,6,1,""],["rien2","Rien",0,0,0,""]]],
+["soir","Soir",[["maman","Plat de maman",700,40,0,"Assiette équilibrée"],["maman2","Plat de maman + resservi",1100,50,1,"Deuxième assiette"],["baraka","Sandwich El Baraka",900,40,1,""],["pizza2","Pizza entière",1100,45,1,""]]]];
+const EXTRA=[["fb","Fromage blanc le soir",150,16,0],["rbz","Red Bull Sugarfree",5,0,0],["rb","Red Bull sucré",115,0,1],["coca","Canette de Coca",140,0,1],["barre","Barre chocolatée",250,3,1],["donut","Donut",250,3,1]];
+const DEFMENU=we=>({mat:we?"oeufs":"migros",midi:we?"croque":"pp",coll:"skyr",soir:"maman",ex:{fb:1},foot:false});
+const findF=(slot,id)=>(FOOD.find(f=>f[0]===slot)[2].find(o=>o[0]===id));
+function gauge(v,min,max,lo,hi,unit,labels){const pc=x=>Math.max(0,Math.min(100,(x-min)/(max-min)*100));const z=v<lo?0:v<=hi?1:2;
+return `<div class="gauge"><div class="gtop"><span class="num">${v.toLocaleString("fr-CH").replace(/ | /g," ")}<small> ${unit}</small></span><span class="gz z${z}">${labels[z]}</span></div><div class="gbar" style="--lo:${pc(lo)}%;--hi:${pc(hi)}%"><i style="left:${pc(v)}%"></i></div><div class="gleg"><span>${labels[0]}</span><span>${Math.round(lo)}-${Math.round(hi)} ${unit}</span><span>${labels[2]}</span></div></div>`}
+function vRec(){
+const we=[0,6].includes(new Date().getDay());const M=st.menu||(st.menu=DEFMENU(we));M.ex=M.ex||{};
+let kc=0,pr=0;const bad=[];
+FOOD.forEach(([slot])=>{const o=findF(slot,M[slot]);if(o){kc+=o[2];pr+=o[3];if(o[4])bad.push(o[1])}});
+EXTRA.forEach(e=>{if(M.ex[e[0]]){kc+=e[2];pr+=e[3];if(e[4])bad.push(e[1])}});
+const bump=M.foot?250:0,lo=2100+bump,hi=2700+bump;
+let verdict;
+if(kc<lo)verdict="Pas assez mangé pour prendre du muscle. Ajoute la collation de 16 h ou le fromage blanc du soir.";
+else if(kc>hi)verdict="Trop de calories, c'est ce qui fait le ventre."+(bad.length?" Enlève en priorité : "+bad.join(", ").toLowerCase()+".":" Prends une assiette plus petite le soir.");
+else if(pr<120)verdict="Les calories sont bonnes, mais il manque des protéines. Ajoute un skyr ou du fromage blanc.";
+else verdict=bad.length?"Calories et protéines ok, mais évite : "+bad.join(", ").toLowerCase()+".":"Journée parfaite pour ton objectif. C'est exactement ça qu'il faut.";
+const good=kc>=lo&&kc<=hi&&pr>=120&&!bad.length;
+const slots=FOOD.map(([slot,label,opts])=>`<div class="slot"><p class="slt">${label}</p><div class="opts">${opts.map(o=>`<button class="opt${o[4]?" bad":""}" data-a="pick" data-v="${slot}|${o[0]}" aria-pressed="${M[slot]===o[0]}"><b>${o[1]}</b><small>${o[2]?o[2]+" kcal · "+o[3]+" g prot.":"0 kcal"}${o[4]?" · à éviter":""}</small></button>`).join("")}</div></div>`).join("");
+const extras=`<div class="slot"><p class="slt">En plus (boissons, grignotage)</p><div class="opts">${EXTRA.map(e=>`<button class="opt${e[4]?" bad":""}" data-a="mex" data-v="${e[0]}" aria-pressed="${!!M.ex[e[0]]}"><b>${e[1]}</b><small>${e[2]} kcal${e[3]?" · "+e[3]+" g prot.":""}${e[4]?" · à éviter":""}</small></button>`).join("")}</div></div>`;
+const R=(title,meta,ing,steps,tip)=>`<details class="panel recipe"><summary><span class="ic o"><svg viewBox="0 0 24 24">${IC[meta[0]]}</svg></span><span><b>${title}</b><small>${meta[1]}</small></span><span class="plus"></span></summary><div class="in"><table class="ing">${ing.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td></tr>`).join("")}</table>${steps?`<p><b>Préparation</b></p><ol class="plain">${steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${tip?`<p class="sub">${tip}</p>`:""}</div></details>`;
+return `<div class="stack">
+<section class="panel calc${good?" ok":""}"><h2>Calcule ta journée</h2><p class="sub">Choisis ce que tu manges aujourd'hui. La jauge te dit si c'est trop, pas assez ou parfait.</p>
+${gauge(kc,1200,3600,lo,hi,"kcal",["Pas assez","Parfait","Trop"])}
+${gauge(pr,0,220,120,200,"g de protéines",["Pas assez","Parfait","Largement"])}
+<p class="verdict">${verdict}</p>
+<div class="trow" style="min-height:auto;padding:4px 0 0"><span><b>Jour de foot</b><small>+250 kcal autorisées</small></span><button class="sw" data-a="mfoot" aria-pressed="${!!M.foot}" aria-label="Jour de foot"></button></div></section>
+<section class="panel"><div class="mini z${kc<lo?0:kc<=hi?1:2}"><span><b>${kc.toLocaleString("fr-CH").replace(/\u202f|\u00a0/g," ")} kcal</b> · ${pr} g de protéines</span><span>${kc<lo?"Pas assez":kc<=hi?(pr<120?"Manque de protéines":"Parfait"):"Trop"}</span></div>${slots}${extras}<button class="btn ghost" data-a="mreset" style="margin-top:14px">Remettre ma journée type</button><p class="sub" style="margin-top:10px;font-size:13px">Valeurs approximatives. Pour les produits emballés, l'étiquette fait foi.</p></section>
+<section><h2 class="sechead">Mes recettes</h2><div class="stack">
+${R("Boîte de pâtes",["box","Pour 1 boîte · environ 640 kcal · 55 g de protéines"],[["Pâtes (crues)","100 g · 1/5 du paquet"],["Poulet (cru)","150 g · 1 gros filet"],["ou thon","1 boîte égouttée"],["ou bœuf haché (cru)","150 g"],["Sauce tomate","100 g · 4-5 c. à soupe"],["Légumes surgelés","100 g · 1 grosse poignée"],["Fromage râpé","10 g · 1 c. à soupe"]],["Fais cuire les pâtes 10 min dans l'eau salée.","Pendant ce temps, fais cuire le poulet en dés ou le bœuf haché 8 min à la poêle. Le thon se met tel quel.","Fais réchauffer les légumes 5 min à la poêle.","Mélange tout avec la sauce tomate et mets en boîte.","Au frigo, 3 jours maximum. Réchauffe 2 min au micro-ondes."],"Pour 3 boîtes : 300 g de pâtes, 450 g de poulet ou bœuf (ou 3 boîtes de thon), 300 g de sauce, 300 g de légumes.")}
+${R("Croque-monsieur au air fryer",["sand","Pour 2 croques · environ 540 kcal · 37 g de protéines"],[["Pain complet","4 tranches"],["Jambon de dinde","4 tranches"],["Emmental","2 tranches"],["Moutarde","un peu, si tu aimes"]],["Monte les croques : pain, moutarde, dinde, emmental, pain.","Air fryer à 180 °C pendant 7-8 min, retourne-les à mi-cuisson.","Sers avec une salade ou des crudités."],"Version croque-madame : un œuf au plat dessus, +6 g de protéines.")}
+${R("Petit-déj œufs",["egg","Week-end · environ 425 kcal · 33 g de protéines"],[["Œufs","3"],["Pain complet","2 tranches"],["Jambon de dinde","2 tranches"]],["Fais les œufs brouillés ou au plat, 3-4 min à la poêle.","Fais griller le pain et ajoute la dinde."],"")}
+${R("Collation de 16 h",["cup","Environ 360 kcal · 32 g de protéines"],[["Skyr nature","250 g · 1 grand pot"],["Fruit","1 (banane, pomme…)"],["Amandes","20 g · une petite poignée"]],null,"Plus rapide : un shake de whey avec de l'eau et une banane.")}
+${R("Pause de 10 h à la Migros",["bottle","Environ 500 kcal · 32 g de protéines"],[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],null,"À éviter : donuts, croissants, Red Bull et Ice Tea sucrés.")}
+</div></section></div>`}
+function vNut(){const sub=st.nsub||"menu";return `<div class="seg two" role="group" aria-label="Nutrition"><button data-a="nsub" data-v="menu" aria-pressed="${sub==="menu"}">Mon menu</button><button data-a="nsub" data-v="rec" aria-pressed="${sub==="rec"}">Mes recettes</button></div>`+(sub==="rec"?vRec():vMenu())}
 
 function vTrack(){
 const W=[...st.weights].sort((a,b)=>a.d<b.d?-1:1);
@@ -582,6 +652,11 @@ if(a==="cprev"){if(g.i>0){g.i--;g.rep=null;g.msg="";stopT();renderCoach()}return
 if(a==="cnext"){g.rep=null;g.msg="";stopT();if(g.i<S[g.x].ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(a==="sess"){cur=v;render();return}
 if(a==="day"){selDay=+v;render();return}
+if(a==="nsub"){st.nsub=v;save();render();scrollTo(0,0);return}
+if(a==="pick"){const[sl,id]=v.split("|");st.menu=st.menu||DEFMENU(false);st.menu[sl]=id;save();render();return}
+if(a==="mex"){st.menu=st.menu||DEFMENU(false);st.menu.ex=st.menu.ex||{};st.menu.ex[v]=st.menu.ex[v]?0:1;save();render();return}
+if(a==="mfoot"){st.menu=st.menu||DEFMENU(false);st.menu.foot=!st.menu.foot;save();render();return}
+if(a==="mreset"){st.menu=DEFMENU([0,6].includes(new Date().getDay()));save();render();return}
 if(a==="guideok"){st.guide=1;save();render();return}
 if(a==="exp"){doExport();return}
 if(a==="impshow"){const bx=$("impbox");if(bx)bx.hidden=!bx.hidden;return}
