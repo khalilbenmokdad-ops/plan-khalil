@@ -278,6 +278,8 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .cd.o{background:#f0a020;border-color:#f0a020;color:#1a1200}
 .cd.r{background:#d64235;border-color:#d64235;color:#fff}
 .cd.fut{opacity:.45}
+.cd.live{background:var(--panel)}
+#mf input[type=date]{flex:1.2}
 .cd.pre{opacity:.25;background:transparent;border-style:dashed}
 .cd.st:not(.g):not(.o):not(.r){border:2px solid var(--acc);color:var(--acc);opacity:1;background:var(--acc2)}
 .cd.tod{outline:3px solid var(--ink);outline-offset:1px}
@@ -355,6 +357,14 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .ph small{color:var(--mute);font-size:12px}
 .ph.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ph.on small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.mgrid small{display:block}
+.dl{font-weight:700;font-size:13px}
+.dl.dn{color:#1d7a44}
+.dl.up{color:var(--acc)}
+#mf input[type=number]{width:auto;flex:1;min-width:0}
+.photo{border:2px solid var(--acc)}
+.bak{border:2px dashed var(--line)}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -708,7 +718,9 @@ ${sess?`<li><div class="trow"><span><b>Séance</b><small>${S[sess].t} · ${dn} /
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
 <section class="panel"><div class="tgt"><div><div class="num">${d.f?"2 650":"2 400"}</div><small>kcal</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">${fr(gl*0.25)} L</div><small>d'eau</small></div></div></section>
 <button class="btn ghost" data-a="reset">${resetArm?"Confirmer : effacer la journée":"Remettre la journée à zéro"}</button>`;
-return `<div class="stack">${hero}${goalCard(false)}${list}</div>`}
+const isPhotoDay=(k===ymd(START))||(now.getDay()===1&&now.getDate()<=7&&k>ymd(START));
+const photo=isPhotoDay&&st.photoDone!==k?`<section class="panel photo"><b>Jour de photos et de mesures</b><ol class="plain" style="margin-top:6px"><li>Le matin à jeun, pèse-toi.</li><li>Photo de face et de profil, relâché, même endroit et même lumière.</li><li>Tour de taille et tour de bras, à noter dans Suivi.</li></ol><button class="btn ghost" data-a="photook" style="margin-top:10px">C'est fait</button></section>`:"";
+return `<div class="stack">${hero}${photo}${goalCard(false)}${list}</div>`}
 
 function vTrain(){
 const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?wd:selDay;
@@ -845,7 +857,7 @@ const MDEF={t:"Garde le rythme",why:"Continue sur ta lancée.",items:[["sess",12
 function goalNow(){const n=new Date(),key=n.getFullYear()+"-"+pad(n.getMonth()+1);const sk=ymd(START);const G=GOALS[key]||(key<"2026-12"?GOALS["2026-12"]:MDEF);
 const y=n.getFullYear(),m=n.getMonth();const days=[];for(let dd=1;dd<=31;dd++){const dt=new Date(y,m,dd);if(dt.getMonth()!==m)break;const k=ymd(dt);if(k>=sk&&k<=today()&&st.logs[k])days.push(k)}
 const val=t=>{if(t.startsWith("rec:")){const r=REC.find(x=>x[0]===t.slice(4));return st.rec[t.slice(4)]??(r?r[2]:0)}
-return days.filter(k=>{const d=st.logs[k];if(t==="z")return d.z;if(t==="water")return (d.w||0)>=10;if(t==="posture")return d.p;if(t==="meals")return Object.values(d.m||{}).filter(Boolean).length>=4;if(t==="green")return score(k)>=.8;if(t==="sess")return ["A","B","C"].some(x=>doneOf(d,x)>=setsOf(x));return false}).length};
+return days.filter(k=>{const d=st.logs[k];if(t==="z")return d.z;if(t==="water")return (d.w||0)>=10;if(t==="posture")return d.p;if(t==="meals")return Object.values(d.m||{}).filter(Boolean).length>=4;if(t==="green")return score(k)>=.8;if(t==="sess")return ["A","B","C"].some(x=>d.tot&&d.tot[x]?(d.dn[x]||0)>=d.tot[x]:doneOf(d,x)>=setsOf(x));return false}).length};
 return {G,month:MONTHS[m],nextKey:(m===11?(y+1)+"-01":y+"-"+pad(m+2)),items:G.items.map(([t,goal,lab])=>{const v=val(t);return{v,goal,lab,ok:v>=goal,pc:Math.min(100,Math.round(v/goal*100))}})}}
 function goalCard(full){const g0=goalNow(),done=g0.items.filter(i=>i.ok).length;const nx=GOALS[g0.nextKey];
 const rows=(full?g0.items:g0.items.slice(0,1)).map(i=>`<div class="gi"><div class="gl"><span>${i.lab}</span><b>${i.ok?"Réussi":Math.min(i.v,i.goal)+" / "+i.goal}</b></div><div class="bar"><i style="width:${i.pc}%${i.ok?";background:#2e9e5b":""}"></i></div></div>`).join("");
@@ -855,12 +867,21 @@ const first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=today();let ce
 for(let i=0;i<first;i++)cells+="<span></span>";
 const sk=ymd(START);
 for(let dd=1;dd<=nd;dd++){const k=ymd(new Date(y,m,dd)),pre=k<sk,fut=k>tk,has=!!st.logs[k]&&!fut&&!pre,sc=has?Math.round(score(k)*100):0;
-const c=pre?"pre":fut?"fut":!has?"none":sc>=80?"g":sc>=40?"o":"r";if(c==="g")g++;if(c==="o")o++;if(c==="r")r++;
+const c=pre?"pre":fut?"fut":!has?"none":sc>=80?"g":k===tk?"live":sc>=40?"o":"r";if(c==="g")g++;if(c==="o")o++;if(c==="r")r++;
 cells+=`<span class="cd ${c}${k===tk?" tod":""}${k===sk?" st":""}" title="${has?sc+" %":""}"><b>${dd}</b>${has?`<small>${sc}%</small>`:k===sk?`<small>Départ</small>`:""}</span>`}
 return `<section class="panel"><div class="calh"><button class="cnb" data-a="cal" data-v="-1" aria-label="Mois d'avant">‹</button><h2>${MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)} ${y}</h2><button class="cnb" data-a="cal" data-v="1" aria-label="Mois d'après">›</button></div>
 <div class="calg">${["L","M","M","J","V","S","D"].map(x=>`<span class="cw2">${x}</span>`).join("")}${cells}</div>
 <div class="leg"><span><i class="g"></i>Bonne journée (80 % et +)</span><span><i class="o"></i>Moyen (40-79 %)</span><span><i class="r"></i>À améliorer (moins de 40 %)</span><span><i class="none"></i>Rien coché</span></div>
 ${g+o+r?`<p class="sub" style="margin-top:10px">Ce mois-ci : <b style="color:#1d7a44">${g} vert${g>1?"s":""}</b> · <b style="color:#b86a00">${o} orange${o>1?"s":""}</b> · <b style="color:#b3261e">${r} rouge${r>1?"s":""}</b></p>`:""}</section>`}
+function syncMeal(d,key){const[sl,id]=key.split("|");const map={mat:"pdj",midi:"midi",coll:"coll",soir:"soir"};if(!map[sl])return;const o=(EAT.find(q=>q[0]===sl)||[0,0,[]])[2].find(x=>x[0]===id);if(!o)return;
+const any=EAT.find(q=>q[0]===sl)[2].some(x=>d.menu[sl+"|"+x[0]]&&!x[4]);d.m=d.m||{};d.m[map[sl]]=any}
+function measHTML(){const M=[...(st.meas||[])].sort((a,b)=>a.d<b.d?-1:1),f=M[0],l=M[M.length-1];
+const delta=(k)=>f&&l&&M.length>1&&f[k]&&l[k]?(l[k]-f[k]):null;const dt=delta("t"),db=delta("b");
+const fmt=v=>v==null?"":`<small class="dl ${v<0?"dn":"up"}">${v>0?"+":""}${fr(v.toFixed(1))} cm depuis le début</small>`;
+return `<section class="panel"><h2>Mensurations</h2><p class="sub">Toutes les 2 semaines, le matin, avec un mètre ruban. Tour de taille au niveau du nombril, tour de bras contracté.</p>
+<div class="mgrid"><div><span class="big num">${l&&l.t?fr(l.t):"–"}</span><small class="sub">tour de taille (cm)</small>${fmt(dt)}</div><div><span class="big num">${l&&l.b?fr(l.b):"–"}</span><small class="sub">tour de bras (cm)</small>${fmt(db)}</div></div>
+<form class="wform" id="mf"><input type="date" id="md" value="${today()}" aria-label="Date"><input type="number" id="mt" step="0.5" min="50" max="150" inputmode="decimal" placeholder="Taille" aria-label="Tour de taille en cm"><input type="number" id="mb" step="0.5" min="20" max="60" inputmode="decimal" placeholder="Bras" aria-label="Tour de bras en cm"><button class="btn" type="submit">OK</button></form>
+${M.length?`<details class="acc"><summary style="padding:0">Toutes les mesures</summary><table>${[...M].reverse().map(m=>`<tr><td>${parse(m.d).getDate()} ${MONTHS[parse(m.d).getMonth()]}</td><td>${m.t?fr(m.t)+" cm":"–"} · ${m.b?fr(m.b)+" cm":"–"} <button class="chk" style="display:inline-flex;min-height:36px;margin-left:8px" data-a="delm" data-v="${esc(m.d)}">Suppr.</button></td></tr>`).join("")}</table></details>`:""}</section>`}
 function vTrack(){
 const W=[...st.weights].sort((a,b)=>a.d<b.d?-1:1);
 const lastW=W.length?W[W.length-1]:null;
@@ -874,6 +895,7 @@ return `<div class="stack">${goalCard(true)}${calHTML()}
 <form class="wform" id="wf"><input type="date" id="wd" value="${today()}" aria-label="Date"><input type="number" id="wk" step="0.1" min="40" max="150" inputmode="decimal" placeholder="kg" aria-label="Poids en kg"><button class="btn" type="submit">Ajouter</button></form>
 <div class="fig" id="wfig"><svg id="wsvg" role="img" aria-label="Courbe de poids"></svg></div>
 ${last.length?`<details class="acc" style="margin-top:6px"><summary style="padding:0">Dernières pesées</summary><table>${last.map(w=>`<tr><td>${parse(w.d).getDate()} ${MONTHS[parse(w.d).getMonth()]}</td><td>${fr(w.kg)} kg <button class="chk" style="display:inline-flex;min-height:36px;margin-left:8px" data-a="delw" data-v="${esc(w.d)}">Suppr.</button></td></tr>`).join("")}</table></details>`:""}</section>
+${(()=>{const le=st.lastExp?Math.round((parse(today())-parse(st.lastExp))/DAYMS):null;return today()>ymd(START)&&(le==null||le>=7)?`<section class="panel bak"><b>Pense à sauvegarder tes données</b><p class="sub" style="margin:4px 0 10px">${le==null?"Tu n'as encore jamais fait de sauvegarde.":"Dernière sauvegarde il y a "+le+" jours."} Une fois par semaine, c'est plus sûr.</p><button class="btn" data-a="exp">Exporter maintenant</button><p class="sub" id="expmsg" style="margin-top:8px"></p></section>`:""})()}${measHTML()}
 <section class="panel"><h2>Records</h2><p class="sub">Ton max actuel, à mettre à jour aux semaines 4, 8 et 12. À droite : l'objectif de juin 2027.</p><div style="margin-top:8px">${rec}</div></section>
 <details class="panel acc"><summary>Sauvegarde de tes données</summary><div class="in"><p class="sub">Exporte tes données pour les garder en sécurité, les passer sur un nouveau téléphone, ou me les envoyer pour un bilan.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
@@ -925,8 +947,9 @@ return `<div class="cw"><div class="ctop"><button data-a="cclose">Fermer</button
 ${lvlBox}<div class="setbox">${dots}<span>${setline}</span></div>
 ${prevBox}${ask}${action}
 <div class="cnav"><button class="btn ghost" data-a="cprev" ${g.i?"":"disabled"}>Exercice d'avant</button><button class="btn ghost" data-a="cnext">${nx?"Passer cet exercice":"Terminer"}</button></div></div>`}
-function openCoach(x,i){applyProgram();if(i===undefined){const d=peek(today());i=S[x].ex.findIndex((e,j)=>((d.s||{})[x+j]||0)<e[1]);if(i<0)i=0}g={x,i,end:false,rep:null,msg:""};document.body.classList.add("coaching");$("coach").hidden=false;renderCoach();$("coach").scrollTop=0}
-function closeCoach(){g=null;$("coach").hidden=true;document.body.classList.remove("coaching");if(tEnd>Date.now())$("timer").classList.add("show");render()}
+let wl=null;
+function openCoach(x,i){applyProgram();try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{})}catch(e){}if(i===undefined){const d=peek(today());i=S[x].ex.findIndex((e,j)=>((d.s||{})[x+j]||0)<e[1]);if(i<0)i=0}g={x,i,end:false,rep:null,msg:""};document.body.classList.add("coaching");$("coach").hidden=false;renderCoach();$("coach").scrollTop=0}
+function closeCoach(){try{wl&&wl.release();wl=null}catch(e){}g=null;$("coach").hidden=true;document.body.classList.remove("coaching");if(tEnd>Date.now())$("timer").classList.add("show");render()}
 function renderCoach(){if(!g)return;$("coach").innerHTML=coachView();tick(true)}
 
 const TITLES={aujourdhui:"Aujourd'hui",entrainement:"Sport",nutrition:"Manger",suivi:"Suivi"};
@@ -943,7 +966,7 @@ function startT(sec,lab){if(!sec)return;try{actx=actx||new (window.AudioContext|
 function stopT(){clearInterval(tInt);tInt=null;tEnd=0;$("timer").classList.remove("show");if(g)renderCoach()}
 
 function msg(t){const m=$("expmsg");if(m)m.textContent=t}
-function doExport(){const json=JSON.stringify(st),name="plan-khalil-"+today()+".json";
+function doExport(){st.lastExp=today();save();const json=JSON.stringify(st),name="plan-khalil-"+today()+".json";
 try{const f=new File([json],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Plan Khalil"}).then(()=>msg("Export envoyé.")).catch(()=>{});return}}catch(e){}
 let ok=false;try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}
 try{navigator.clipboard.writeText(json).then(()=>msg((ok?"Fichier téléchargé. ":"")+"Données copiées aussi : tu peux les coller dans un message."),()=>msg(ok?"Fichier téléchargé.":"Export impossible ici, essaie depuis l'appli installée."))}catch(e){msg(ok?"Fichier téléchargé.":"Export impossible ici.")}}
@@ -973,13 +996,15 @@ if(a==="cprev"){if(g.i>0){g.i--;g.rep=null;g.msg="";stopT();renderCoach()}return
 if(a==="cnext"){g.rep=null;g.msg="";stopT();if(g.i<S[g.x].ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(a==="sess"){cur=v;render();return}
 if(a==="day"){selDay=+v;render();return}
-if(a==="eat"){const d=log(today());d.menu=d.menu||{};d.menu[v]=!d.menu[v];save();render();return}
+if(a==="eat"){const d=log(today());d.menu=d.menu||{};d.menu[v]=!d.menu[v];syncMeal(d,v);save();render();return}
 if(a==="eatclr"){const d=log(today());d.menu={};save();render();return}
 if(a==="rcat"){st.rcat=v;save();render();return}
 if(a==="ropen"){openR(v);return}
 if(a==="rclose"){closeR();return}
-if(a==="radd"){const r=RC.find(x=>x.id===v),d=log(today());d.menu=d.menu||{};const[sl]=r.eat.split("|");EAT.find(q=>q[0]===sl)[2].forEach(o=>{if(sl!=="ex")delete d.menu[sl+"|"+o[0]]});d.menu[r.eat]=true;save();$("rsheet").innerHTML=rsheet(v);render();return}
+if(a==="radd"){const r=RC.find(x=>x.id===v),d=log(today());d.menu=d.menu||{};const[sl]=r.eat.split("|");EAT.find(q=>q[0]===sl)[2].forEach(o=>{if(sl!=="ex")delete d.menu[sl+"|"+o[0]]});d.menu[r.eat]=true;syncMeal(d,r.eat);save();$("rsheet").innerHTML=rsheet(v);render();return}
 if(a==="lvlup"){st.lvl=st.lvl||{};st.lvl[v]=(st.lvl[v]||0)+1;save();applyProgram();g.rep=null;renderCoach();return}
+if(a==="delm"){st.meas=(st.meas||[]).filter(m=>m.d!==v);save();render();return}
+if(a==="photook"){st.photoDone=today();save();render();return}
 if(a==="cal"){st.calOff=(st.calOff||0)+(+v);render();return}
 if(a==="nsub"){st.nsub=v;save();render();scrollTo(0,0);return}
 if(a==="pick"){const[sl,id]=v.split("|");st.menu=st.menu||DEFMENU(false);st.menu[sl]=id;save();render();return}
@@ -1002,8 +1027,9 @@ else return;
 save();render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hidden)closeR();else if(g)closeCoach()}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
-document.addEventListener("submit",e=>{if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
+document.addEventListener("submit",e=>{if(e.target.id==="mf"){e.preventDefault();const d=$("md").value,t=parseFloat(String($("mt").value).replace(",",".")),b=parseFloat(String($("mb").value).replace(",","."));if(!d||(isNaN(t)&&isNaN(b)))return;st.meas=(st.meas||[]).filter(m=>m.d!==d);st.meas.push({d,t:isNaN(t)?null:t,b:isNaN(b)?null:b});save();render();return}if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(g){renderCoach();try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{})}catch(e){}}else render()}});
 render();
 
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use("db");if(!db)return;ref=db.doc("journal/khalil");const snap=await ref.get();const data=snap&&typeof snap.data==="function"?snap.data():snap;if(data&&data.v&&(data.upd||0)>(st.upd||0)){st=Object.assign({v:1,logs:{},weights:[],perf:{},courses:{},rec:{},upd:0},data);try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}render()}else if(st.upd){push()}setSync("Synchronisé avec ton compte")}catch(e){setSync("Enregistré sur cet appareil")}})();
