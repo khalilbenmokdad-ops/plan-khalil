@@ -267,6 +267,25 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .rstep>div:first-child b{display:block}
 .rstep>div:first-child small{display:block;color:var(--mute);font-size:13px}
 .pbox p{font-family:inherit;font-size:16px;font-weight:500;margin:2px 0 0}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cnb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:24px;line-height:1}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cw2{font-size:12px;color:var(--mute);font-weight:600}
+.cd{aspect-ratio:1;border-radius:10px;display:grid;place-content:center;gap:0;background:var(--bg);border:1px solid var(--line)}
+.cd b{font-family:"Barlow Condensed",sans-serif;font-size:19px;line-height:1}
+.cd small{font-size:10px;font-weight:700;line-height:1.1}
+.cd.g{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.cd.o{background:#f0a020;border-color:#f0a020;color:#1a1200}
+.cd.r{background:#d64235;border-color:#d64235;color:#fff}
+.cd.fut{opacity:.45}
+.cd.tod{outline:3px solid var(--ink);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;border-radius:4px;display:block;border:1px solid var(--line)}
+.leg i.g{background:#2e9e5b;border-color:#2e9e5b}
+.leg i.o{background:#f0a020;border-color:#f0a020}
+.leg i.r{background:#d64235;border-color:#d64235}
+.leg i.none{background:var(--bg)}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -482,7 +501,7 @@ ${row("meal","coll",m.coll,"Collation 16 h","Skyr + fruit + amandes, ou shake")}
 ${row("meal","soir",m.soir,"Soir","Plat de maman : 1/4 protéine, 1/4 féculent, 1/2 légumes")}
 ${row("tog","z",d.z,"Zéro boisson sucrée","Versions zéro uniquement")}
 ${row("tog","p",d.p,"Routine posture","7 min, tous les jours")}
-<li><div class="trow"><span><b>Séance</b><small>${sess?`${S[sess].t} · ${dn} / ${t} séries`:"Pas de séance aujourd'hui"}</small></span><span class="ck${sess&&full?" on":""}">${CK.slice(17,-7)}</span></div></li>
+${sess?`<li><div class="trow"><span><b>Séance</b><small>${S[sess].t} · ${dn} / ${t} séries</small></span><span class="ck${full?" on":""}">${CK.slice(17,-7)}</span></div></li>`:""}
 </ul></section>`;
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
 <section class="panel"><div class="tgt"><div><div class="num">${d.f?"2 650":"2 400"}</div><small>kcal</small></div><div><div class="num">155 g</div><small>protéines</small></div><div><div class="num">${fr(gl*0.25)} L</div><small>d'eau</small></div></div></section>
@@ -593,6 +612,16 @@ ${bar(pr,220,120,200,zp,["Pas assez","Parfait","Parfait"],"g de protéines")}
 <ol class="plain" style="margin-top:12px"><li>Cuis les pâtes 10 min.</li><li>Cuis le poulet en dés 8 min à la poêle (le thon, tel quel).</li><li>Mélange tout avec la sauce et les légumes.</li><li>Mets en boîte. Au frigo, 3 jours max.</li></ol></section>
 </div>`}
 
+function calHTML(){const now=new Date(),off=st.calOff||0,base=new Date(now.getFullYear(),now.getMonth()+off,1),y=base.getFullYear(),m=base.getMonth();
+const first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=today();let cells="",g=0,o=0,r=0;
+for(let i=0;i<first;i++)cells+="<span></span>";
+for(let dd=1;dd<=nd;dd++){const k=ymd(new Date(y,m,dd)),fut=k>tk,has=!!st.logs[k]&&!fut,sc=has?Math.round(score(k)*100):0;
+const c=fut?"fut":!has?"none":sc>=80?"g":sc>=40?"o":"r";if(c==="g")g++;if(c==="o")o++;if(c==="r")r++;
+cells+=`<span class="cd ${c}${k===tk?" tod":""}" title="${has?sc+" %":""}"><b>${dd}</b>${has?`<small>${sc}%</small>`:""}</span>`}
+return `<section class="panel"><div class="calh"><button class="cnb" data-a="cal" data-v="-1" aria-label="Mois d'avant">‹</button><h2>${MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)} ${y}</h2><button class="cnb" data-a="cal" data-v="1" aria-label="Mois d'après">›</button></div>
+<div class="calg">${["L","M","M","J","V","S","D"].map(x=>`<span class="cw2">${x}</span>`).join("")}${cells}</div>
+<div class="leg"><span><i class="g"></i>Bonne journée (80 % et +)</span><span><i class="o"></i>Moyen (40-79 %)</span><span><i class="r"></i>À améliorer (moins de 40 %)</span><span><i class="none"></i>Rien coché</span></div>
+${g+o+r?`<p class="sub" style="margin-top:10px">Ce mois-ci : <b style="color:#1d7a44">${g} vert${g>1?"s":""}</b> · <b style="color:#b86a00">${o} orange${o>1?"s":""}</b> · <b style="color:#b3261e">${r} rouge${r>1?"s":""}</b></p>`:""}</section>`}
 function vTrack(){
 const W=[...st.weights].sort((a,b)=>a.d<b.d?-1:1);
 const lastW=W.length?W[W.length-1]:null;
@@ -600,7 +629,7 @@ const avg=(()=>{const t0=parse(today())-6*DAYMS;const c=W.filter(w=>parse(w.d)>=
 const rows=[];for(let w=0;w<12;w++){let cells="";for(let i=0;i<7;i++){const dt=new Date(START.getTime()+(w*7+i)*DAYMS),k=ymd(dt),fut=k>today();cells+=`<i title="${dt.getDate()} ${MONTHS[dt.getMonth()]}" style="${fut?"":`background:color-mix(in srgb,var(--acc) ${Math.round(score(k)*100)}%,transparent)`}"></i>`}rows.push(`<span>S${w+1}</span>${cells}`)}
 const rec=REC.map(r=>{const v=st.rec[r[0]]??r[2];const pc=Math.max(0,Math.min(100,(v-r[2])/(r[3]-r[2])*100));return `<div class="rec"><b>${r[1]}</b><input type="number" inputmode="numeric" data-rec="${r[0]}" value="${v}" aria-label="${r[1]} actuel"><div class="bar"><i style="width:${pc}%"></i></div><span>${r[3]}${r[4]}</span></div>`}).join("");
 const last=W.slice(-5).reverse();
-return `<div class="stack">
+return `<div class="stack">${calHTML()}
 <section class="panel"><h2>Poids</h2><p class="sub">Lundi, mercredi et vendredi, le matin à jeun.</p>
 <div style="display:flex;gap:24px;margin-top:10px"><div><div class="big num">${lastW?fr(lastW.kg):"–"}</div><small class="sub">dernière pesée (kg)</small></div>${avg?`<div><div class="big num" style="color:var(--blue)">${fr(avg)}</div><small class="sub">moyenne 7 jours</small></div>`:""}</div>
 <form class="wform" id="wf"><input type="date" id="wd" value="${today()}" aria-label="Date"><input type="number" id="wk" step="0.1" min="40" max="150" inputmode="decimal" placeholder="kg" aria-label="Poids en kg"><button class="btn" type="submit">Ajouter</button></form>
@@ -704,6 +733,7 @@ if(a==="sess"){cur=v;render();return}
 if(a==="day"){selDay=+v;render();return}
 if(a==="eat"){const d=log(today());d.menu=d.menu||{};d.menu[v]=!d.menu[v];save();render();return}
 if(a==="eatclr"){const d=log(today());d.menu={};save();render();return}
+if(a==="cal"){st.calOff=(st.calOff||0)+(+v);render();return}
 if(a==="nsub"){st.nsub=v;save();render();scrollTo(0,0);return}
 if(a==="pick"){const[sl,id]=v.split("|");st.menu=st.menu||DEFMENU(false);st.menu[sl]=id;save();render();return}
 if(a==="mex"){st.menu=st.menu||DEFMENU(false);st.menu.ex=st.menu.ex||{};st.menu.ex[v]=st.menu.ex[v]?0:1;save();render();return}
