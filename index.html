@@ -288,6 +288,35 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .leg i.o{background:#f0a020;border-color:#f0a020}
 .leg i.r{background:#d64235;border-color:#d64235}
 .leg i.none{background:var(--bg)}
+#rsheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#rsheet[hidden]{display:none}
+.chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.chip2{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;white-space:nowrap;padding:0 14px}
+.chip2[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rgrid{display:grid;gap:14px}
+@media(min-width:560px){.rgrid{grid-template-columns:1fr 1fr}}
+.rc{display:grid;padding:0;text-align:left;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 6px 20px rgb(40 30 20/.07);transition:transform .15s}
+.rc:active{transform:scale(.98)}
+.rill{display:block;aspect-ratio:16/10;overflow:hidden}
+.rill svg,.rhero svg{width:100%;height:100%;display:block}
+.rb{display:grid;gap:4px;padding:14px 16px 16px}
+.rb b{font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1}
+.rb small{color:var(--mute);font-size:14px;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pills span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.pills .pp{background:var(--acc2);color:var(--acc);border-color:transparent}
+.pills.big span{font-size:14px;padding:6px 12px}
+.rhero{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.por{font-family:"Barlow",sans-serif;font-size:14px;font-weight:500;color:var(--mute)}
+.ingl{list-style:none;margin:8px 0 0;padding:0}
+.ingl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ingl li:first-child{border-top:0}
+.ingl b{text-align:right;font-weight:600}
+.stepl{list-style:none;counter-reset:st;margin:8px 0 0;padding:0}
+.stepl li{counter-increment:st;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 0;align-items:start}
+.stepl li::before{content:counter(st);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px}
+.tipb{background:var(--acc2);border-radius:14px;padding:14px 16px}
+.tipb p{margin:4px 0 0}
 .fin .num{font-size:72px;color:var(--acc)}
 </style>
 
@@ -341,6 +370,7 @@ body.coaching .timer{display:none}
 <a href="#suivi" data-t="suivi"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 15l4-5 4 3 6-7"/></svg>Suivi</a>
 </nav>
 <div id="coach" hidden role="dialog" aria-modal="true" aria-label="Mode coach"></div>
+<div id="rsheet" hidden role="dialog" aria-modal="true" aria-label="Recette"></div>
 
 <script>
 {
@@ -432,6 +462,68 @@ const MEALS=[["7 h","","Au réveil","Un grand verre d'eau. Une banane si tu as f
 const RULES=["<b>Zéro boisson sucrée.</b> Red Bull Sugarfree, Coca Zero, Ice Tea zéro. Au plus 1 Red Bull par jour.","<b>Une protéine à chaque repas</b>, au moins une paume de main.","<b>2 à 2,5 L d'eau</b> : une gourde de 1 L le matin, une l'après-midi.","<b>Pause de 10 h protéinée</b> à la place des donuts et du Red Bull.","<b>Un repas plaisir par semaine</b> (pizza, El Baraka, kebab), avec une boisson zéro.","<b>Grignotage</b> : skyr, fruit, amandes. Pas de chips ni de sucreries à la maison."];
 const SHOP=["Œufs","Skyr ou fromage blanc","Thon en boîte","Blancs de poulet","Jambon de dinde","Whey","Flocons d'avoine","Pain complet","Riz ou pâtes","Bananes","Pommes","Fruits rouges surgelés","Légumes surgelés","Amandes","Beurre de cacahuète","Boissons zéro","Gourde 1 L","Mètre ruban","Pâtes complètes","Bœuf haché","Sauce tomate","Pesto","Emmental en tranches","Boîtes repas","Brocoli surgelé"];
 const REC=[["pompes","Pompes",6,20,""],["tractions","Tractions",2,9,""],["dips","Dips",9,17,""],["planche","Planche",30,90," s"]];
+
+const PAL={plate:"#ffffff",rim:"#e7e0d4",sh:"rgba(60,40,20,.12)"};
+const plate=(cx=160,cy=104,r=82)=>`<ellipse cx="${cx+4}" cy="${cy+8}" rx="${r}" ry="${r*.9}" fill="${PAL.sh}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${PAL.plate}"/><circle cx="${cx}" cy="${cy}" r="${r-12}" fill="none" stroke="${PAL.rim}" stroke-width="3"/>`;
+const brocoli=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="2" width="6" height="12" rx="3" fill="#7cb342"/><circle cx="-7" cy="0" r="7" fill="#2e7d32"/><circle cx="7" cy="0" r="7" fill="#2e7d32"/><circle cx="0" cy="-6" r="8" fill="#388e3c"/><circle cx="-3" cy="-8" r="2" fill="#66bb6a"/><circle cx="5" cy="-3" r="2" fill="#66bb6a"/></g>`;
+const ILL={
+oats:()=>`<rect width="320" height="200" fill="#ffe8c2"/><ellipse cx="166" cy="182" rx="62" ry="8" fill="${PAL.sh}"/><rect x="112" y="46" width="96" height="134" rx="16" fill="#fffdf7" stroke="#d8d2c6" stroke-width="3"/><rect x="116" y="118" width="88" height="58" rx="12" fill="#e8c98f"/>${[[130,135],[150,150],[172,140],[190,158],[140,162],[165,166],[185,130]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#cfa86a"/>`).join("")}<rect x="116" y="86" width="88" height="34" fill="#ffffff"/><path d="M116 86q22 -8 44 0t44 0v8h-88z" fill="#f4f1ea"/><circle cx="134" cy="80" r="9" fill="#d7263d"/><circle cx="152" cy="76" r="8" fill="#6a3d9a"/><circle cx="170" cy="80" r="9" fill="#d7263d"/><circle cx="188" cy="77" r="8" fill="#6a3d9a"/><circle cx="160" cy="70" r="10" fill="#fff1a8" stroke="#e6c95a" stroke-width="2"/><rect x="106" y="34" width="108" height="16" rx="6" fill="#ff5b14"/>`,
+pancakes:()=>`<rect width="320" height="200" fill="#ffe8c2"/><ellipse cx="160" cy="166" rx="110" ry="24" fill="#fff"/><ellipse cx="160" cy="166" rx="96" ry="18" fill="none" stroke="${PAL.rim}" stroke-width="3"/>${[150,128,106].map((y,i)=>`<ellipse cx="160" cy="${y+12}" rx="78" ry="20" fill="#b9772f"/><rect x="82" y="${y}" width="156" height="12" fill="#b9772f"/><ellipse cx="160" cy="${y}" rx="78" ry="20" fill="#e3a857"/>`).join("")}<path d="M110 104q20 18 46 6t50 4q10 6 8 22" fill="none" stroke="#c9771a" stroke-width="7" stroke-linecap="round"/>${[[136,98],[160,92],[184,99]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#fff3b8" stroke="#ead27a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.5" fill="#c9a94a"/>`).join("")}`,
+eggs:()=>`<rect width="320" height="200" fill="#ffe8c2"/>${plate()}<path d="M100 92q-4-26 22-30t34 12q14 20-6 34t-36 4q-12-6-14-20z" fill="#fff" stroke="#efe9dd" stroke-width="2"/><circle cx="126" cy="94" r="13" fill="#ffb703"/><circle cx="122" cy="90" r="4" fill="#ffd166"/><path d="M150 128q-2-22 20-24t30 12q8 18-10 26t-30 0z" fill="#fff" stroke="#efe9dd" stroke-width="2"/><circle cx="172" cy="124" r="11" fill="#ffb703"/><g transform="rotate(-14 200 82)"><rect x="170" y="52" width="64" height="58" rx="14" fill="#b5763a"/><rect x="177" y="59" width="50" height="45" rx="10" fill="#e3b072"/></g><ellipse cx="146" cy="152" rx="26" ry="12" fill="#f4b6b0"/><path d="M122 152q24 -10 48 0" fill="none" stroke="#e8968d" stroke-width="3"/>`,
+pasta:()=>`<rect width="320" height="200" fill="#dff1df"/><rect x="58" y="38" width="210" height="140" rx="22" fill="${PAL.sh}"/><rect x="52" y="30" width="210" height="140" rx="22" fill="#fff" stroke="#d6d0c4" stroke-width="3"/><rect x="66" y="44" width="182" height="112" rx="14" fill="#c0392b" opacity=".9"/>${[[92,70,20],[120,62,-30],[150,74,10],[180,64,40],[210,76,-10],[100,100,-40],[132,96,25],[166,104,-15],[200,100,30],[226,118,0],[92,128,15],[124,130,-20],[156,134,35]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-14}" y="${y-6}" width="28" height="12" rx="4" fill="#f2c56b"/><path d="M${x-8} ${y-6}v12M${x} ${y-6}v12M${x+8} ${y-6}v12" stroke="#d9a441" stroke-width="1.5"/></g>`).join("")}${[[190,128],[214,140],[106,148]].map(([x,y])=>`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="4" fill="#f3dcb5"/>`).join("")}${brocoli(232,92,1.1)}${brocoli(180,140)}${brocoli(80,96,.9)}`,
+bowl:()=>`<rect width="320" height="200" fill="#dff1df"/><ellipse cx="164" cy="112" rx="94" ry="86" fill="${PAL.sh}"/><circle cx="160" cy="104" r="88" fill="#2f4858"/><circle cx="160" cy="104" r="78" fill="#fbfaf6"/>${Array.from({length:40},(_,i)=>{const a=i*2.4,r=12+(i*37%46);return `<ellipse cx="${(118+Math.cos(a)*r*.7).toFixed(1)}" cy="${(110+Math.sin(a)*r).toFixed(1)}" rx="3" ry="1.6" fill="#e9e4d8" transform="rotate(${i*23} ${(118+Math.cos(a)*r*.7).toFixed(1)} ${(110+Math.sin(a)*r).toFixed(1)})"/>`}).join("")}${[[178,66,-20],[196,82,-10],[208,102,0],[200,124,15],[184,140,25]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-18}" y="${y-9}" width="36" height="18" rx="8" fill="#c77d2e"/><rect x="${x-16}" y="${y-7}" width="32" height="8" rx="4" fill="#e09a4a"/></g>`).join("")}${brocoli(150,62)}${brocoli(160,150,1.05)}${brocoli(132,132,.9)}${[[190,96],[205,118],[176,76],[186,132]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="#fff"/>`).join("")}`,
+chili:()=>`<rect width="320" height="200" fill="#dff1df"/><ellipse cx="148" cy="112" rx="88" ry="80" fill="${PAL.sh}"/><circle cx="144" cy="104" r="82" fill="#e8e1d3"/><circle cx="144" cy="104" r="72" fill="#9c3424"/>${Array.from({length:22},(_,i)=>{const a=i*2.7,r=10+(i*29%52);const x=144+Math.cos(a)*r,y=104+Math.sin(a)*r;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="4.5" fill="#5e1712" transform="rotate(${i*31} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join("")}${Array.from({length:12},(_,i)=>{const a=i*1.9+1,r=14+(i*17%48);return `<rect x="${(144+Math.cos(a)*r-4).toFixed(1)}" y="${(104+Math.sin(a)*r-4).toFixed(1)}" width="8" height="8" rx="2" fill="#e85d3f"/>`}).join("")}<ellipse cx="248" cy="132" rx="46" ry="30" fill="#fbfaf6" stroke="#e5dfd2" stroke-width="2"/>${[[236,126],[250,138],[262,124],[244,142],[258,132]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#e2dccd"/>`).join("")}${[[124,78],[160,90],[136,128],[170,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#43a047"/>`).join("")}`,
+chicken:()=>`<rect width="320" height="200" fill="#dfe9f7"/>${plate()}<g transform="rotate(-18 140 100)"><ellipse cx="140" cy="100" rx="52" ry="30" fill="#c98b4a"/><ellipse cx="138" cy="96" rx="46" ry="24" fill="#e2a965"/>${[-24,-8,8,24].map(d=>`<path d="M${120+d} 78l22 40" stroke="#9b5c24" stroke-width="5" stroke-linecap="round" opacity=".7"/>`).join("")}</g>${[[200,70,30],[214,96,10],[206,124,-20],[184,140,-40],[226,120,50]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-20} ${y+6}q20-22 40 0z" fill="#f2c14e"/><path d="M${x-20} ${y+6}h40" stroke="#c98d2a" stroke-width="4" stroke-linecap="round"/></g>`).join("")}${[[112,146,-20],[130,156,10],[96,128,-50]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#66bb6a" transform="rotate(${a} ${x} ${y})"/>`).join("")}`,
+salmon:()=>`<rect width="320" height="200" fill="#dfe9f7"/>${plate()}<g transform="rotate(-10 132 96)"><rect x="90" y="70" width="88" height="50" rx="16" fill="#e8704a"/><rect x="92" y="72" width="84" height="40" rx="14" fill="#f4926b"/>${[0,1,2,3].map(i=>`<path d="M${104+i*20} 74q10 18 0 36" fill="none" stroke="#fde3d6" stroke-width="3"/>`).join("")}</g><ellipse cx="196" cy="134" rx="34" ry="22" fill="#fbfaf6" stroke="#e5dfd2" stroke-width="2"/>${[[186,128],[200,140],[210,128],[192,140]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#e2dccd"/>`).join("")}${[0,1,2,3,4].map(i=>`<rect x="${110+i*9}" y="${132+i*2}" width="54" height="6" rx="3" fill="#43a047" transform="rotate(${-30+i*6} ${130+i*9} ${136})"/>`).join("")}<path d="M210 64a22 22 0 0 1 30 26z" fill="#ffd60a" stroke="#e0b400" stroke-width="2"/>`,
+croque:()=>`<rect width="320" height="200" fill="#ffe8c2"/>${plate()}${[[124,96,-12],[194,112,10]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-40}" y="${y-36}" width="80" height="72" rx="14" fill="#b07035"/><rect x="${x-36}" y="${y-32}" width="72" height="64" rx="11" fill="#e7b25d"/>${[[-14,-12],[10,-6],[-6,12],[16,14]].map(([dx,dy])=>`<ellipse cx="${x+dx}" cy="${y+dy}" rx="7" ry="5" fill="#c98a3a" opacity=".6"/>`).join("")}<path d="M${x-36} ${y+28}q8 12 14 0q6 10 12 0q8 14 14 0" fill="#ffd166"/></g>`).join("")}`,
+migros:()=>`<rect width="320" height="200" fill="#ffe8c2"/><ellipse cx="160" cy="182" rx="120" ry="10" fill="${PAL.sh}"/><rect x="74" y="44" width="56" height="136" rx="16" fill="#fff" stroke="#d8d2c6" stroke-width="3"/><rect x="88" y="28" width="28" height="22" rx="6" fill="#3a6ea5"/><rect x="74" y="96" width="56" height="44" fill="#3a6ea5"/><rect x="86" y="108" width="32" height="6" rx="3" fill="#fff"/><rect x="86" y="120" width="22" height="6" rx="3" fill="#fff" opacity=".7"/><path d="M150 150q40 30 96-24q6-8-2-10q-50 44-88 22z" fill="#ffd60a" stroke="#d9b300" stroke-width="3"/><path d="M244 116l8-8" stroke="#6b4f00" stroke-width="5" stroke-linecap="round"/><ellipse cx="236" cy="160" rx="44" ry="22" fill="#b5763a"/><ellipse cx="236" cy="154" rx="40" ry="18" fill="#d99a55"/><path d="M212 150q24-10 48 0" fill="none" stroke="#b5763a" stroke-width="3"/>`,
+maman:()=>`<rect width="320" height="200" fill="#dfe9f7"/>${plate()}<path d="M160 104L160 30A74 74 0 0 0 160 178Z" fill="#81c784"/><path d="M160 104L160 30A74 74 0 0 1 234 104Z" fill="#c98b4a"/><path d="M160 104L234 104A74 74 0 0 1 160 178Z" fill="#f1d48a"/><path d="M160 30V178M160 104H234" stroke="#fff" stroke-width="4"/><text x="118" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#1b5e20">Légumes</text><text x="194" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4e2a0a">Protéine</text><text x="194" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#5d4300">Féculent</text>`};
+const ill=k=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${(ILL[k]||ILL.maman)()}</svg>`;
+const RC=[
+{id:"oats",cat:"pdj",t:"Overnight oats au skyr",sub:"Préparé la veille, prêt au réveil. Tu peux l'emporter à l'école.",min:"5 min la veille",kc:425,pr:28,por:"1 pot",eat:"mat|oats",
+ing:[["Flocons d'avoine","50 g"],["Skyr nature","150 g"],["Lait","150 ml"],["Miel","1 c. à café"],["Banane ou fruits rouges","½ banane ou 1 poignée"]],
+steps:["Dans un pot ou une boîte, mélange le skyr et le lait.","Ajoute les flocons et le miel, puis mélange bien.","Ferme et laisse au frigo toute la nuit.","Le matin, ajoute les fruits dessus. C'est prêt."],
+tip:"Prépare 2 ou 3 pots d'un coup : ils se gardent 3 jours au frigo. Ça peut remplacer la pause Migros.",src:[["Arla","https://arlafoods.co.uk/recipes/protein-overnight-oats-with-skyr-and-chia-seeds"],["Croq'Kilos","https://www.croq-kilos.com/actus/overnight-oats-proteines-petit-dej-minceur-plaisir"]]},
+{id:"pancakes",cat:"pdj",t:"Pancakes banane-avoine",sub:"3 ingrédients, sans farine. Parfait le week-end.",min:"15 min",kc:500,pr:33,por:"1 personne",eat:"mat|pancakes",
+ing:[["Banane bien mûre","1"],["Œufs","2"],["Flocons d'avoine","40 g"],["Cannelle","1 pincée"],["Skyr nature, à côté","150 g"]],
+steps:["Mixe la banane, les œufs, les flocons et la cannelle jusqu'à avoir une pâte lisse.","Fais chauffer une poêle antiadhésive à feu moyen, avec très peu d'huile.","Verse des petits ronds de pâte. Retourne quand des bulles apparaissent (2-3 min), puis 1-2 min de l'autre côté.","Sers avec le skyr et quelques fruits."],
+tip:"Plus la banane est mûre (avec des taches noires), plus c'est sucré naturellement.",src:[["Elle.be","https://www.elle.be/fr/385610-recette-pancakes-healthy-banane.html"]]},
+{id:"eggs",cat:"pdj",t:"Œufs brouillés, pain & dinde",sub:"Le classique du week-end, très riche en protéines.",min:"10 min",kc:425,pr:33,por:"1 personne",eat:"mat|oeufs",
+ing:[["Œufs","3"],["Pain complet","2 tranches"],["Jambon de dinde","2 tranches"],["Tomates cerises (facultatif)","quelques-unes"]],
+steps:["Bats les œufs avec un peu de sel et de poivre.","Verse-les dans une poêle à feu doux et remue sans arrêt 3-4 min : ils doivent rester crémeux.","Fais griller le pain.","Sers avec la dinde et les tomates."],
+tip:"Feu doux = œufs crémeux. À feu fort, ils deviennent secs.",src:[]},
+{id:"migros",cat:"pdj",t:"Combo pause Migros",sub:"Ta pause de 10 h en semaine, prêt en 2 minutes.",min:"2 min",kc:500,pr:32,por:"1 personne",eat:"mat|migros",
+ing:[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],
+steps:["Prends les 3 au rayon frais et boulangerie.","Évite les donuts, croissants et boissons sucrées à côté."],
+tip:"Environ 5 CHF. Si elle est là, prends la version Zero du drink.",src:[]},
+{id:"pasta",cat:"midi",t:"Boîte de pâtes",sub:"Ton repas de midi les jours d'école. À préparer la veille.",min:"25 min",kc:640,pr:55,por:"1 boîte",eat:"midi|pates",
+ing:[["Pâtes (crues)","100 g"],["Poulet (cru) ou 1 boîte de thon","150 g"],["Sauce tomate","100 g"],["Légumes surgelés","100 g"],["Fromage râpé (facultatif)","10 g"]],
+steps:["Fais cuire les pâtes 10 min dans l'eau salée.","Coupe le poulet en dés et fais-le dorer 8 min à la poêle. Le thon se met tel quel.","Réchauffe les légumes 5 min.","Mélange tout avec la sauce tomate et mets en boîte."],
+tip:"Pour 3 boîtes : 300 g de pâtes, 450 g de poulet, 300 g de sauce, 300 g de légumes. 3 jours max au frigo.",src:[]},
+{id:"bowl",cat:"midi",t:"Bowl poulet, riz & brocoli",sub:"Sauce soja-miel, se prépare en 3 boîtes d'un coup.",min:"25 min",kc:560,pr:44,por:"1 boîte",eat:"midi|bowl",
+ing:[["Riz (cru)","75 g"],["Blanc de poulet","150 g"],["Brocoli (surgelé c'est ok)","150 g"],["Sauce soja","1 c. à soupe"],["Miel","1 c. à café"],["Ail en poudre","1 pincée"]],
+steps:["Fais cuire le riz comme indiqué sur le paquet (environ 12 min).","Coupe le poulet en dés et fais-le dorer 8 min à la poêle avec un filet d'huile.","Ajoute la sauce soja, le miel et l'ail. Laisse caraméliser 1 min.","Cuis le brocoli 5 min (micro-ondes ou eau bouillante).","Mets riz, poulet et brocoli dans la boîte."],
+tip:"La règle de la boîte parfaite : moitié légumes, un quart protéine, un quart féculent.",src:[["Mes listes de courses","https://meslistesdecourses.fr/meal-prep-healthy/"]]},
+{id:"chili",cat:"midi",t:"Chili con carne",sub:"Un grand plat pour 4 boîtes, encore meilleur réchauffé.",min:"35 min",kc:530,pr:36,por:"4 portions",eat:"midi|chili",
+ing:[["Bœuf haché maigre","500 g"],["Haricots rouges en boîte (égouttés)","1 boîte"],["Tomates concassées","1 boîte (400 g)"],["Oignon","1"],["Poivron","1"],["Épices chili + cumin","2 c. à café"],["Riz (cru), par portion","60 g"]],
+steps:["Coupe l'oignon et le poivron en petits dés, fais-les revenir 5 min.","Ajoute le bœuf haché et fais-le dorer 5 min en l'émiettant.","Ajoute les épices, les tomates et les haricots.","Laisse mijoter 20 min à feu doux en remuant de temps en temps.","Sers avec le riz, ou mets en boîtes."],
+tip:"Se garde 3 jours au frigo et se congèle très bien.",src:[["Jow","https://jow.fr/en/recipes/chili-con-carne-7w24ab9oivfk03mz13x0"]]},
+{id:"croque",cat:"midi",t:"Croque-monsieur au air fryer",sub:"Ton midi du week-end, croustillant sans friture.",min:"12 min",kc:540,pr:37,por:"2 croques",eat:"midi|croque",
+ing:[["Pain complet","4 tranches"],["Jambon de dinde","4 tranches"],["Emmental","2 tranches"],["Moutarde (facultatif)","un peu"]],
+steps:["Monte les croques : pain, moutarde, dinde, emmental, pain.","Air fryer à 180 °C pendant 7-8 min. Retourne-les à mi-cuisson.","Sers avec une salade ou des crudités."],
+tip:"Version croque-madame : un œuf au plat dessus, +6 g de protéines.",src:[]},
+{id:"chicken",cat:"soir",t:"Poulet & potatoes au air fryer",sub:"Tout cuit dans le même panier, presque pas de vaisselle.",min:"35 min",kc:430,pr:47,por:"1 personne",eat:"soir|chicken",
+ing:[["Escalope de poulet","180 g"],["Pommes de terre","250 g"],["Huile d'olive","1 c. à café"],["Paprika + herbes","1 c. à café"],["Salade verte","1 poignée"]],
+steps:["Lave les pommes de terre et coupe-les en quartiers, sans les éplucher.","Mélange-les avec l'huile et la moitié des épices. 15 min à 200 °C, en secouant le panier à mi-cuisson.","Assaisonne le poulet avec le reste des épices. Pousse les pommes de terre sur le côté et ajoute le poulet.","Encore 12-15 min à 200 °C, en retournant le poulet à mi-cuisson. Il doit être bien blanc à l'intérieur.","Sers avec la salade."],
+tip:"Le poulet est cuit quand il atteint 75 °C à cœur : plus aucune trace rosée.",src:[["Jow","https://jow.com/fr/recipes/poulet-potatoes-au-air-fryer-et-salade-93w3iv9raus002x30blz"],["Boulanger","https://www.boulanger.com/aide/recette/poulet-airfryer"]]},
+{id:"salmon",cat:"soir",t:"Saumon au air fryer & riz",sub:"12 minutes de cuisson, moelleux à l'intérieur.",min:"25 min",kc:610,pr:37,por:"1 personne",eat:"soir|salmon",
+ing:[["Pavé de saumon","150 g"],["Riz (cru)","60 g"],["Haricots verts surgelés","150 g"],["Citron","½"],["Huile, sel, poivre, paprika","un peu"]],
+steps:["Lance la cuisson du riz (environ 12 min).","Badigeonne le saumon d'un peu d'huile, sel, poivre et paprika.","Air fryer à 180 °C pendant 12 min, peau en dessous. Pas besoin de le retourner.","Cuis les haricots verts 5-6 min.","Sers avec un filet de citron."],
+tip:"Pavé plus fin ? Enlève 1-2 minutes pour qu'il reste moelleux.",src:[["Neary","https://neary.fr/en/blogs/recettes-air-fryer/filet-de-saumon-a-lair-fryer-temps-grammages"]]},
+{id:"maman",cat:"soir",t:"Le plat de maman, bien servi",sub:"La plupart des soirs : on garde ses plats, on remplit bien l'assiette.",min:"0 min",kc:700,pr:40,por:"1 assiette",eat:"soir|maman",
+ing:[["Légumes","la moitié de l'assiette"],["Viande, poulet ou poisson","un quart (1,5 paume)"],["Pâtes, riz, semoule ou pain","un quart (1 poing)"]],
+steps:["Commence par la viande et les légumes.","Prends un seul morceau de pain.","Ne te ressers pas en féculents."],
+tip:"Tu n'as rien à changer à la cuisine de ta mère : seulement la façon de remplir l'assiette.",src:[]}];
 
 S.A.t="Pecs & triceps";S.A.s="Pompes, dips, épaules, triceps, jambes";
 S.B.t="Dos & biceps";S.B.s="Tractions, rowing, biceps, jambes";
@@ -590,12 +682,12 @@ ${R("Petit-déj œufs",["egg","Week-end · environ 425 kcal · 33 g de protéine
 ${R("Collation de 16 h",["cup","Environ 360 kcal · 32 g de protéines"],[["Skyr nature","250 g · 1 grand pot"],["Fruit","1 (banane, pomme…)"],["Amandes","20 g · une petite poignée"]],null,"Plus rapide : un shake de whey avec de l'eau et une banane.")}
 ${R("Pause de 10 h à la Migros",["bottle","Environ 500 kcal · 32 g de protéines"],[["Oh! High Protein Drink","500 ml"],["Banane","1"],["Petit pain complet","1"]],null,"À éviter : donuts, croissants, Red Bull et Ice Tea sucrés.")}
 </div></section></div>`}
-const EAT=[["mat","Matin / 10 h",[["migros","Combo Migros",500,32,0],["oeufs","3 œufs + pain",425,33,0],["donuts","Donuts + Red Bull",610,6,1]]],
-["midi","Midi",[["pates","Boîte de pâtes",640,55,0],["cantine","Cantine",700,35,0],["pizza","Pizza",800,30,1]]],
+const EAT=[["mat","Matin / 10 h",[["migros","Combo Migros",500,32,0],["oats","Overnight oats",425,28,0],["pancakes","Pancakes banane",500,33,0],["oeufs","Œufs + pain",425,33,0],["donuts","Donuts + Red Bull",610,6,1]]],
+["midi","Midi",[["pates","Boîte de pâtes",640,55,0],["bowl","Bowl poulet riz",560,44,0],["chili","Chili con carne",530,36,0],["croque","2 croques",540,37,0],["cantine","Cantine",700,35,0],["pizza","Pizza",800,30,1]]],
 ["coll","16 h",[["skyr","Skyr + fruit",360,32,0],["chips","Chips",480,6,1]]],
-["soir","Soir",[["maman","Plat de maman",700,40,0],["maman2","Maman + resservi",1100,50,1],["baraka","El Baraka",900,40,1]]],
+["soir","Soir",[["maman","Plat de maman",700,40,0],["chicken","Poulet potatoes",430,47,0],["salmon","Saumon riz",610,37,0],["maman2","Maman + resservi",1100,50,1],["baraka","El Baraka",900,40,1]]],
 ["ex","En plus",[["fb","Fromage blanc",150,16,0],["rb","Red Bull sucré",115,0,1],["coca","Coca",140,0,1]]]];
-function vNut(){
+function vCalc(){
 const d=peek(today()),M=d.menu||{};let kc=0,pr=0,n=0;const bad=[];
 EAT.forEach(([sl,,o])=>o.forEach(x=>{if(M[sl+"|"+x[0]]){kc+=x[2];pr+=x[3];n++;if(x[4])bad.push(x[1])}}));
 const zk=kc<2100?0:kc<=2700?1:2,zp=pr<120?0:pr<=200?1:2;
@@ -609,10 +701,26 @@ ${bar(kc,3400,2100,2700,zk,["Pas assez","Parfait","Trop"],"kcal")}
 ${bar(pr,220,120,200,zp,["Pas assez","Parfait","Parfait"],"g de protéines")}
 <p class="verdict">${verdict}</p></section>
 <section class="panel"><div class="mini${n?" z"+zk:""}"><span><b>${kc} kcal</b> · ${pr} g protéines</span></div>${opts}${n?`<button class="btn ghost" data-a="eatclr" style="margin-top:14px">Tout effacer</button>`:""}</section>
-<section class="panel"><h2>Ma recette : boîte de pâtes</h2><p class="sub">Pour 1 boîte · environ 640 kcal · 55 g de protéines</p>
-<table class="ing"><tr><td>Pâtes (crues)</td><td>100 g</td></tr><tr><td>Poulet (cru) ou 1 boîte de thon</td><td>150 g</td></tr><tr><td>Sauce tomate</td><td>100 g</td></tr><tr><td>Légumes surgelés</td><td>100 g</td></tr></table>
-<ol class="plain" style="margin-top:12px"><li>Cuis les pâtes 10 min.</li><li>Cuis le poulet en dés 8 min à la poêle (le thon, tel quel).</li><li>Mélange tout avec la sauce et les légumes.</li><li>Mets en boîte. Au frigo, 3 jours max.</li></ol></section>
 </div>`}
+
+const CATS=[["pdj","Petit-déj"],["midi","Midi"],["soir","Soir"]];
+function vRecipes(){const c=st.rcat||"pdj";
+return `<div class="chips" role="group" aria-label="Moment du repas">${CATS.map(([k,l])=>`<button class="chip2" data-a="rcat" data-v="${k}" aria-pressed="${k===c}">${l}</button>`).join("")}</div>
+<div class="rgrid">${RC.filter(r=>r.cat===c).map(r=>`<button class="rc" data-a="ropen" data-v="${r.id}"><span class="rill">${ill(r.id)}</span><span class="rb"><b>${r.t}</b><small>${r.sub}</small><span class="pills"><span>${r.min}</span><span>${r.kc} kcal</span><span class="pp">${r.pr} g protéines</span></span></span></button>`).join("")}</div>`}
+function rsheet(id){const r=RC.find(x=>x.id===id);if(!r)return"";const d=peek(today()),added=r.eat&&(d.menu||{})[r.eat];
+return `<div class="cw rs"><div class="ctop"><button data-a="rclose">Retour</button><b>${CATS.find(c=>c[0]===r.cat)[1]}</b></div>
+<div class="rhero">${ill(r.id)}</div>
+<div><h2>${r.t}</h2><p class="sub" style="margin-top:4px">${r.sub}</p></div>
+<div class="pills big"><span>${r.min}</span><span>${r.kc} kcal</span><span class="pp">${r.pr} g protéines</span></div>
+<section class="panel"><h3>Ingrédients <small class="por">pour ${r.por}</small></h3><ul class="ingl">${r.ing.map(i=>`<li><span>${i[0]}</span><b>${i[1]}</b></li>`).join("")}</ul></section>
+<section class="panel"><h3>Préparation</h3><ol class="stepl">${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol></section>
+${r.tip?`<div class="tipb"><b>Astuce</b><p>${r.tip}</p></div>`:""}
+${r.eat?`<button class="btn${added?" ghost":""}" data-a="radd" data-v="${r.id}">${added?"Ajouté à ta journée":"J'ai mangé ça aujourd'hui"}</button>`:""}
+${r.src.length?`<p class="credit" style="text-align:left">Inspiré de : ${r.src.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join(", ")}</p>`:""}
+</div>`}
+function openR(id){$("rsheet").innerHTML=rsheet(id);$("rsheet").hidden=false;$("rsheet").scrollTop=0;$("rsheet").dataset.id=id;document.body.classList.add("coaching")}
+function closeR(){$("rsheet").hidden=true;document.body.classList.remove("coaching")}
+function vNut(){const sub=st.nsub==="calc"?"calc":"rec";return `<div class="seg two" role="group" aria-label="Manger"><button data-a="nsub" data-v="rec" aria-pressed="${sub==="rec"}">Mes recettes</button><button data-a="nsub" data-v="calc" aria-pressed="${sub==="calc"}">Ma journée</button></div>`+(sub==="calc"?vCalc():vRecipes())}
 
 function calHTML(){const now=new Date(),off=st.calOff||0,base=new Date(now.getFullYear(),now.getMonth()+off,1),y=base.getFullYear(),m=base.getMonth();
 const first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=today();let cells="",g=0,o=0,r=0;
@@ -736,6 +844,10 @@ if(a==="sess"){cur=v;render();return}
 if(a==="day"){selDay=+v;render();return}
 if(a==="eat"){const d=log(today());d.menu=d.menu||{};d.menu[v]=!d.menu[v];save();render();return}
 if(a==="eatclr"){const d=log(today());d.menu={};save();render();return}
+if(a==="rcat"){st.rcat=v;save();render();return}
+if(a==="ropen"){openR(v);return}
+if(a==="rclose"){closeR();return}
+if(a==="radd"){const r=RC.find(x=>x.id===v),d=log(today());d.menu=d.menu||{};const[sl]=r.eat.split("|");EAT.find(q=>q[0]===sl)[2].forEach(o=>{if(sl!=="ex")delete d.menu[sl+"|"+o[0]]});d.menu[r.eat]=true;save();$("rsheet").innerHTML=rsheet(v);render();return}
 if(a==="cal"){st.calOff=(st.calOff||0)+(+v);render();return}
 if(a==="nsub"){st.nsub=v;save();render();scrollTo(0,0);return}
 if(a==="pick"){const[sl,id]=v.split("|");st.menu=st.menu||DEFMENU(false);st.menu[sl]=id;save();render();return}
@@ -756,7 +868,7 @@ else if(a==="delw"){st.weights=st.weights.filter(w=>w.d!==v)}
 else if(a==="reset"){if(!resetArm){resetArm=true;render();return}resetArm=false;delete st.logs[k]}
 else return;
 save();render()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&g)closeCoach()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hidden)closeR();else if(g)closeCoach()}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
 document.addEventListener("submit",e=>{if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
