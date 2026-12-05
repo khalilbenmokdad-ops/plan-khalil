@@ -278,6 +278,8 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .cd.o{background:#f0a020;border-color:#f0a020;color:#1a1200}
 .cd.r{background:#d64235;border-color:#d64235;color:#fff}
 .cd.fut{opacity:.45}
+.cd.pre{opacity:.25;background:transparent;border-style:dashed}
+.cd.st:not(.g):not(.o):not(.r){border:2px solid var(--acc);color:var(--acc);opacity:1;background:var(--acc2)}
 .cd.tod{outline:3px solid var(--ink);outline-offset:1px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
 .leg span{display:flex;align-items:center;gap:6px}
@@ -615,9 +617,10 @@ ${bar(pr,220,120,200,zp,["Pas assez","Parfait","Parfait"],"g de protéines")}
 function calHTML(){const now=new Date(),off=st.calOff||0,base=new Date(now.getFullYear(),now.getMonth()+off,1),y=base.getFullYear(),m=base.getMonth();
 const first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),tk=today();let cells="",g=0,o=0,r=0;
 for(let i=0;i<first;i++)cells+="<span></span>";
-for(let dd=1;dd<=nd;dd++){const k=ymd(new Date(y,m,dd)),fut=k>tk,has=!!st.logs[k]&&!fut,sc=has?Math.round(score(k)*100):0;
-const c=fut?"fut":!has?"none":sc>=80?"g":sc>=40?"o":"r";if(c==="g")g++;if(c==="o")o++;if(c==="r")r++;
-cells+=`<span class="cd ${c}${k===tk?" tod":""}" title="${has?sc+" %":""}"><b>${dd}</b>${has?`<small>${sc}%</small>`:""}</span>`}
+const sk=ymd(START);
+for(let dd=1;dd<=nd;dd++){const k=ymd(new Date(y,m,dd)),pre=k<sk,fut=k>tk,has=!!st.logs[k]&&!fut&&!pre,sc=has?Math.round(score(k)*100):0;
+const c=pre?"pre":fut?"fut":!has?"none":sc>=80?"g":sc>=40?"o":"r";if(c==="g")g++;if(c==="o")o++;if(c==="r")r++;
+cells+=`<span class="cd ${c}${k===tk?" tod":""}${k===sk?" st":""}" title="${has?sc+" %":""}"><b>${dd}</b>${has?`<small>${sc}%</small>`:k===sk?`<small>Départ</small>`:""}</span>`}
 return `<section class="panel"><div class="calh"><button class="cnb" data-a="cal" data-v="-1" aria-label="Mois d'avant">‹</button><h2>${MONTHS[m][0].toUpperCase()+MONTHS[m].slice(1)} ${y}</h2><button class="cnb" data-a="cal" data-v="1" aria-label="Mois d'après">›</button></div>
 <div class="calg">${["L","M","M","J","V","S","D"].map(x=>`<span class="cw2">${x}</span>`).join("")}${cells}</div>
 <div class="leg"><span><i class="g"></i>Bonne journée (80 % et +)</span><span><i class="o"></i>Moyen (40-79 %)</span><span><i class="r"></i>À améliorer (moins de 40 %)</span><span><i class="none"></i>Rien coché</span></div>
