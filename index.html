@@ -294,6 +294,17 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .chip2{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;white-space:nowrap;padding:0 6px;font-size:15px}
 .chip2[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rgrid{display:grid;gap:14px}
+.pgrid{display:grid;gap:12px}
+@media(min-width:560px){.pgrid{grid-template-columns:1fr 1fr}}
+.pcard{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 6px 20px rgb(40 30 20/.06)}
+.pimg{overflow:hidden;display:grid;place-items:center;background:light-dark(#f6f1e8,#26221d)}
+.pimg svg{width:100%;height:auto;display:block}
+.pbody{padding:12px 14px;display:grid;gap:3px;align-content:start}
+.pbody b{font-size:17px;line-height:1.2}
+.pbody small{color:var(--mute);font-size:13px}
+.pbody .pv{justify-self:start;margin-top:3px;font-size:12px;font-weight:700;color:var(--acc);background:var(--acc2);padding:3px 9px;border-radius:99px}
+.pbody p{margin:4px 0;font-size:14px;line-height:1.35}
+.plink{justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;margin-top:4px}
 .prodl{list-style:none;margin:8px 0 0;padding:0}
 .prodl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .prodl li:first-child{border-top:0}
@@ -533,19 +544,24 @@ ing:[["Légumes","la moitié de l'assiette"],["Viande, poulet ou poisson","un qu
 steps:["Commence par la viande et les légumes.","Prends un seul morceau de pain.","Ne te ressers pas en féculents."],
 tip:"Tu n'as rien à changer à la cuisine de ta mère : seulement la façon de remplir l'assiette.",src:[]}];
 
+const PILL={
+pot:(lab,acc,flecks)=>`<rect width="200" height="160" fill="#eef3fb"/><ellipse cx="100" cy="142" rx="52" ry="8" fill="rgba(40,40,60,.12)"/><path d="M58 52h84l-10 86q-1 6-8 6H76q-7 0-8-6z" fill="#fff" stroke="#d9dde6" stroke-width="2"/><path d="M61 78h78l-5 42H66z" fill="${lab}"/>${flecks?Array.from({length:14},(_,i)=>`<rect x="${70+(i*23%58)}" y="${84+(i*11%30)}" width="4" height="3" rx="1" fill="#4a2c1a" transform="rotate(${i*37} ${72+(i*23%58)} ${86+(i*11%30)})"/>`).join(""):""}<rect x="54" y="42" width="92" height="12" rx="5" fill="${acc}"/><ellipse cx="100" cy="42" rx="46" ry="6" fill="${acc}"/><rect x="74" y="124" width="52" height="6" rx="3" fill="#e3e6ee"/>`,
+brick:(c,c2)=>`<rect width="200" height="160" fill="#fff4e8"/><ellipse cx="100" cy="146" rx="40" ry="7" fill="rgba(60,40,20,.12)"/><path d="M70 46l30-14 30 14v96H70z" fill="${c}"/><path d="M100 32l30 14v96h-30z" fill="${c2}"/><path d="M70 46l30-14 30 14" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="2"/><rect x="110" y="26" width="14" height="12" rx="3" fill="#fff"/><rect x="76" y="84" width="20" height="26" rx="4" fill="#fff" opacity=".9"/><rect x="104" y="72" width="20" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="104" y="84" width="14" height="6" rx="3" fill="#fff" opacity=".4"/>`,
+roll:()=>`<rect width="200" height="160" fill="#fdf0dc"/><ellipse cx="100" cy="128" rx="62" ry="12" fill="rgba(80,50,20,.14)"/><ellipse cx="100" cy="94" rx="58" ry="40" fill="#8a5a2b"/><ellipse cx="100" cy="88" rx="54" ry="34" fill="#a8723a"/><path d="M70 80q30-22 60 0" fill="none" stroke="#6e4520" stroke-width="5" stroke-linecap="round"/>${Array.from({length:16},(_,i)=>`<ellipse cx="${66+(i*29%70)}" cy="${70+(i*13%32)}" rx="3" ry="1.6" fill="#e9d3a5" transform="rotate(${i*41} ${66+(i*29%70)} ${70+(i*13%32)})"/>`).join("")}`,
+loaf:()=>`<rect width="200" height="160" fill="#fdf0dc"/><ellipse cx="100" cy="132" rx="78" ry="10" fill="rgba(80,50,20,.14)"/><path d="M26 118q-4-60 74-62q78 2 74 62z" fill="#7a4d24"/><path d="M32 114q-2-50 68-52q70 2 68 52z" fill="#9c6630"/>${[60,92,124].map(x=>`<path d="M${x} 74l18 26" stroke="#e2c38f" stroke-width="5" stroke-linecap="round"/>`).join("")}`};
 const PROD=[
 {k:"Laitages",items:[
-["cup","Skyr Stracciatella","Migros · pot","95 kcal · 9,8 g de protéines pour 100 g","Ton préféré. Il est souvent en rupture de stock : prends-en quelques pots d'avance.","https://migipedia.migros.ch/de/forum/produkte/skyr-stracciatella"],
-["cup","YOU Skyr Nature","170 g · 1.80 CHF","Plan B si le stracciatella est en rupture","Ajoute une cuillère de miel ou des fruits pour le goût.","https://migipedia.migros.ch/en/you-skyr-nature"],
-["cup","Oh! High Protein Choco Pudding","200 g · environ 2 CHF","Riche en protéines, sans sucre ajouté","Le dessert idéal du soir si tu as envie de chocolat.","https://migipedia.migros.ch/en/oh-high-protein-choco-pudding"],
-["cup","Migros High Protein Pudding Chocolate","200 g · 1.90 CHF","Riche en protéines","Même usage que le pudding Oh!.","https://migipedia.migros.ch/en/migros-high-protein-pudding-chocolate"]]},
+[PILL.pot("#f4efe6","#5b3a24",1),"Skyr Stracciatella","Migros · pot","95 kcal · 9,8 g de protéines pour 100 g","Ton préféré. Il est souvent en rupture de stock : prends-en quelques pots d'avance.","https://migipedia.migros.ch/de/forum/produkte/skyr-stracciatella"],
+[PILL.pot("#dfe9f7","#2f5fa8",0),"YOU Skyr Nature","170 g · 1.80 CHF","Plan B si le stracciatella est en rupture","Ajoute une cuillère de miel ou des fruits pour le goût.","https://migipedia.migros.ch/en/you-skyr-nature"],
+[PILL.pot("#7a4a2a","#3e2416",0),"Oh! High Protein Choco Pudding","200 g · environ 2 CHF","Riche en protéines, sans sucre ajouté","Le dessert idéal du soir si tu as envie de chocolat.","https://migipedia.migros.ch/en/oh-high-protein-choco-pudding"],
+[PILL.pot("#8b5a33","#ff5b14",0),"Migros High Protein Pudding Chocolate","200 g · 1.90 CHF","Riche en protéines","Même usage que le pudding Oh!.","https://migipedia.migros.ch/en/migros-high-protein-pudding-chocolate"]]},
 {k:"Boissons",items:[
-["bottle","Oh! High Protein Drink","500 ml · 1.95 CHF","Environ 250 kcal · 35 g de protéines la brique","Choco, banane, mokka… Le cœur de ta pause de 10 h.","https://migipedia.migros.ch/en/oh-high-protein-choco-drink"],
-["bottle","Oh! High Protein Zero Vanilla","500 ml","Sans sucre ajouté ni édulcorants","La version la plus saine si elle est en rayon.","https://migipedia.migros.ch/en/oh-high-protein-zero-vanilla"],
-["bottle","Oh! High Protein Milk","lait riche en protéines","Plus de protéines qu'un lait normal","Utilise-le dans tes overnight oats pour encore plus de protéines.","https://migipedia.migros.ch/en/oh-high-protein-milk"]]},
+[PILL.brick("#7a4a2a","#5e3820"),"Oh! High Protein Drink","500 ml · 1.95 CHF","Environ 250 kcal · 35 g de protéines la brique","Choco, banane, mokka… Le cœur de ta pause de 10 h.","https://migipedia.migros.ch/en/oh-high-protein-choco-drink"],
+[PILL.brick("#efe1bd","#d9c697"),"Oh! High Protein Zero Vanilla","500 ml","Sans sucre ajouté ni édulcorants","La version la plus saine si elle est en rayon.","https://migipedia.migros.ch/en/oh-high-protein-zero-vanilla"],
+[PILL.brick("#3a78c2","#2a5d99"),"Oh! High Protein Milk","lait riche en protéines","Plus de protéines qu'un lait normal","Utilise-le dans tes overnight oats pour encore plus de protéines.","https://migipedia.migros.ch/en/oh-high-protein-milk"]]},
 {k:"Pain",items:[
-["bread","Petit pain complet frais","75 g · rayon pain frais","Pour la pause de 10 h","Il n'y en a pas dans toutes les Migros. Sinon : 2 tranches de pain complet.","https://migipedia.migros.ch/fr/forum/produits/vollkornbroetchen-frisch"],
-["bread","Pain de campagne complet","400 g · 3.50 CHF","IP-Suisse, vegan","Pour la maison : tes œufs du week-end et tes croques.","https://migipedia.migros.ch/fr/pain-de-campagne-complet-111486900500"]]}];
+[PILL.roll(),"Petit pain complet frais","75 g · rayon pain frais","Pour la pause de 10 h","Il n'y en a pas dans toutes les Migros. Sinon : 2 tranches de pain complet.","https://migipedia.migros.ch/fr/forum/produits/vollkornbroetchen-frisch"],
+[PILL.loaf(),"Pain de campagne complet","400 g · 3.50 CHF","IP-Suisse, vegan","Pour la maison : tes œufs du week-end et tes croques.","https://migipedia.migros.ch/fr/pain-de-campagne-complet-111486900500"]]}];
 
 S.A.t="Pecs & triceps";S.A.s="Pompes, dips, épaules, triceps, jambes";
 S.B.t="Dos & biceps";S.B.s="Tractions, rowing, biceps, jambes";
@@ -729,7 +745,7 @@ const CATS=[["pdj","Petit-déj"],["midi","Midi"],["soir","Soir"],["migros","Migr
 function vRecipes(){const c=st.rcat||"pdj";
 return `<div class="chips" role="group" aria-label="Moment du repas">${CATS.map(([k,l])=>`<button class="chip2" data-a="rcat" data-v="${k}" aria-pressed="${k===c}">${l}</button>`).join("")}</div>
 ${c==="migros"?vProd():`<div class="rgrid">${RC.filter(r=>r.cat===c).map(r=>`<button class="rc" data-a="ropen" data-v="${r.id}"><span class="rill">${ill(r.id)}</span><span class="rb"><b>${r.t}</b><small>${r.sub}</small><span class="pills"><span>${r.min}</span><span>${r.kc} kcal</span><span class="pp">${r.pr} g protéines</span></span></span></button>`).join("")}</div>`}`}
-function vProd(){return `<p class="sub" style="margin:-4px 0 12px">Tes produits Migros pour le plan. Les prix sont indicatifs et peuvent changer.</p>`+PROD.map(g2=>`<section class="panel" style="margin-bottom:14px"><h3>${g2.k}</h3><ul class="prodl">${g2.items.map(p=>`<li>${ico(p[0]==="bread"?"sand":p[0],p[0]==="cup"?"b":p[0]==="bottle"?"o":"k")}<div><b>${p[1]}</b><small>${p[2]}</small><span class="pv">${p[3]}</span><p>${p[4]}</p><a href="${p[5]}">Voir sur Migros</a></div></li>`).join("")}</ul></section>`).join("")}
+function vProd(){return `<p class="sub" style="margin:-4px 0 12px">Tes produits Migros pour le plan. Les dessins sont indicatifs, le bouton ouvre la vraie page du produit. Les prix peuvent changer.</p>`+PROD.map(g2=>`<section style="margin-bottom:18px"><h2 class="sechead">${g2.k}</h2><div class="pgrid">${g2.items.map(p=>`<article class="pcard"><div class="pimg"><svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${p[0]}</svg></div><div class="pbody"><b>${p[1]}</b><small>${p[2]}</small><span class="pv">${p[3]}</span><p>${p[4]}</p><a class="plink" href="${p[5]}" target="_blank" rel="noopener">Voir le produit</a></div></article>`).join("")}</div></section>`).join("")}
 function rsheet(id){const r=RC.find(x=>x.id===id);if(!r)return"";const d=peek(today()),added=r.eat&&(d.menu||{})[r.eat];
 return `<div class="cw rs"><div class="ctop"><button data-a="rclose">Retour</button><b>${CATS.find(c=>c[0]===r.cat)[1]}</b></div>
 <div class="rhero">${ill(r.id)}</div>
