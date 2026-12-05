@@ -51,7 +51,7 @@ h3{font-size:22px;font-weight:700}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
 </style>
 <div class="app">
-<header class="top"><div class="toprow"><div><h1 id="ttl">Aujourd'hui</h1><p id="dt"></p></div><div class="streak" id="streak" title="Jours verts d'affilée"><img src="ex/ui/fire.png" alt=""><b id="stk">0</b></div></div></header>
+<header class="top"><p class="ver" id="ver"></p><div class="toprow"><div><h1 id="ttl">Aujourd'hui</h1><p id="dt"></p></div><div class="streak" id="streak" title="Jours verts d'affilée"><img src="ex/ui/fire.png" alt=""><b id="stk">0</b></div></div></header>
 <main id="view"></main>
 </div>
 
@@ -435,6 +435,7 @@ nav.tabs a[aria-current=page] img{filter:none;opacity:1;transform:translateY(-2p
 .seg button[aria-pressed=true],.chip2[aria-pressed=true]{box-shadow:0 4px 12px rgb(0 0 0/.15)}
 .rc,.pcard{border-radius:22px}
 .fin .num{font-size:72px;color:var(--acc)}
+.ver{margin:0 0 2px;font-size:11px;color:var(--mute);opacity:.8;letter-spacing:.02em}
 .hic{width:1em;height:1em;vertical-align:-.12em;margin-left:4px}
 </style>
 
@@ -1015,7 +1016,7 @@ ${(()=>{const le=st.lastExp?Math.round((parse(today())-parse(st.lastExp))/DAYMS)
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
 <div id="impbox" hidden style="margin-top:12px"><label class="sub" for="impfile">Choisis le fichier exporté</label><input type="file" id="impfile" accept=".json,application/json" style="display:block;margin:8px 0 12px;font-size:16px"><label class="sub" for="imptxt">Ou colle le texte exporté</label><textarea id="imptxt" rows="4" style="width:100%;margin-top:6px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea><button class="btn ghost" data-a="imp" style="margin-top:8px">Importer ce texte</button></div>
 <p class="sub" id="expmsg" style="margin-top:10px" aria-live="polite"></p></div></details>
-<p class="foot" id="sync">${syncTxt}</p><p class="foot" style="margin-top:4px">Version du ${new Date(+BUILD).toLocaleString("fr-CH",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</p><p class="credit">Aliments et icônes : <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> (Microsoft, licence MIT) · Aventure : décors et personnage <a href="https://kenney.nl">Kenney</a> (CC0) · Illustrations : <a href="https://github.com/everkinetic/data">Everkinetic</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · photos : <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a>, domaine public</p>
+<p class="foot" id="sync">${syncTxt}</p><p class="credit">Aliments et icônes : <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> (Microsoft, licence MIT) · Aventure : décors et personnage <a href="https://kenney.nl">Kenney</a> (CC0) · Illustrations : <a href="https://github.com/everkinetic/data">Everkinetic</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · photos : <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a>, domaine public</p>
 </div>`}
 
 const wro=new ResizeObserver(()=>drawW());
@@ -1151,9 +1152,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hid
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
 document.addEventListener("submit",e=>{if(e.target.id==="mf"){e.preventDefault();const d=$("md").value,t=parseFloat(String($("mt").value).replace(",",".")),b=parseFloat(String($("mb").value).replace(",","."));if(!d||(isNaN(t)&&isNaN(b)))return;st.meas=(st.meas||[]).filter(m=>m.d!==d);st.meas.push({d,t:isNaN(t)?null:t,b:isNaN(b)?null:b});save();render();return}if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
-const BUILD="1796477378886";
+const BUILD="1796477657557";
 let updT=0;function checkUpd(){if(!/github\.io$/.test(location.hostname)||g||Date.now()-updT<15000)return;updT=Date.now();fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD&&!g)location.reload()}).catch(()=>{})}
 setTimeout(checkUpd,1500);
+try{$("ver").textContent="Version du "+new Date(+BUILD).toLocaleString("fr-CH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpd()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(g){renderCoach();try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{})}catch(e){}}else render()}});
 render();
