@@ -252,6 +252,7 @@ table.ing td:last-child{color:var(--mute);font-weight:500;white-space:normal;tex
 .ek .r{animation:fa 2.6s ease-in-out infinite}
 .ek .t{animation:fb 2.6s ease-in-out infinite}
 .thumb .ek .r{display:none}
+.ekp img{inset:0;width:100%;height:100%;object-fit:cover}
 .thumb .ek .t{animation:none;opacity:1}
 .thumb{background:#fff}
 @media (prefers-reduced-motion:reduce){.ek .r{display:none}}
@@ -410,7 +411,11 @@ S.B.ex[7]=["Relevés de jambes au sol",3,"10-12",60,"Bas du dos collé au sol, d
 S.A.ex[4][4]="Assis sur une chaise, coudes serrés, descente lente.";
 const EK={A:["0077","0054","0075","0018","0192","0130",null],B:["0087","0087","0024","0032","0224","0227","0129","0021"],C:["0038","0090","0188","0018","0224",null,null,"0113"]};
 for(const q in EK)EK[q].forEach((n,i)=>{if(n)S[q].ex[i][5]="ek:"+n});
-const fig=id=>String(id).startsWith("ek:")?`<span class="ek"><img class="r" src="ex/${id.slice(3)}-relaxation.svg" alt=""><img class="t" src="ex/${id.slice(3)}-tension.svg" alt=""></span>`:stick(id);
+const PH={A:{6:"Plank"},C:{5:"Butt_Lift_Bridge",6:"Dead_Bug"},P:{0:"Kneeling_Hip_Flexor",1:"Butt_Lift_Bridge",2:"Pelvic_Tilt_Into_Bridge",3:"Dead_Bug",4:"Quad_Stretch"}};
+for(const q in PH)for(const i in PH[q])S[q].ex[i][5]="ph:"+PH[q][i];
+S.P.ex[4]=["Étirement des quadriceps sur le côté",1,"30 s / côté",0,"Allongé sur le côté, attrape ton pied et tire le talon vers la fesse.","ph:Quad_Stretch"];
+S.P.ex[2][4]="Allongé, genoux pliés : colle le bas du dos au sol en rentrant le ventre.";
+const fig=id=>String(id).startsWith("ph:")?`<span class="ek ekp"><img class="r" src="ex/ph-${id.slice(3)}-0.jpg" alt=""><img class="t" src="ex/ph-${id.slice(3)}-1.jpg" alt=""></span>`:String(id).startsWith("ek:")?`<span class="ek"><img class="r" src="ex/${id.slice(3)}-relaxation.svg" alt=""><img class="t" src="ex/${id.slice(3)}-tension.svg" alt=""></span>`:stick(id);
 S.P.t="Posture";S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const WEEK=[[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"C","Bras"],[6,"F","Foot"],[0,null,"Repos"]];
@@ -597,7 +602,7 @@ ${last.length?`<details class="acc" style="margin-top:6px"><summary style="paddi
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
 <div id="impbox" hidden style="margin-top:12px"><label class="sub" for="impfile">Choisis le fichier exporté</label><input type="file" id="impfile" accept=".json,application/json" style="display:block;margin:8px 0 12px;font-size:16px"><label class="sub" for="imptxt">Ou colle le texte exporté</label><textarea id="imptxt" rows="4" style="width:100%;margin-top:6px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea><button class="btn ghost" data-a="imp" style="margin-top:8px">Importer ce texte</button></div>
 <p class="sub" id="expmsg" style="margin-top:10px" aria-live="polite"></p></div></details>
-<p class="foot" id="sync">${syncTxt}</p><p class="credit">Illustrations : <a href="https://github.com/everkinetic/data">Everkinetic</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<p class="foot" id="sync">${syncTxt}</p><p class="credit">Illustrations : <a href="https://github.com/everkinetic/data">Everkinetic</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · photos : <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a>, domaine public</p>
 </div>`}
 
 const wro=new ResizeObserver(()=>drawW());
