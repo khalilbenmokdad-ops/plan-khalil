@@ -157,7 +157,7 @@ ol.plain li+li,ul.plain li+li{margin-top:6px}
 .pbox .cur{color:var(--acc)}
 .pbox p.first{font-family:inherit;font-size:15px;font-weight:500;color:var(--mute)}
 .rstep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.rstep .step .num{color:var(--ink);font-size:34px;min-width:2em}
+.rstep .step .num{color:var(--ink);font-size:34px;min-width:2em;white-space:nowrap}
 .rstep .tobeat{width:100%;color:var(--acc);font-weight:700}
 .recmsg{margin:6px 0;font-weight:700}
 .help{margin-top:12px;font-size:14px;line-height:1.4}
@@ -637,6 +637,8 @@ sup:{r:60,k:"w",lv:[["Curl haltères + dips enchaînés","10-12 + max",12,"Les d
 bridge:{r:60,k:"v",lv:[["Pont fessier","12-15",15,"Serre 2 s en haut.","ph:Butt_Lift_Bridge"],["Pont fessier une jambe","8-12 / jambe",12,"Une jambe tendue en l'air.","ph:Butt_Lift_Bridge"]]},
 deadbug:{r:45,k:"v",lv:[["Dead bug","8 / côté",8,"Bas du dos collé au sol.","ph:Dead_Bug"],["Dead bug lent","10 / côté",10,"3 secondes par mouvement.","ph:Dead_Bug"]]},
 side:{r:45,k:"t",b:20,st:5,mx:60,side:1,lv:[["Planche latérale","",0,"Corps bien aligné.","ek:0113"]]}};
+const WT={lat:[5,1,"par haltère"],triext:[10,2,"une haltère à deux mains"],goblet:[12,4,"kettlebell"],row:[12,2,"par haltère"],rear:[4,1,"par haltère"],curl:[8,2,"par haltère"],hammer:[8,2,"par haltère"],lunge:[8,2,"par haltère"],press:[10,2,"par haltère"],sup:[8,2,"par haltère"]};
+const kgOf=id=>((st.wt||{})[id]??(WT[id]?WT[id][0]:0));
 const PHASES=[
 {from:"2026-12-07",to:"2027-01-31",n:"Apprendre",d:"Tu apprends les mouvements et tu poses la base.",A:[["push",4],["dips",4],["decl",3],["lat",3],["triext",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",3],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",3],["close",3],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
 {from:"2027-02-01",to:"2027-03-31",n:"Progresser",d:"Une série de plus sur les gros exercices.",A:[["push",5],["dips",4],["decl",4],["lat",4],["triext",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",4],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",4],["close",4],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
@@ -647,7 +649,6 @@ function phaseNow(){const t=today();return PHASES.find(p=>t<=p.to&&t>=p.from)||(
 function slotEx(id,sets){const s2=SL[id],lvl=(st.lvl||{})[id]||0,L=s2.lv[Math.min(lvl,s2.lv.length-1)],extra=lvl-(s2.lv.length-1);
 let reps=L[1],top=L[2],tip=L[3];
 if(s2.k==="t"){top=Math.min(s2.mx,s2.b+s2.st*lvl);reps=top+" s"+(s2.side?" / côté":"")}
-else if(s2.k==="w"&&lvl>0)tip+=` Niveau de charge ${lvl+1} : haltères plus lourds qu'au début.`;
 else if(s2.k==="v"&&extra>0)tip+=` Ajoute encore ${extra*2.5} kg au gilet.`;
 return [L[0],sets,reps,s2.r,tip,L[4],id,top,s2.k]}
 function applyProgram(){const ph=phaseNow(),wk=weekNo(),dl=DELOAD.includes(wk)&&today()>=ymd(START);S.deload=dl;S.phase=ph;
@@ -657,7 +658,7 @@ const top=slotEx(id,1)[7],ks=Object.keys(st.logs).sort().reverse();let ok=0;
 for(const k of ks){const d=st.logs[k];if(!d.rs||!d.rs[id]||d.rl[id]!==lvl)continue;const a=d.rs[id];if(a.length>=3&&a.every(v=>v>=top))ok++;else return false;if(ok>=2)return true}return false}
 function nextTxt(id){const s2=SL[id],lvl=(st.lvl||{})[id]||0;
 if(s2.k==="t")return `Nouvel objectif : tenir ${Math.min(s2.mx,s2.b+s2.st*(lvl+1))} secondes${s2.side?" de chaque côté":""}.`;
-if(s2.k==="w")return "Prends des haltères un peu plus lourds (+1 à 2 kg).";
+if(s2.k==="w"){const w0=kgOf(id),stp=WT[id]?WT[id][1]:2;return `Passe de ${fr(w0)} kg à ${fr(w0+stp)} kg. Tu repartiras du bas de la fourchette de répétitions, c'est normal.`}
 const n=s2.lv[lvl+1];return n?`Nouveau niveau : ${n[0]} (${n[1]}).`:"Ajoute 2,5 kg dans ton gilet lesté."}
 S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
@@ -742,7 +743,7 @@ return `<button class="day${w===sel?" sel":""}${w===wd?" today":""}${x&&x!=="F"?
 const x=({1:"A",3:"B",5:"C"})[sel];const isToday=sel===wd;
 let card;
 if(x){const t=setsOf(x),dn=isToday?doneOf(d,x):0;
-const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}</small>${e[6]&&readyFor(e[6])?`<span class="rdy">Niveau suivant débloqué</span>`:""}</span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
+const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}${e[8]==="w"&&WT[e[6]]?" · "+fr(kgOf(e[6]))+" kg":""}</small>${e[6]&&readyFor(e[6])?`<span class="rdy">Niveau suivant débloqué</span>`:""}</span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
 card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${S[x].t}</h2><p class="sub">${S[x].ex.length} exercices · environ ${dur(x)} min</p>${isToday?`<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>`:""}<button class="btn" data-a="coach" data-v="${x}">${isToday?(dn>=t?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"):"Voir l'entraînement"}</button><p class="sub help">${HELP}</p></section>
 <section class="panel"><h3>Au programme</h3><ul class="exl" style="margin-top:6px">${rows}</ul></section>`}
 else{const foot=sel===6;card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
@@ -944,11 +945,14 @@ const segs=x.ex.map((q,j)=>{const nn=(d.s||{})[g.x+j]||0;return `<i class="${j==
 const nx=x.ex[g.i+1];
 const track=g.x!=="P",isTime=/\bs\b/.test(e[2]),stepv=isTime?5:1;
 const rk=g.x+"|"+e[0],prev=track?prevPerf(rk):null,todayR=((d.r||{})[rk]||[]);
-if(track&&g.rep==null){const pv=prev&&prev.reps[n];const m0=String(e[2]).match(/\d+/);g.rep=pv!=null?pv:(m0?+m0[0]:5)}
+if(track&&g.rep==null){const p0=prev&&prev.reps[n];const m0=String(e[2]).match(/\d+/);g.rep=p0!=null?(e[7]&&p0>=e[7]?p0:p0+1):(m0?+m0[0]:5)}
 const lvlBox=track&&e[6]&&n===0&&!resting&&readyFor(e[6])?`<div class="lvlb"><b>Niveau suivant débloqué</b><p>Tu as atteint l'objectif 2 séances de suite. ${nextTxt(e[6])}</p><div class="row"><button class="btn" data-a="lvlup" data-v="${e[6]}" style="min-height:48px;font-size:16px">Passer au niveau suivant</button></div></div>`:"";
 const dots=`<div class="sdots" aria-label="Série ${Math.min(n+1,e[1])} sur ${e[1]}">${Array.from({length:e[1]},(_,j)=>`<i class="${j<n?"d":j===n&&!done?"c":""}"></i>`).join("")}</div>`;
 const setline=done?`Les ${e[1]} séries sont faites`:`Série ${n+1} sur ${e[1]}`;
-const prevBox=track&&prev&&!done&&!resting?`<div class="pbox"><small>La dernière fois, à cette série</small><p>Tu en as fait <b>${prev.reps[n]??"?"}</b>. Essaie de faire autant ou plus.</p></div>`:"";
+const isW=e[8]==="w"&&WT[e[6]];const pkg=prev&&isW&&st.logs[prev.d]&&st.logs[prev.d].rw?st.logs[prev.d].rw[e[6]]:null;const pv=prev?prev.reps[n]:null;const topN=e[7]||0;
+const tgt=pv==null?null:(topN&&pv>=topN?pv:pv+1);
+const prevBox=track&&prev&&!done&&!resting&&pv!=null?`<div class="pbox"><small>La dernière fois, à cette série</small><p>Tu as fait <b>${pv}</b>${pkg?` à <b>${fr(pkg)} kg</b>`:""}. ${topN&&pv>=topN?`Tu étais au maximum : refais <b>${pv}</b>${isW?" et vise le niveau suivant":""}.`:`Objectif aujourd'hui : <b>${tgt}</b>${isW&&pkg&&pkg!==kgOf(e[6])?" (poids changé, fais de ton mieux)":""}.`}</p></div>`:"";
+const wBox=isW&&!done&&!resting?`<div class="rstep"><div><b>Poids à utiliser</b><small>${WT[e[6]][2]} · ${prev?"ajuste si besoin":"poids de départ conseillé, ajuste si c'est trop dur ou trop facile"}</small></div><div class="step"><button data-a="kg-" data-v="${e[6]}" aria-label="Moins lourd">−</button><span class="num">${fr(kgOf(e[6]))}<small style="font-size:14px"> kg</small></span><button data-a="kg+" data-v="${e[6]}" aria-label="Plus lourd">+</button></div></div>`:"";
 const ask=track&&!done&&!resting?`<div class="rstep"><div><b>${isTime?"Combien de secondes tu as tenu ?":"Combien de fois tu l'as fait ?"}</b><small>${isTime?"Ajuste avec − et +":"1 fois = 1 mouvement complet"}</small></div><div class="step"><button data-a="r-" aria-label="Moins">−</button><span class="num">${g.rep}</span><button data-a="r+" aria-label="Plus">+</button></div></div>`:"";
 const action=resting?`<div class="rest" role="timer"><small>Pause</small><div class="num" id="ctime">0:00</div>${g.msg||""}<p style="margin:2px 0 0">Respire, bois un peu d'eau.<br>${done?(nx?"Ensuite : "+nx[0]:"C'était la dernière série"):`Ensuite : série ${n+1} sur ${e[1]}`}</p><div class="row"><button data-a="tplus">+15 s</button><button data-a="tstop">Je suis prêt</button></div></div>`
 :`<button class="btn" data-a="cset" style="min-height:64px;font-size:20px">${done?(nx?"Exercice suivant":"Terminer l'entraînement"):`J'ai fini la série ${n+1}`}</button>`;
@@ -957,7 +961,7 @@ return `<div class="cw"><div class="ctop"><button data-a="cclose">Fermer</button
 <div class="cfig">${fig(e[5])}</div>
 <div><h2>${e[0]}</h2><p class="gtxt">${goalTxt(e)}.</p><p class="sub">${e[4]}</p></div>
 ${lvlBox}<div class="setbox">${dots}<span>${setline}</span></div>
-${prevBox}${ask}${action}
+${wBox}${prevBox}${ask}${action}
 <div class="cnav"><button class="btn ghost" data-a="cprev" ${g.i?"":"disabled"}>Exercice d'avant</button><button class="btn ghost" data-a="cnext">${nx?"Passer cet exercice":"Terminer"}</button></div></div>`}
 let wl=null;
 function openCoach(x,i){applyProgram();try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{})}catch(e){}if(i===undefined){const d=peek(today());i=S[x].ex.findIndex((e,j)=>((d.s||{})[x+j]||0)<e[1]);if(i<0)i=0}g={x,i,end:false,rep:null,msg:""};document.body.classList.add("coaching");$("coach").hidden=false;renderCoach();$("coach").scrollTop=0}
@@ -988,7 +992,7 @@ function coachSet(){const k=today(),d=log(k);d.s=d.s||{};const x=S[g.x],e=x.ex[g
 if(n>=e[1]){g.rep=null;if(g.i<x.ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(g.x!=="P"){const rk=g.x+"|"+e[0];d.r=d.r||{};const arr=(d.r[rk]||[]).slice(0,n);arr[n]=g.rep;d.r[rk]=arr;
 if(n+1>=e[1]){const prev=prevPerf(rk),unit=/\bs\b/.test(e[2])?"s":"reps",a=arr.reduce((p,q)=>p+q,0);if(prev){const b2=prev.reps.reduce((p,q)=>p+q,0);g.msg=`<p class="recmsg">${a>b2?`Nouveau record sur ${e[0].toLowerCase()} : ${a} ${unit} contre ${b2}.`:a===b2?`Égalé sur ${e[0].toLowerCase()} : ${a} ${unit}. Vise +1 la prochaine fois.`:`${e[0]} : ${a} ${unit} contre ${b2}. On se rattrape la prochaine fois.`}</p>`}}}
-g.rep=null;d.s[key]=n+1;if(g.x!=="P"&&e[6]){d.rs=d.rs||{};d.rl=d.rl||{};d.rs[e[6]]=(d.r[g.x+"|"+e[0]]||[]).slice();d.rl[e[6]]=(st.lvl||{})[e[6]]||0}
+g.rep=null;d.s[key]=n+1;if(g.x!=="P"&&e[6]){d.rs=d.rs||{};d.rl=d.rl||{};d.rs[e[6]]=(d.r[g.x+"|"+e[0]]||[]).slice();d.rl[e[6]]=(st.lvl||{})[e[6]]||0;if(e[8]==="w"){d.rw=d.rw||{};d.rw[e[6]]=kgOf(e[6])}}
 d.tot=d.tot||{};d.dn=d.dn||{};d.tot[g.x]=setsOf(g.x);d.dn[g.x]=doneOf(d,g.x);
 if(g.x==="P"&&doneOf(d,"P")===setsOf("P"))d.p=true;save();
 const allDone=doneOf(d,g.x)>=setsOf(g.x);
@@ -1014,7 +1018,8 @@ if(a==="rcat"){st.rcat=v;save();render();return}
 if(a==="ropen"){openR(v);return}
 if(a==="rclose"){closeR();return}
 if(a==="radd"){const r=RC.find(x=>x.id===v),d=log(today());d.menu=d.menu||{};const[sl]=r.eat.split("|");EAT.find(q=>q[0]===sl)[2].forEach(o=>{if(sl!=="ex")delete d.menu[sl+"|"+o[0]]});d.menu[r.eat]=true;syncMeal(d,r.eat);save();$("rsheet").innerHTML=rsheet(v);render();return}
-if(a==="lvlup"){st.lvl=st.lvl||{};st.lvl[v]=(st.lvl[v]||0)+1;save();applyProgram();g.rep=null;renderCoach();return}
+if(a==="kg+"||a==="kg-"){st.wt=st.wt||{};const stp=WT[v]?WT[v][1]:1;st.wt[v]=Math.max(0,kgOf(v)+(a==="kg+"?stp:-stp));save();renderCoach();return}
+if(a==="lvlup"){st.lvl=st.lvl||{};if(SL[v]&&SL[v].k==="w"&&WT[v]){st.wt=st.wt||{};st.wt[v]=kgOf(v)+WT[v][1]}st.lvl[v]=(st.lvl[v]||0)+1;save();applyProgram();g.rep=null;renderCoach();return}
 if(a==="delm"){st.meas=(st.meas||[]).filter(m=>m.d!==v);save();render();return}
 if(a==="photook"){st.photoDone=today();save();render();return}
 if(a==="cal"){st.calOff=(st.calOff||0)+(+v);render();return}
