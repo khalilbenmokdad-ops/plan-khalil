@@ -690,6 +690,7 @@ dips:{r:120,k:"v",lv:[["Dips","6-8",8,"Descends jusqu'à coudes à 90°.","ek:00
 decl:{r:90,k:"v",lv:[["Pompes pieds surélevés","6-8",8,"Pieds sur une chaise : haut des pecs et épaules.","ek:0075"],["Pompes pieds surélevés","8-12",12,"Mets les pieds plus haut si c'est facile.","ek:0075"],["Pompes pieds surélevés + gilet","8-12",12,"Gilet lesté 5 kg.","ek:0075"]]},
 lat:{r:60,k:"w",lv:[["Élévations latérales haltères","12-15",15,"Charge légère, c'est la largeur des épaules.","ek:0018"]]},
 triext:{r:60,k:"w",lv:[["Extension triceps au-dessus de la tête","10-12",12,"Assis sur une chaise, coudes serrés.","ek:0192"]]},
+kick:{r:60,k:"w",lv:[["Kickback triceps","10-12",12,"Assis au bord d'une chaise, buste penché en avant, coudes collés au corps. Tends les deux bras vers l'arrière, serre 1 seconde, puis reviens doucement.","ek:0192"]]},
 goblet:{r:90,k:"w",lv:[["Squat gobelet kettlebell","10-12",12,"Dos droit, talons au sol.","ek:0130"]]},
 plank:{r:45,k:"t",b:30,st:5,mx:90,side:0,lv:[["Planche","",0,"Fesses serrées, bassin rentré.","ph:Plank"]]},
 pull:{r:120,k:"v",lv:[["Tractions","2-3",3,"Élastique si tu n'arrives plus à monter.","ek:0087"],["Tractions","3-5",5,"Menton au-dessus de la barre.","ek:0087"],["Tractions","5-8",8,"Descente contrôlée.","ek:0087"],["Tractions avec gilet lesté","4-6",6,"Commence avec 5 kg.","ek:0087"]]},
@@ -707,12 +708,12 @@ sup:{r:60,k:"w",lv:[["Curl haltères + dips enchaînés","10-12 + max",12,"Les d
 bridge:{r:60,k:"v",lv:[["Pont fessier","12-15",15,"Serre 2 s en haut.","ph:Butt_Lift_Bridge"],["Pont fessier une jambe","8-12 / jambe",12,"Une jambe tendue en l'air.","ph:Butt_Lift_Bridge"]]},
 deadbug:{r:45,k:"v",lv:[["Dead bug","8 / côté",8,"Bas du dos collé au sol.","ph:Dead_Bug"],["Dead bug lent","10 / côté",10,"3 secondes par mouvement.","ph:Dead_Bug"]]},
 side:{r:45,k:"t",b:20,st:5,mx:60,side:1,lv:[["Planche latérale","",0,"Corps bien aligné.","ek:0113"]]}};
-const WT={lat:[5,1,"par haltère"],triext:[10,2,"une haltère à deux mains"],goblet:[12,4,"kettlebell"],row:[12,2,"par haltère"],rear:[4,1,"par haltère"],curl:[8,2,"par haltère"],hammer:[8,2,"par haltère"],lunge:[8,2,"par haltère"],press:[10,2,"par haltère"],sup:[8,2,"par haltère"]};
+const WT={kick:[5,1,"par haltère"],lat:[5,1,"par haltère"],triext:[10,2,"une haltère à deux mains"],goblet:[12,4,"kettlebell"],row:[12,2,"par haltère"],rear:[4,1,"par haltère"],curl:[8,2,"par haltère"],hammer:[8,2,"par haltère"],lunge:[8,2,"par haltère"],press:[10,2,"par haltère"],sup:[8,2,"par haltère"]};
 const kgOf=id=>((st.wt||{})[id]??(WT[id]?WT[id][0]:0));
 const PHASES=[
-{from:"2026-12-07",to:"2027-01-31",n:"Apprendre",d:"Tu apprends les mouvements et tu poses la base.",A:[["push",4],["dips",4],["decl",3],["lat",3],["triext",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",3],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",3],["close",3],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
-{from:"2027-02-01",to:"2027-03-31",n:"Progresser",d:"Une série de plus sur les gros exercices.",A:[["push",5],["dips",4],["decl",4],["lat",4],["triext",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",4],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",4],["close",4],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
-{from:"2027-04-01",to:"2027-06-30",n:"Construire",d:"Plus de volume bras et épaules pour le haut du corps.",A:[["push",5],["dips",5],["decl",4],["lat",5],["triext",4],["goblet",3],["plank",3]],B:[["pull",5],["row",4],["rear",4],["curl",4],["hammer",4],["lunge",3],["legs",3]],C:[["press",5],["chin",4],["close",4],["lat",5],["sup",4],["bridge",3],["deadbug",3],["side",3]]}];
+{from:"2026-12-07",to:"2027-01-31",n:"Apprendre",d:"Tu apprends les mouvements et tu poses la base.",A:[["push",4],["dips",4],["decl",3],["lat",3],["kick",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",3],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",3],["close",3],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
+{from:"2027-02-01",to:"2027-03-31",n:"Progresser",d:"Une série de plus sur les gros exercices.",A:[["push",5],["dips",4],["decl",4],["lat",4],["kick",3],["goblet",3],["plank",3]],B:[["pull",5],["neg",3],["row",4],["rear",3],["curl",4],["hammer",3],["lunge",3],["legs",3]],C:[["press",4],["chin",4],["close",4],["lat",4],["sup",3],["bridge",3],["deadbug",3],["side",3]]},
+{from:"2027-04-01",to:"2027-06-30",n:"Construire",d:"Plus de volume bras et épaules pour le haut du corps.",A:[["push",5],["dips",5],["decl",4],["lat",5],["kick",4],["goblet",3],["plank",3]],B:[["pull",5],["row",4],["rear",4],["curl",4],["hammer",4],["lunge",3],["legs",3]],C:[["press",5],["chin",4],["close",4],["lat",5],["sup",4],["bridge",3],["deadbug",3],["side",3]]}];
 const DELOAD=[8,16,24];
 function weekNo(){return Math.max(1,Math.floor((parse(today())-START)/DAYMS/7)+1)}
 function phaseNow(){const t=today();return PHASES.find(p=>t<=p.to&&t>=p.from)||(t<PHASES[0].from?PHASES[0]:PHASES[2])}
@@ -721,8 +722,8 @@ let reps=L[1],top=L[2],tip=L[3];
 if(s2.k==="t"){top=Math.min(s2.mx,s2.b+s2.st*lvl);reps=top+" s"+(s2.side?" / côté":"")}
 else if(s2.k==="v"&&extra>0)tip+=` Ajoute encore ${extra*2.5} kg au gilet.`;
 return [L[0],sets,reps,s2.r,tip,L[4],id,top,s2.k]}
-function applyProgram(){const ph=phaseNow(),wk=weekNo(),dl=DELOAD.includes(wk)&&today()>=ymd(START);S.deload=dl;S.phase=ph;
-for(const x of ["A","B","C"])S[x].ex=ph[x].map(([id,n])=>slotEx(id,dl?Math.ceil(n/2):n))}
+function applyProgram(){const ph=phaseNow(),wk=weekNo(),dl=DELOAD.includes(wk)&&today()>=ymd(START);S.deload=dl;S.phase=ph;const rod=wk<=2;S.rodage=rod;
+for(const x of ["A","B","C"])S[x].ex=ph[x].map(([id,n])=>slotEx(id,dl?Math.ceil(n/2):rod?Math.max(2,n-1):n))}
 function readyFor(id){const s2=SL[id],lvl=(st.lvl||{})[id]||0;if(s2.k==="t"&&Math.min(s2.mx,s2.b+s2.st*lvl)>=s2.mx)return false;
 const top=slotEx(id,1)[7],ks=Object.keys(st.logs).sort().reverse();let ok=0;
 for(const k of ks){const d=st.logs[k];if(!d.rs||!d.rs[id]||d.rl[id]!==lvl)continue;const a=d.rs[id];if(a.length>=3&&a.every(v=>v>=top))ok++;else return false;if(ok>=2)return true}return false}
@@ -822,7 +823,7 @@ card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui"
 else{const foot=isFoot(new Date(mon.getTime()+((sel+6)%7)*DAYMS));card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot <img class=\"hic\" src=\"ex/ui/soccer.png\" alt=\"\">":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
 <section class="panel"><h3>Routine posture</h3><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}</small></span><span class="cnt"></span></button></li>`).join("")}</ul></section>`}
 const ph=phaseNow(),wk=weekNo();const tl=PHASES.map((p,i)=>`<div class="ph${p===ph?" on":""}"><b>${i+1}. ${p.n}</b><small>${["déc-janv","févr-mars","avr-juin"][i]}</small></div>`).join("");
-const phaseCard=`<section class="panel phc"><div class="phl">${tl}</div><p class="sub" style="margin-top:10px">Semaine ${wk} · ${ph.d}${S.deload?" <b>Cette semaine est légère : moitié moins de séries pour récupérer.</b>":""}</p></section>`;
+const phaseCard=`<section class="panel phc"><div class="phl">${tl}</div><p class="sub" style="margin-top:10px">Semaine ${wk} · ${ph.d}${S.deload?" <b>Cette semaine est légère : moitié moins de séries pour récupérer.</b>":""}${S.rodage?" <b>Semaines de rodage : une série de moins par exercice, le temps que ton corps s'habitue.</b>":""}</p></section>`;
 return phaseCard+`<div class="week" role="group" aria-label="Jours de la semaine">${strip}</div><div class="stack">${card}</div>`}
 
 const IC={water:'<path d="M7 3h10l-1.6 17.2a1 1 0 0 1-1 .8H9.6a1 1 0 0 1-1-.8z"/><path d="M7.7 10h8.6"/>',
@@ -1012,6 +1013,7 @@ return `<div class="stack">${goalCard(true)}${calHTML()}
 ${last.length?`<details class="acc" style="margin-top:6px"><summary style="padding:0">Dernières pesées</summary><table>${last.map(w=>`<tr><td>${parse(w.d).getDate()} ${MONTHS[parse(w.d).getMonth()]}</td><td>${fr(w.kg)} kg <button class="chk" style="display:inline-flex;min-height:36px;margin-left:8px" data-a="delw" data-v="${esc(w.d)}">Suppr.</button></td></tr>`).join("")}</table></details>`:""}</section>
 ${(()=>{const le=st.lastExp?Math.round((parse(today())-parse(st.lastExp))/DAYMS):null;return today()>ymd(START)&&(le==null||le>=7)?`<section class="panel bak"><img class="corner" src="ex/ui/disk.png" alt=""><b>Pense à sauvegarder tes données</b><p class="sub" style="margin:4px 0 10px">${le==null?"Tu n'as encore jamais fait de sauvegarde.":"Dernière sauvegarde il y a "+le+" jours."} Une fois par semaine, c'est plus sûr.</p><button class="btn" data-a="exp">Exporter maintenant</button><p class="sub" id="expmsg" style="margin-top:8px"></p></section>`:""})()}${measHTML()}
 <section class="panel"><img class="corner" src="ex/ui/star.png" alt=""><h2>Records</h2><p class="sub">Ton max actuel, à mettre à jour aux semaines 4, 8 et 12. À droite : l'objectif de juin 2027.</p><div style="margin-top:8px">${rec}</div></section>
+<section class="panel"><b>Envoyer mon bilan à Claude</b><p class="sub" style="margin:4px 0 10px">Ça copie tes séances (poids, répétitions) et ta journée. Colle-le dans la discussion et j'ajuste ton programme.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-a="rep" data-v="1">Aujourd'hui</button><button class="btn ghost" data-a="rep" data-v="7" style="min-height:56px">7 derniers jours</button></div><p class="sub" id="repmsg"></p></section>
 <details class="panel acc"><summary>Sauvegarde de tes données</summary><div class="in"><p class="sub">Exporte tes données pour les garder en sécurité, les passer sur un nouveau téléphone, ou me les envoyer pour un bilan.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-a="exp">Exporter</button><button class="btn ghost" data-a="impshow" style="min-height:56px">Importer</button></div>
 <div id="impbox" hidden style="margin-top:12px"><label class="sub" for="impfile">Choisis le fichier exporté</label><input type="file" id="impfile" accept=".json,application/json" style="display:block;margin:8px 0 12px;font-size:16px"><label class="sub" for="imptxt">Ou colle le texte exporté</label><textarea id="imptxt" rows="4" style="width:100%;margin-top:6px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px"></textarea><button class="btn ghost" data-a="imp" style="margin-top:8px">Importer ce texte</button></div>
@@ -1041,7 +1043,7 @@ const what=/\bs\b/.test(r)?`${nums[0]} secondes${side}`:/^max/.test(r)?"le plus 
 return `${e[1]} série${e[1]>1?"s":""} · ${what}`}
 function coachView(){
 const k=today(),d=peek(k),x=S[g.x];
-if(g.end){return `<div class="cw"><div class="ctop"><b>${x.t}</b><button data-a="cclose">Fermer</button></div><div class="fin"><div class="num">Bravo</div><h2 style="margin-top:10px">Entraînement terminé</h2><p class="sub" style="margin-top:10px">Bois un grand verre d'eau et mange quelque chose avec des protéines dans l'heure.</p></div><button class="btn" data-a="cclose">Retour</button></div>`}
+if(g.end){return `<div class="cw"><div class="ctop"><b>${x.t}</b><button data-a="cclose">Fermer</button></div><div class="fin"><div class="num">Bravo</div><h2 style="margin-top:10px">Entraînement terminé</h2>${g.msg||""}<p class="sub" style="margin-top:10px">Bois un grand verre d'eau et mange quelque chose avec des protéines dans l'heure.</p></div><button class="btn" data-a="rep" data-v="1">Envoyer mon bilan à Claude</button><p class="sub" id="repmsg" style="text-align:center"></p><button class="btn ghost" data-a="cclose">Retour</button></div>`}
 const e=x.ex[g.i],key=g.x+g.i,n=Math.min((d.s||{})[key]||0,e[1]),resting=tEnd>Date.now(),done=n>=e[1];
 const segs=x.ex.map((q,j)=>{const nn=(d.s||{})[g.x+j]||0;return `<i class="${j===g.i?"c":nn>=q[1]?"d":""}"></i>`}).join("");
 const nx=x.ex[g.i+1];
@@ -1090,12 +1092,28 @@ try{const f=new File([json],name,{type:"application/json"});if(navigator.canShar
 let ok=false;try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}
 try{navigator.clipboard.writeText(json).then(()=>msg((ok?"Fichier téléchargé. ":"")+"Données copiées aussi : tu peux les coller dans un message."),()=>msg(ok?"Fichier téléchargé.":"Export impossible ici, essaie depuis l'appli installée."))}catch(e){msg(ok?"Fichier téléchargé.":"Export impossible ici.")}}
 function doImport(txt){try{const data=JSON.parse(txt);if(!data||typeof data.logs!=="object")throw 0;st=Object.assign({v:1,logs:{},weights:[],perf:{},courses:{},rec:{},upd:0},data);save();render();msg("Données importées.")}catch(e){msg("Ce fichier n'est pas une sauvegarde Plan Khalil.")}}
+function report(keys){const L=[`Bilan Plan Khalil (version ${new Date(+BUILD).toLocaleString("fr-CH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})})`];
+for(const k of keys){const d=st.logs[k],dt=parse(k),wk=Math.floor((dt-START)/DAYMS/7)+1;L.push("",`=== ${DAYS[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} (semaine ${wk}) ===`);
+if(!d){L.push("Rien noté ce jour-là.");continue}
+const m=d.m||{};L.push(`Score : ${Math.round(score(k)*100)} %`,`Eau : ${d.w||0} verres`,`Repas cochés : ${["pdj","midi","coll","soir"].filter(x=>m[x]).map(x=>({pdj:"pause 10 h",midi:"midi",coll:"collation",soir:"soir"})[x]).join(", ")||"aucun"}`,`Zéro boisson sucrée : ${d.z?"oui":"non"} · Posture : ${d.p?"oui":"non"}`);
+const sx=sessFor(dt);if(sx){L.push(`Séance : ${S[sx].t}`);const rs=d.rs||{};
+for(const e of S[sx].ex){const id=e[6],r=rs[id];if(!r||!r.length){L.push(`- ${e[0]} : pas fait`);continue}const lv=(d.rl||{})[id]||0,nm=SL[id].lv[Math.min(lv,SL[id].lv.length-1)][0],kg=(d.rw||{})[id];L.push(`- ${nm}${kg?` (${fr(kg)} kg)`:""} : ${r.join(" / ")} ${/\bs\b/.test(e[2])?"secondes":"reps"} · objectif ${e[2]}`)}for(const id in rs){if(S[sx].ex.some(e=>e[6]===id))continue;const lv=(d.rl||{})[id]||0,nm=SL[id].lv[Math.min(lv,SL[id].lv.length-1)][0],kg=(d.rw||{})[id];L.push(`- ${nm}${kg?` (${fr(kg)} kg)`:""} : ${rs[id].join(" / ")}`)}}
+const w=(st.weights||[]).find(x=>x.d===k||x[0]===k);if(w)L.push(`Poids : ${fr(w.kg||w[1])} kg`)}
+L.push("","Note pour Claude : ajuste mon programme si besoin.");return L.join("\n")}
+function sendReport(days){const t=today(),keys=[];for(let i=days-1;i>=0;i--){const k=ymd(new Date(parse(t).getTime()-i*DAYMS));if(k>=ymd(START))keys.push(k)}if(!keys.length)keys.push(t);const txt=report(keys);
+const done=()=>{msg("Bilan copié. Colle-le dans ta discussion avec Claude.");const m2=$("repmsg");if(m2)m2.textContent="Bilan copié. Colle-le dans ta discussion avec Claude."};
+if(navigator.share){navigator.share({text:txt}).catch(()=>{try{navigator.clipboard.writeText(txt).then(done)}catch(e){}});return}
+try{navigator.clipboard.writeText(txt).then(done,()=>{prompt("Copie ce bilan :",txt)})}catch(e){}}
 function prevPerf(rk){const t=today();const ks=Object.keys(st.logs).filter(k=>k<t).sort().reverse();for(const k of ks){const r=(st.logs[k].r||{})[rk];if(r&&r.length)return{d:k,reps:r}}return null}
 function coachSet(){const k=today(),d=log(k);d.s=d.s||{};const x=S[g.x],e=x.ex[g.i],key=g.x+g.i,n=d.s[key]||0;g.msg="";
 if(n>=e[1]){g.rep=null;if(g.i<x.ex.length-1)g.i++;else g.end=true;renderCoach();return}
 if(g.x!=="P"){const rk=g.x+"|"+e[0];d.r=d.r||{};const arr=(d.r[rk]||[]).slice(0,n);arr[n]=g.rep;d.r[rk]=arr;
 if(n+1>=e[1]){const prev=prevPerf(rk),unit=/\bs\b/.test(e[2])?"s":"reps",a=arr.reduce((p,q)=>p+q,0);if(prev){const b2=prev.reps.reduce((p,q)=>p+q,0);g.msg=`<p class="recmsg">${a>b2?`Nouveau record sur ${e[0].toLowerCase()} : ${a} ${unit} contre ${b2}.`:a===b2?`Égalé sur ${e[0].toLowerCase()} : ${a} ${unit}. Vise +1 la prochaine fois.`:`${e[0]} : ${a} ${unit} contre ${b2}. On se rattrape la prochaine fois.`}</p>`}}}
 g.rep=null;d.s[key]=n+1;if(g.x!=="P"&&e[6]){d.rs=d.rs||{};d.rl=d.rl||{};d.rs[e[6]]=(d.r[g.x+"|"+e[0]]||[]).slice();d.rl[e[6]]=(st.lvl||{})[e[6]]||0;if(e[8]==="w"){d.rw=d.rw||{};d.rw[e[6]]=kgOf(e[6])}}
+if(g.x!=="P"&&e[6]&&n+1>=e[1]){const arr=d.r[g.x+"|"+e[0]]||[],low=(String(e[2]).match(/^(\d+)\s*-/)||[])[1],id=e[6],s2=SL[id];
+if(low&&arr.length&&Math.max(...arr)<+low){if(e[8]==="w"&&WT[id]){const nk=Math.max(1,kgOf(id)-WT[id][1]);st.wt=st.wt||{};st.wt[id]=nk;g.msg+=`<p class="recmsg">C'était trop lourd : la prochaine fois, je te propose ${fr(nk)} kg.</p>`}
+else if(e[8]==="v"&&(st.lvl||{})[id]>0){st.lvl[id]--;const L=s2.lv[Math.min(st.lvl[id],s2.lv.length-1)];g.msg+=`<p class="recmsg">C'était trop dur : la prochaine fois, tu reviens à « ${L[0]} » (${L[1]}).</p>`}
+else g.msg+=`<p class="recmsg">Pas encore ${low} : c'est normal au début. Garde cet exercice, tu vas progresser.</p>`}}
 d.tot=d.tot||{};d.dn=d.dn||{};d.tot[g.x]=setsOf(g.x);d.dn[g.x]=doneOf(d,g.x);
 if(g.x==="P"&&doneOf(d,"P")===setsOf("P"))d.p=true;save();
 const allDone=doneOf(d,g.x)>=setsOf(g.x);
@@ -1136,6 +1154,7 @@ if(a==="mfoot"){st.menu=st.menu||DEFMENU(false);st.menu.foot=!st.menu.foot;save(
 if(a==="mreset"){st.menu=DEFMENU([0,6].includes(new Date().getDay()));save();render();return}
 if(a==="guideok"){st.guide=1;save();render();return}
 if(a==="exp"){doExport();return}
+if(a==="rep"){sendReport(+v||1);return}
 if(a==="impshow"){const bx=$("impbox");if(bx)bx.hidden=!bx.hidden;return}
 if(a==="imp"){doImport($("imptxt").value);return}
 if(a==="w+"){const d=log(k);d.w=Math.min((d.w||0)+1,20)}
@@ -1152,7 +1171,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hid
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
 document.addEventListener("submit",e=>{if(e.target.id==="mf"){e.preventDefault();const d=$("md").value,t=parseFloat(String($("mt").value).replace(",",".")),b=parseFloat(String($("mb").value).replace(",","."));if(!d||(isNaN(t)&&isNaN(b)))return;st.meas=(st.meas||[]).filter(m=>m.d!==d);st.meas.push({d,t:isNaN(t)?null:t,b:isNaN(b)?null:b});save();render();return}if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
-const BUILD="1796477657557";
+const BUILD="1796670913018";
+const COACH={v:1,wt:{},lvl:{}};
+if((st.coachV||0)<COACH.v){st.wt=Object.assign(st.wt||{},COACH.wt);st.lvl=Object.assign(st.lvl||{},COACH.lvl);st.coachV=COACH.v;save();render()}
 let updT=0;function checkUpd(){if(!/github\.io$/.test(location.hostname)||g||Date.now()-updT<15000)return;updT=Date.now();fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD&&!g)location.reload()}).catch(()=>{})}
 setTimeout(checkUpd,1500);
 try{$("ver").textContent="Version du "+new Date(+BUILD).toLocaleString("fr-CH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){}
