@@ -788,7 +788,7 @@ const hero=sess?`<section class="hero"><div class="hero-top"><div><p class="sub"
 const miss=parts(k).map(p=>p[2]).filter(Boolean);const missCard=sc>=100?`<section class="panel okc"><img class="corner" src="ex/ui/party.png" alt=""><b>Journée validée à 100 %</b><p class="sub" style="margin:4px 0 0">Tout est coché. Bravo.</p></section>`:`<section class="panel missc"><img class="corner" src="ex/ui/sparkles.png" alt=""><b>Pour atteindre 100 %, il te manque :</b><ul class="plain" style="margin-top:6px">${miss.map(x=>`<li>${x}</li>`).join("")}</ul></section>`;
 const guide=st.guide?"":`<section class="panel guide"><h3>Comment ça marche</h3><ol class="steps"><li><b>Dans la journée</b>, coche ce que tu fais dans « Ta journée » ci-dessous.</li><li><b>Le soir</b>, appuie sur le gros bouton orange pour commencer l'entraînement.</li><li><b>Pour chaque série</b>, note tes reps et appuie sur Valider. Le repos démarre tout seul.</li></ol><button class="btn ghost" data-a="guideok">J'ai compris</button></section>`;
 const gl=10,w=d.w||0;
-const RI={pdj:"food/banana",midi:"food/spaghetti",coll:"food/bowl_with_spoon",soir:"ui/plate",z:"ui/noentry",p:"ui/lotus"};
+const RI={P:"ui/lotus",pdj:"food/banana",midi:"food/spaghetti",coll:"food/bowl_with_spoon",soir:"ui/plate",z:"ui/noentry",p:"ui/lotus"};
 const row=(a,v,on,title,sub)=>`<li><button class="trow" data-a="${a}" data-v="${v}" aria-pressed="${!!on}"><img class="ri" src="ex/${RI[v]}.png" alt=""><span class="rt"><b>${title}</b><small>${sub}</small></span>${CK}</button></li>`;
 const m=d.m||{};
 const we=[0,6].includes(now.getDay());
@@ -799,7 +799,7 @@ ${row("meal","midi",m.midi,we?"Midi : croque-monsieur":"Midi : ta boîte de pât
 ${row("meal","coll",m.coll,"Collation 16 h","Skyr + fruit + amandes, ou shake")}
 ${row("meal","soir",m.soir,"Soir","Plat de maman : 1/4 protéine, 1/4 féculent, 1/2 légumes")}
 ${row("tog","z",d.z,"Zéro boisson sucrée","Versions zéro uniquement")}
-${row("tog","p",d.p,"Routine posture","7 min, tous les jours")}
+${row(d.p?"tog":"coach",d.p?"p":"P",d.p,"Routine posture",d.p?"Faite aujourd'hui":"7 min · appuie pour voir les exercices")}
 ${sess?`<li><div class="trow"><img class="ri" src="ex/ui/biceps.png" alt=""><span class="rt"><b>Séance</b><small>${S[sess].t} · ${dn} / ${t} séries</small></span><span class="ck${full?" on":""}">${CK.slice(17,-7)}</span></div></li>`:""}
 </ul></section>`;
 const extra=`<section class="panel"><div class="trow" style="min-height:auto;padding:0"><span><b>Jour de foot</b><small>+250 kcal et +50 cl d'eau</small></span><button class="sw" data-a="tog" data-v="f" aria-pressed="${!!d.f}" aria-label="Jour de foot"></button></div></section>
@@ -821,7 +821,8 @@ const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):
 card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${S[x].t}</h2><p class="sub">${S[x].ex.length} exercices · environ ${dur(x)} min</p>${isToday?`<div class="bar"><i style="width:${Math.round(dn/t*100)}%"></i></div><p class="sub">${dn} / ${t} séries faites</p>`:""}<button class="btn" data-a="coach" data-v="${x}">${isToday?(dn>=t?"Entraînement terminé, revoir":dn?"Continuer l'entraînement":"Commencer l'entraînement"):"Voir l'entraînement"}</button><p class="sub help">${HELP}</p></section>
 <section class="panel"><h3>Au programme</h3><ul class="exl" style="margin-top:6px">${rows}</ul></section>`}
 else{const foot=isFoot(new Date(mon.getTime()+((sel+6)%7)*DAYMS));card=`<section class="hero"><p class="sub">${DN[sel]}${isToday?" · aujourd'hui":""}</p><h2>${foot?"Foot <img class=\"hic\" src=\"ex/ui/soccer.png\" alt=\"\">":"Repos"}</h2><p class="sub">${foot?"Ton match ou entraînement de foot. Pas de street ce jour-là.":sel===0?"Repos complet. Pense à préparer tes boîtes de pâtes pour la semaine.":"Pas de street. Une bonne marche et ta routine posture suffisent."}</p><button class="btn" data-a="coach" data-v="P">Faire la posture (7 min)</button></section>
-<section class="panel"><h3>Routine posture</h3><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}</small></span><span class="cnt"></span></button></li>`).join("")}</ul></section>`}
+`}
+const postC=`<section class="panel"><img class="corner" src="ex/ui/lotus.png" alt=""><h3>Routine posture</h3><p class="sub">7 min, tous les jours, même les jours de séance. Idéal le soir.</p><ul class="exl" style="margin-top:6px">${S.P.ex.map((e,i)=>`<li><button class="exrow" data-a="coachat" data-v="P|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}</small></span><span class="cnt"></span></button></li>`).join("")}</ul><button class="btn" data-a="coach" data-v="P" style="margin-top:12px">Faire la routine posture</button></section>`;card+=postC;
 const ph=phaseNow(),wk=weekNo();const tl=PHASES.map((p,i)=>`<div class="ph${p===ph?" on":""}"><b>${i+1}. ${p.n}</b><small>${["déc-janv","févr-mars","avr-juin"][i]}</small></div>`).join("");
 const phaseCard=`<section class="panel phc"><div class="phl">${tl}</div><p class="sub" style="margin-top:10px">Semaine ${wk} · ${ph.d}${S.deload?" <b>Cette semaine est légère : moitié moins de séries pour récupérer.</b>":""}${S.rodage?" <b>Semaines de rodage : une série de moins par exercice, le temps que ton corps s'habitue.</b>":""}</p></section>`;
 return phaseCard+`<div class="week" role="group" aria-label="Jours de la semaine">${strip}</div><div class="stack">${card}</div>`}
@@ -1171,7 +1172,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hid
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
 document.addEventListener("submit",e=>{if(e.target.id==="mf"){e.preventDefault();const d=$("md").value,t=parseFloat(String($("mt").value).replace(",",".")),b=parseFloat(String($("mb").value).replace(",","."));if(!d||(isNaN(t)&&isNaN(b)))return;st.meas=(st.meas||[]).filter(m=>m.d!==d);st.meas.push({d,t:isNaN(t)?null:t,b:isNaN(b)?null:b});save();render();return}if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
-const BUILD="1796762448659";
+const BUILD="1796762698417";
 const COACH={v:1,wt:{},lvl:{}};
 if((st.coachV||0)<COACH.v){st.wt=Object.assign(st.wt||{},COACH.wt);st.lvl=Object.assign(st.lvl||{},COACH.lvl);st.coachV=COACH.v;save();render()}
 let updT=0;function checkUpd(){if(!/github\.io$/.test(location.hostname)||g||Date.now()-updT<15000)return;updT=Date.now();fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD&&!g)location.reload()}).catch(()=>{})}
