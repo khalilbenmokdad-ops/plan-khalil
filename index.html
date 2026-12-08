@@ -735,7 +735,7 @@ S.P.s="7 min, tous les jours";
 const DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const FOOT_SUN="2027-02-01";
 const isFoot=d=>d.getDay()===5||(d.getDay()===0&&ymd(d)>=FOOT_SUN);
-const weekOf=mon=>{const sun=new Date(mon.getTime()+6*864e5),sf=isFoot(sun);return [[1,"A","Pecs"],[2,"B","Dos"],[3,null,"Repos"],[4,"C","Bras"],[5,"F","Foot"],[6,null,"Repos"],[0,sf?"F":null,sf?"Foot":"Repos"]]};
+const weekOf=mon=>{const sun=new Date(mon.getTime()+6*864e5),sf=isFoot(sun);return [[1,"A","Pecs"],[2,null,"Repos"],[3,"B","Dos"],[4,null,"Repos"],[5,"F","Foot"],[6,"C","Bras"],[0,sf?"F":null,sf?"Foot":"Repos"]]};
 const dur=x=>Math.round((x==="P"?0:7)+S[x].ex.reduce((a,e)=>a+e[1]*(40+e[3]),0)/60);
 const HELP="L'appli te montre l'exercice. Tu le fais, tu appuies sur « J'ai fini », et la pause se lance toute seule.";
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -746,7 +746,7 @@ const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=n=>String(n).replace(".",",");
-const sessFor=d=>({1:"A",2:"B",4:"C"})[d.getDay()]||null;
+const sessFor=d=>({1:"A",3:"B",6:"C"})[d.getDay()]||null;
 const nextSess=d=>{for(let i=1;i<8;i++){const x=new Date(d.getTime()+i*864e5),q=sessFor(x);if(q)return[x,q]}return null};
 const DAYMS=864e5,LS="plan-khalil-v1";
 let st={v:1,logs:{},weights:[],perf:{},courses:{},rec:{},upd:0};
@@ -814,7 +814,7 @@ const k=today(),d=peek(k),now=new Date(),wd=now.getDay();const sel=selDay==null?
 const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((wd+6)%7));
 const strip=weekOf(mon).map(([w,x,lab],i)=>{const dt=new Date(mon.getTime()+i*DAYMS),kk=ymd(dt),dd=peek(kk);const ok=x&&x!=="F"?doneOf(dd,x)>=setsOf(x):false;
 return `<button class="day${w===sel?" sel":""}${w===wd?" today":""}${x&&x!=="F"?" work":""}" data-a="day" data-v="${w}" aria-pressed="${w===sel}"><span class="dl">${DN[w].slice(0,3)}</span><span class="dn">${dt.getDate()}</span><span class="dt">${ok?"Fait":lab}</span></button>`}).join("");
-const x=({1:"A",2:"B",4:"C"})[sel];const isToday=sel===wd;
+const x=({1:"A",3:"B",6:"C"})[sel];const isToday=sel===wd;
 let card;
 if(x){const t=setsOf(x),dn=isToday?doneOf(d,x):0;
 const rows=S[x].ex.map((e,i)=>{const n=isToday?Math.min((d.s||{})[x+i]||0,e[1]):0;return `<li><button class="exrow" data-a="coachat" data-v="${x}|${i}"><span class="thumb">${fig(e[5])}</span><span><b>${e[0]}</b><small>${shortTxt(e)}${e[8]==="w"&&WT[e[6]]?" · "+fr(kgOf(e[6]))+" kg":""}</small>${e[6]&&readyFor(e[6])?`<span class="rdy">Niveau suivant débloqué</span>`:""}</span><span class="cnt${n>=e[1]?" full":""}">${isToday?n+"/"+e[1]:""}</span></button></li>`}).join("");
@@ -1171,7 +1171,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("rsheet").hid
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="impfile"&&t.files&&t.files[0]){t.files[0].text().then(doImport);return}if(t.dataset.perf!==undefined){st.perf[t.dataset.perf]=t.value.slice(0,60);save()}else if(t.dataset.rec){const n=parseFloat(t.value);if(!isNaN(n)){st.rec[t.dataset.rec]=n;save();render()}}});
 document.addEventListener("submit",e=>{if(e.target.id==="mf"){e.preventDefault();const d=$("md").value,t=parseFloat(String($("mt").value).replace(",",".")),b=parseFloat(String($("mb").value).replace(",","."));if(!d||(isNaN(t)&&isNaN(b)))return;st.meas=(st.meas||[]).filter(m=>m.d!==d);st.meas.push({d,t:isNaN(t)?null:t,b:isNaN(b)?null:b});save();render();return}if(e.target.id!=="wf")return;e.preventDefault();const d=$("wd").value,kg=parseFloat(String($("wk").value).replace(",","."));if(!d||isNaN(kg)||kg<40||kg>150)return;st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,kg:Math.round(kg*10)/10});save();render()});
 addEventListener("hashchange",render);
-const BUILD="1796670913018";
+const BUILD="1796762448659";
 const COACH={v:1,wt:{},lvl:{}};
 if((st.coachV||0)<COACH.v){st.wt=Object.assign(st.wt||{},COACH.wt);st.lvl=Object.assign(st.lvl||{},COACH.lvl);st.coachV=COACH.v;save();render()}
 let updT=0;function checkUpd(){if(!/github\.io$/.test(location.hostname)||g||Date.now()-updT<15000)return;updT=Date.now();fetch(location.pathname+"?u="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="(\d+)"/);if(m&&m[1]!==BUILD&&!g)location.reload()}).catch(()=>{})}
